@@ -82,7 +82,7 @@ def _fetch_live_csi300_gate() -> Optional[Dict[str, Any]]:
     }
 
 
-def _fetch_eastmoney_momentum_page(fs: str, pn: int) -> List[Dict[str, Any]]:
+def _fetch_eastmoney_momentum_page(fs: str, pn: int) -> Tuple[List[Dict[str, Any]], int]:
     resp = requests.get(
         "https://push2.eastmoney.com/api/qt/clist/get",
         params={
@@ -93,33 +93,43 @@ def _fetch_eastmoney_momentum_page(fs: str, pn: int) -> List[Dict[str, Any]]:
             "fltt": "2",
             "fid": "f24",  # 60-day (~12-week) momentum descending
             "fs": fs,
-            "fields": "f2,f3,f8,f12,f14,f24",
+            "fields": "f2,f3,f8,f12,f14,f24,f26",
         },
         headers={"User-Agent": "Mozilla/5.0"},
         timeout=5,
         verify=True,
     )
     resp.raise_for_status()
-    return (resp.json().get("data") or {}).get("diff") or []
+    data = resp.json().get("data") or {}
+    return (data.get("diff") or []), int(data.get("total") or 0)
 
 
 def _fetch_live_momentum_ranking(
-    scope: Literal["mainboard", "reference793"],
+    scope: Literal["all", "mainboard", "reference793"],
     universe: Optional[Dict[str, str]],
-) -> List[Dict[str, Any]]:
+) -> Tuple[List[Dict[str, Any]], int]:
     """Live 60-trading-day (~12-week) momentum re-ranking via Eastmoney Push2."""
-    if scope == "mainboard":
+    total_count = 0
+    if scope == "all":
+        fs = "m:0+t:6,m:0+t:80,m:1+t:2,m:1+t:23"
+        diff, total_count = _fetch_eastmoney_momentum_page(fs, 1)
+        pages = [diff]
+    elif scope == "mainboard":
         fs = "m:0+t:6,m:1+t:2"
-        pages = [_fetch_eastmoney_momentum_page(fs, 1)]
+        diff, total_count = _fetch_eastmoney_momentum_page(fs, 1)
+        pages = [diff]
     else:
         fs = "m:0+t:6,m:0+t:80,m:1+t:2,m:1+t:23"
         with ThreadPoolExecutor(max_workers=8) as pool:
-            pages = list(
+            results = list(
                 pool.map(lambda p: _fetch_eastmoney_momentum_page(fs, p), range(1, 9))
             )
+        pages = [r[0] for r in results]
+        total_count = len(universe) if universe else 793
 
     seen: set[str] = set()
     rows: List[Dict[str, Any]] = []
+    today = datetime.now(ZoneInfo("Asia/Shanghai")).date()
     for diff in pages:
         for row in diff:
             code = str(row.get("f12") or "")
@@ -128,6 +138,15 @@ def _fetch_live_momentum_ranking(
             name = str(row.get("f14") or code)
             if "ST" in name.upper():
                 continue
+            # Exclude sub-new IPO stocks listed < 90 calendar days (~60 trading days)
+            ipo_raw = str(row.get("f26") or "")
+            if len(ipo_raw) == 8 and ipo_raw.isdigit():
+                try:
+                    ipo_dt = date(int(ipo_raw[:4]), int(ipo_raw[4:6]), int(ipo_raw[6:8]))
+                    if (today - ipo_dt).days < 90:
+                        continue
+                except ValueError:
+                    pass
             ticker = ("sh" if code.startswith("6") else "sz") + code
             if ticker in seen:
                 continue
@@ -162,7 +181,7 @@ def _fetch_live_momentum_ranking(
             })
 
     rows.sort(key=lambda r: -r["momentum_pct"])
-    return [dict(r, rank=i + 1) for i, r in enumerate(rows[:40])]
+    return [dict(r, rank=i + 1) for i, r in enumerate(rows[:40])], total_count
 
 
 def _fetch_batch_quotes(tickers: List[str]) -> Dict[str, Dict[str, Any]]:
@@ -262,7 +281,7 @@ def live_quote(ticker: str):
 @router.get("/strategy/momentum-live")
 def live_momentum_dashboard(
     response: Response,
-    scope: Literal["mainboard", "reference793"] = "reference793",
+    scope: Literal["all", "mainboard", "reference793"] = "all",
     refresh: bool = False,
 ):
     """Real-time momentum workbench: live CSI 300 MA120 gate + live 60-day momentum re-ranking."""
@@ -276,9 +295,9 @@ def live_momentum_dashboard(
                 )
                 return cached[1]
 
-    path = REPORT if scope == "reference793" else REPORT.with_name("momentum-mainboard.json")
+    path = REPORT.with_name("momentum-mainboard.json") if scope == "mainboard" else REPORT
     if not path.exists():
-        raise HTTPException(503, "主板数据尚未通过完整性校验")
+        raise HTTPException(503, "策略数据尚未通过完整性校验")
 
     report = json.loads(path.read_text(encoding="utf-8"))
     report.pop("_rankings", None)
@@ -290,6 +309,7 @@ def live_momentum_dashboard(
 
     live_market: Optional[Dict[str, Any]] = None
     live_ranked: List[Dict[str, Any]] = []
+    live_total = 0
     with ThreadPoolExecutor(max_workers=2) as pool:
         f_market = pool.submit(_fetch_live_csi300_gate)
         f_rank = pool.submit(_fetch_live_momentum_ranking, scope, universe)
@@ -298,9 +318,9 @@ def live_momentum_dashboard(
         except Exception:
             live_market = None
         try:
-            live_ranked = f_rank.result()
+            live_ranked, live_total = f_rank.result()
         except Exception:
-            live_ranked = []
+            live_ranked, live_total = [], 0
 
     if live_market is None:
         fallback = report.get("market") or {}
@@ -377,7 +397,7 @@ def live_momentum_dashboard(
         "ranking_is_live": ranking_is_live,
         "generated_at": report.get("generated_at"),
         "fetched_at": fetched_at,
-        "universe_size": report.get("universe_size"),
+        "universe_size": live_total if (ranking_is_live and live_total > 0) else report.get("universe_size"),
         "ranked_count": len(enriched_candidates) if ranking_is_live else report.get("ranked_count"),
         "live_quotes_count": sum(1 for c in enriched_candidates if c.get("is_live_quote")),
         "market": live_market,

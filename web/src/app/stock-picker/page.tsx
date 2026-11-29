@@ -2,8 +2,9 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { Calculator, Loader2, RefreshCw, Target } from "lucide-react";
+import { Loader2, RefreshCw, Target } from "lucide-react";
 import { AIStockScreener } from "@/components/ai-stock-screener";
+import { MomentumRotationPanel } from "@/components/momentum-rotation-panel";
 import { FormulaBacktestPanel } from "@/components/formula-backtest-panel";
 import { FormulaRiskPlan } from "@/components/formula-risk-plan";
 import { USUniverseFilterPanel } from "@/components/us-universe-filters";
@@ -99,37 +100,13 @@ export default function StockPickerPage() {
   const [loading, setLoading] = useState(true);
   const [usFilters, setUSFilters] = useState<USUniverseFilters>({ min_market_cap: 1e9, min_price: 5, min_amount: 1e6 });
 
-  const [researchOpen, setResearchOpen] = useState(false);
-  const [aiOpen, setAIOpen] = useState(false);
-  const [updating, setUpdating] = useState(false);
-  const [updateMessage, setUpdateMessage] = useState("");
-  const [updateRuns, setUpdateRuns] = useState<Array<{ market: string; status: string; url: string }>>([]);
-  const updateCache = async () => {
-    setUpdating(true); setUpdateMessage(""); setUpdateRuns([]);
-    try {
-      const response = await api.triggerRankingUpdate(market);
-      setUpdateMessage(response.result.message); setUpdateRuns(response.result.runs);
-    } catch (error) {
-      setUpdateMessage(error instanceof Error && error.name === "AuthenticationRequiredError"
-        ? "请先登录后更新行情缓存" : error instanceof Error ? error.message : "更新请求失败，请稍后重试");
-    } finally { setUpdating(false); }
-  };
-  const [refreshSeconds, setRefreshSeconds] = useState(0);
-  const busy = useRef(false);
   const [message, setMessage] = useState("");
 
-  useEffect(() => {
-    // A submitted job should recover visibly after a reload.
-    try { if (sessionStorage.getItem("ai-screen-active-job")) setAIOpen(true); } catch { /* storage may be disabled */ }
-  }, []);
-
   const requestId = useRef(0);
-  const load = async (automatic = false) => {
-    if (automatic && (busy.current || document.hidden)) return;
-    busy.current = true;
+  const load = async () => {
     const id = ++requestId.current;
     setLoading(true);
-    if (!automatic) setData(null);
+    setData(null);
     setMessage("");
     try {
       const response = await api.getFormulaRanking(market, 20, mode, market === "US" || market === "all" ? usFilters : undefined);
@@ -144,7 +121,7 @@ export default function StockPickerPage() {
       if (id !== requestId.current) return;
       setMessage(error instanceof Error ? error.message : "加载公式排名失败");
     } finally {
-      if (id === requestId.current) { setLoading(false); busy.current = false; }
+      if (id === requestId.current) setLoading(false);
     }
   };
 
@@ -152,12 +129,6 @@ export default function StockPickerPage() {
     void load();
     return () => { requestId.current++; };
   }, [market, mode, usFilters]);
-
-  useEffect(() => {
-    if (!refreshSeconds) return;
-    const timer = window.setInterval(() => { void load(true); }, refreshSeconds * 1000);
-    return () => window.clearInterval(timer);
-  }, [refreshSeconds, market, mode, usFilters]);
 
   const topItems = useMemo(
     () =>
@@ -175,30 +146,23 @@ export default function StockPickerPage() {
   return (
     <>
       <Header />
-      <main className="flex flex-1 flex-col gap-6 p-4 sm:p-6">
-        <Link href="/strategy" className="rounded-xl border border-primary/30 bg-primary/5 p-4 text-sm">当前主策略：动量轮动＋MA120 · 查看12周候选、仓位试算与退出检查 →</Link>
+      <main className="mx-auto flex w-full max-w-7xl flex-1 flex-col gap-6 p-4 sm:p-6 lg:p-8">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
-            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight">选股</h1>
+            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight">公式与 AI 选股</h1>
             <p className="text-muted-foreground">
-              选择市场和条件，查看股票评分与数据时间。
+              用行情、趋势、量价和估值因子初筛，查看每项贡献与历史验证。
             </p>
           </div>
-          <Button variant="outline" onClick={() => { void load(); }} disabled={loading}>
+          <Button variant="outline" onClick={load} disabled={loading}>
             {loading ? <Loader2 data-icon="inline-start" className="animate-spin" /> : <RefreshCw data-icon="inline-start" />}
             刷新
           </Button>
         </div>
 
-        <div className="flex flex-wrap items-center gap-3">
-          <Button variant="outline" disabled={updating} onClick={() => { void updateCache(); }}>
-            {updating ? "正在提交…" : "更新行情与评分缓存"}
-          </Button>
-          <span className="text-xs text-muted-foreground">管理员触发后台更新；完成并部署后生效。</span>
-        </div>
-        {updateMessage && <p role="status" className="text-sm">{updateMessage}</p>}
-        {!!updateRuns.length && <div className="flex gap-3 text-sm">{updateRuns.map(run => <a key={run.market} href={run.url} target="_blank" rel="noopener noreferrer" className="underline">{run.market} · {run.status === "running" ? "正在更新" : "已排队"}</a>)}</div>}
-
+        <AIStockScreener />
+        <MomentumRotationPanel />
+        <FormulaBacktestPanel market={market} rankingMode={mode} />
 
 
 
@@ -239,11 +203,6 @@ export default function StockPickerPage() {
         </div>
 
         {message && <div className="rounded-lg border px-4 py-3 text-sm">{message}</div>}
-        <label className="text-sm">自动刷新
-          <select aria-label="自动刷新" className="ml-3 rounded border p-2" value={refreshSeconds} onChange={event => setRefreshSeconds(Number(event.target.value))}>
-            <option value={0}>关闭</option><option value={60}>1分钟</option><option value={300}>5分钟</option>
-          </select>
-        </label>
         {market === "US" && <USUniverseFilterPanel onApply={setUSFilters} loading={loading} data={data} filters={usFilters} />}
 
         <div className="grid gap-4 md:grid-cols-4">
@@ -286,19 +245,11 @@ export default function StockPickerPage() {
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
-              <Calculator />公式口径
-            </CardTitle>
-            <CardDescription>{data?.formula || "正在加载公式口径"}</CardDescription>
-            {data?.scope && <p className="text-xs text-muted-foreground">{data.scope} · 候选 {data.candidate_count ?? data.total} 只 · {data.formula_version}</p>}
-          </CardHeader>
-        </Card>
-
-        <Card>
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2">
               <Target />公式候选排名
             </CardTitle>
-            <CardDescription>点击股票名称进入个股行情、K 线和财务数据。</CardDescription>
+            <CardDescription>
+              {data?.formula ? `${data.formula} · ` : ""}点击股票名称进入个股行情、K 线、资金流与财务数据。
+            </CardDescription>
           </CardHeader>
           <CardContent>
             {isDesktop ? (
@@ -414,14 +365,6 @@ export default function StockPickerPage() {
             )}
           </CardContent>
         </Card>
-        <details open={aiOpen} className="rounded-lg border p-4" onToggle={event => setAIOpen(event.currentTarget.open)}>
-          <summary className="cursor-pointer font-medium">AI 条件选股</summary>
-          {aiOpen && <div className="mt-4"><AIStockScreener /></div>}
-        </details>
-        <details open={researchOpen} className="rounded-lg border p-4" onToggle={event => setResearchOpen(event.currentTarget.open)}>
-          <summary className="cursor-pointer font-medium">研究与验证（回测、冻结参数、资金情景）</summary>
-          {researchOpen && <div className="mt-4"><FormulaBacktestPanel market={market} rankingMode={mode} /></div>}
-        </details>
       </main>
     </>
   );

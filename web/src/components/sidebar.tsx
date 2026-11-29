@@ -33,23 +33,38 @@ import {
 } from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
 
-const navigation = [
-  { name: "仪表盘", href: "/dashboard", icon: LayoutDashboard },
-  { name: "行情搜索", href: "/search", icon: Search },
-  { name: "个股分析", href: "/stock", icon: LineChart },
-  { name: "自选股", href: "/watchlist", icon: Star },
-  { name: "实时盯盘", href: "/watchlist/monitor", icon: Activity },
-  { name: "投资组合", href: "/portfolio", icon: BriefcaseBusiness },
-  { name: "板块分析", href: "/sectors", icon: Layers3 },
-  { name: "AI 条件选股", href: "/stock-picker", icon: Target },
-  { name: "动量策略与买卖图", href: "/strategy", icon: Compass },
-  { name: "财报数据", href: "/financials", icon: FileText },
+const NAV_GROUPS = [
+  {
+    label: "市场与机会",
+    items: [
+      { name: "仪表盘", href: "/dashboard", icon: LayoutDashboard },
+      { name: "动量买卖点", href: "/strategy", icon: Compass },
+      { name: "板块分析", href: "/sectors", icon: Layers3 },
+      { name: "条件选股", href: "/stock-picker", icon: Target },
+    ],
+  },
+  {
+    label: "个股研究",
+    items: [
+      { name: "行情搜索", href: "/search", icon: Search },
+      { name: "个股分析", href: "/stock", icon: LineChart },
+      { name: "财报数据", href: "/financials", icon: FileText },
+    ],
+  },
+  {
+    label: "我的资产",
+    items: [
+      { name: "自选股", href: "/watchlist", icon: Star },
+      { name: "实时盯盘", href: "/watchlist/monitor", icon: Activity },
+      { name: "投资组合", href: "/portfolio", icon: BriefcaseBusiness },
+    ],
+  },
 ];
 
 const QUICK_MARKETS = [
   { label: "A股", href: "/search?market=CN", dot: "bg-rose-500" },
-  { label: "港股", href: "/search?market=HK", dot: "bg-violet-500" },
   { label: "美股", href: "/search?market=US", dot: "bg-blue-500" },
+  { label: "港股", href: "/search?market=HK", dot: "bg-violet-500" },
 ];
 
 const SIDEBAR_KEY = "sidebar-collapsed";
@@ -79,7 +94,7 @@ export function Sidebar({ collapsible = true }: { collapsible?: boolean }) {
   const toggleCollapse = () => {
     const newState = !collapsed;
     fallbackCollapsed = newState;
-    try { localStorage.setItem(SIDEBAR_KEY, String(newState)); } catch { /* Keep the current session usable if storage is blocked. */ }
+    try { localStorage.setItem(SIDEBAR_KEY, String(newState)); } catch { /* ignore */ }
     window.dispatchEvent(new Event(SIDEBAR_EVENT));
   };
 
@@ -117,49 +132,72 @@ export function Sidebar({ collapsible = true }: { collapsible?: boolean }) {
         </div>
 
         <ScrollArea className="flex-1 px-2.5 py-3">
-          <nav className="flex flex-col gap-0.5">
-            {navigation.map((item) => {
-              const isActive = pathname === item.href
-                || (item.href !== "/" && item.href !== "/watchlist" && pathname.startsWith(item.href));
-              const navItem = (
-                <Link
-                  key={item.name}
-                  href={item.href}
-                  aria-label={item.name}
-                  className={cn(
-                    "group relative flex items-center rounded-lg px-3 py-2 text-sm font-medium transition-colors",
-                    "hover:bg-sidebar-accent hover:text-sidebar-accent-foreground",
-                    collapsed ? "justify-center px-2" : "justify-start gap-3",
-                    isActive
-                      ? "bg-sidebar-accent text-sidebar-accent-foreground font-semibold shadow-2xs"
-                      : "text-muted-foreground",
-                  )}
-                >
-                  <item.icon className={cn("h-4 w-4 shrink-0 transition-colors", isActive ? "text-foreground" : "text-muted-foreground group-hover:text-foreground")} />
-                  {!collapsed && <span className="truncate">{item.name}</span>}
-                </Link>
-              );
+          <nav className="flex flex-col gap-4">
+            {NAV_GROUPS.map((group) => (
+              <div key={group.label} className="space-y-1">
+                {!collapsed && (
+                  <p className="px-3 text-[11px] font-medium uppercase tracking-wider text-muted-foreground/80">
+                    {group.label}
+                  </p>
+                )}
+                <div className="flex flex-col gap-0.5">
+                  {group.items.map((item) => {
+                    const isActive =
+                      pathname === item.href ||
+                      (item.href !== "/" &&
+                        item.href !== "/watchlist" &&
+                        pathname.startsWith(item.href));
+                    const navItem = (
+                      <Link
+                        key={item.name}
+                        href={item.href}
+                        aria-label={item.name}
+                        className={cn(
+                          "group relative flex items-center rounded-lg px-3 py-2 text-sm font-medium transition-colors",
+                          "hover:bg-sidebar-accent hover:text-sidebar-accent-foreground",
+                          collapsed ? "justify-center px-2" : "justify-start gap-3",
+                          isActive
+                            ? "bg-sidebar-accent text-sidebar-accent-foreground font-semibold shadow-2xs"
+                            : "text-muted-foreground"
+                        )}
+                      >
+                        <item.icon
+                          className={cn(
+                            "h-4 w-4 shrink-0 transition-colors",
+                            isActive
+                              ? "text-foreground"
+                              : "text-muted-foreground group-hover:text-foreground"
+                          )}
+                        />
+                        {!collapsed && <span className="truncate">{item.name}</span>}
+                      </Link>
+                    );
 
-              if (collapsed) {
-                return (
-                  <Tooltip key={item.name}>
-                    <TooltipTrigger render={navItem} />
-                    <TooltipContent side="right">
-                      <p>{item.name}</p>
-                    </TooltipContent>
-                  </Tooltip>
-                );
-              }
+                    if (collapsed) {
+                      return (
+                        <Tooltip key={item.name}>
+                          <TooltipTrigger render={navItem} />
+                          <TooltipContent side="right">
+                            <p>{item.name}</p>
+                          </TooltipContent>
+                        </Tooltip>
+                      );
+                    }
 
-              return navItem;
-            })}
+                    return navItem;
+                  })}
+                </div>
+              </div>
+            ))}
           </nav>
 
           {!collapsed && (
             <>
               <Separator className="my-4" />
               <div className="px-2">
-                <p className="mb-2 text-[11px] font-medium uppercase tracking-wider text-muted-foreground">快速筛查市场</p>
+                <p className="mb-2 text-[11px] font-medium uppercase tracking-wider text-muted-foreground/80">
+                  快速筛查市场
+                </p>
                 <div className="grid grid-cols-3 gap-1.5">
                   {QUICK_MARKETS.map((m) => (
                     <Link
@@ -232,7 +270,6 @@ export function Sidebar({ collapsible = true }: { collapsible?: boolean }) {
                   </Link>
                 )}
               </div>
-              <p className="mt-2 text-center text-[11px] text-muted-foreground/80">v1.0.0 · 仅供研究学习</p>
             </>
           )}
         </div>

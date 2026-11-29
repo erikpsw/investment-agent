@@ -19,9 +19,11 @@ import { FinancialReportList } from "@/components/financial-report-list";
 
 const FEATURED_STOCKS = [
   { ticker: "sh600519", name: "贵州茅台" },
-  { ticker: "sh601318", name: "中国平安" },
-  { ticker: "hk00700", name: "腾讯控股" },
+  { ticker: "sz300750", name: "宁德时代" },
+  { ticker: "NVDA", name: "英伟达" },
   { ticker: "AAPL", name: "苹果" },
+  { ticker: "MSFT", name: "微软" },
+  { ticker: "hk00700", name: "腾讯控股" },
 ];
 
 type ReportType = "annual" | "q1" | "q2" | "q3" | "all";
@@ -32,7 +34,7 @@ export default function FinancialsPage() {
   const [query, setQuery] = useState("");
   const [selectedTicker, setSelectedTicker] = useState("sh600519");
   const [reportType, setReportType] = useState<ReportType>("annual");
-  const debouncedQuery = useDebounce(query, 300);
+  const debouncedQuery = useDebounce(query, 200);
 
   const { data: searchResults } = useSearch(debouncedQuery, {
     limit: 5,
@@ -55,7 +57,7 @@ export default function FinancialsPage() {
       <Header onSearchClick={() => setSearchOpen(true)} />
       <StockSearch open={searchOpen} onOpenChange={setSearchOpen} />
 
-      <div className="flex-1 space-y-6 p-4 sm:p-6">
+      <div className="mx-auto w-full max-w-7xl flex-1 space-y-6 p-4 sm:p-6 lg:p-8">
         <div>
           <h1 className="text-2xl sm:text-3xl font-bold tracking-tight flex items-center gap-2">
             <FileText className="h-8 w-8" />

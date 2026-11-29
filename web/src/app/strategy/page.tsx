@@ -46,7 +46,7 @@ type LiveCandidate = {
 
 type LiveMomentumResponse = {
   version: string;
-  scope: "reference793" | "mainboard";
+  scope: "all" | "reference793" | "mainboard";
   signal_as_of: string;
   ranking_is_live?: boolean;
   generated_at: string;
@@ -120,7 +120,7 @@ function normalizeTicker(raw: string) {
 
 export default function StrategyPage() {
   const router = useRouter();
-  const [scope, setScope] = useState<"reference793" | "mainboard">("reference793");
+  const [scope, setScope] = useState<"all" | "reference793" | "mainboard">("all");
   const [tab, setTab] = useState<MainTab>("candidates");
   const [view, setView] = useState<"cards" | "table">("cards");
   const [filterMode, setFilterMode] = useState<FilterMode>("all");
@@ -337,8 +337,9 @@ export default function StrategyPage() {
             <div className="inline-flex rounded-lg border border-border/80 bg-muted/60 p-0.5">
               {(
                 [
-                  { id: "reference793", label: "原793池" },
+                  { id: "all", label: "全A股" },
                   { id: "mainboard", label: "沪深主板" },
+                  { id: "reference793", label: "原793池" },
                 ] as const
               ).map((item) => (
                 <button
@@ -513,7 +514,10 @@ export default function StrategyPage() {
               </div>
 
               <div className="text-xs text-muted-foreground tabular-nums">
-                {data.ranking_is_live ? "实时重算排名" : "快照降级排名"} · 截至 {data.signal_as_of} · 报价 {data.live_quotes_count}/{data.candidates.length} 只
+                {data.ranking_is_live
+                  ? `实时扫描全池 ${data.universe_size} 只 · 取前 ${data.candidates.length} 名`
+                  : "快照降级排名"}{" "}
+                · 截至 {data.signal_as_of}
               </div>
             </div>
 

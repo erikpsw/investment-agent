@@ -154,7 +154,7 @@ export default function HomePage() {
             <ChartNoAxesCombined size={22} />
           </span>
           Investment<span className={styles.brandLight}>Agent</span>
-          <span className={styles.beta}>BETA</span>
+          <span className={styles.beta}>LIVE</span>
         </Link>
         <nav className={styles.nav} aria-label={t("主页导航")}>
           <a href="#capabilities">{t("产品能力")}</a>
@@ -249,8 +249,8 @@ export default function HomePage() {
             aria-label={t("Agent 研究流程概念演示")}
           >
             <div className={styles.visualTop}>
-              <span>AGENT INTELLIGENCE ENGINE</span>
-              <span className={styles.demo}>{t("概念演示")}</span>
+              <span>REAL-TIME QUANT ENGINE</span>
+              <span className={styles.demo}>{t("实时引擎")}</span>
             </div>
             <div
               className={styles.orbitScene}
