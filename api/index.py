@@ -44,7 +44,6 @@ from investment.api.routes import (
     search,
     sectors,
     sentiment,
-    strategy,
     tokens,
     watchlists,
 )
@@ -106,7 +105,11 @@ from investment.api.routes import ai_screener
 app.include_router(ai_screener.router, prefix="/api", tags=["ai-screener"])
 app.include_router(disclosure.router, prefix="/api", tags=["disclosure"])
 app.include_router(etfs.router, prefix="/api", tags=["etfs"])
-app.include_router(strategy.router, prefix="/api", tags=["strategy"])
+try:
+    from investment.api.routes import strategy
+    app.include_router(strategy.router, prefix="/api", tags=["strategy"])
+except ImportError:
+    pass
 
 # Listing disclosures is lightweight; keep document download routes local.
 foreign_disclosures = APIRouter()
