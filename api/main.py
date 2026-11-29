@@ -20,6 +20,7 @@ except ImportError:
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.middleware.gzip import GZipMiddleware
 
 if os.getenv("SUPABASE_KEY") and not os.getenv("SUPABASE_ANON_KEY"):
     os.environ["SUPABASE_ANON_KEY"] = os.environ["SUPABASE_KEY"]
@@ -50,6 +51,7 @@ app = FastAPI(
     lifespan=lifespan,
 )
 
+app.add_middleware(GZipMiddleware, minimum_size=1024)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["http://localhost:3000", "http://127.0.0.1:3000"],
@@ -86,6 +88,8 @@ app.include_router(score_tracking.router, prefix="/api", tags=["score-tracking"]
 app.include_router(formula_ranking.router, prefix="/api", tags=["formula-ranking"])
 from investment.api.routes import ai_screener
 app.include_router(ai_screener.router, prefix="/api", tags=["ai-screener"])
+from investment.api.routes import strategy
+app.include_router(strategy.router, prefix="/api", tags=["strategy"])
 
 
 @app.get("/")

@@ -78,10 +78,9 @@ export default function StockDetailPage({ params, searchParams }: PageProps) {
   return (
     <>
       <Header onSearchClick={() => setSearchOpen(true)} />
-      {/^(sh60|sz00)/.test(decodedTicker) && <Link href={`/strategy/stock/${decodedTicker}`} className="mx-4 mt-3 block rounded-lg border p-3 text-sm">查看买卖决策图 →</Link>}
       <StockSearch open={searchOpen} onOpenChange={setSearchOpen} />
 
-      <div className="flex-1 p-3 sm:p-6 space-y-6">
+      <div className="mx-auto w-full max-w-7xl flex-1 space-y-6 p-3 sm:p-6 lg:p-8">
         <div className="flex flex-wrap items-center gap-3">
           <Link href="/dashboard">
             <Button variant="ghost" size="icon" aria-label="返回仪表盘">
@@ -119,7 +118,7 @@ export default function StockDetailPage({ params, searchParams }: PageProps) {
               <Share2 className="h-4 w-4" />
             </Button>
             <Button variant="outline" size="icon" className="min-h-11 min-w-11" aria-label="刷新个股数据" disabled={refreshing} onClick={() => void refresh()}>
-              <RefreshCw className="h-4 w-4" />
+              <RefreshCw className={cn("h-4 w-4", refreshing && "animate-spin")} />
             </Button>
           </div>
         </div>

@@ -204,7 +204,7 @@ def _hk_eastmoney_rows() -> list[dict[str, Any]]:
             "fields": "f2,f3,f6,f8,f9,f10,f12,f14,f20,f21,f23",
         },
         headers={"User-Agent": "Mozilla/5.0"},
-        timeout=12,
+        timeout=5,
     )
     response.raise_for_status()
     entries = (response.json().get("data") or {}).get("diff") or []
@@ -257,7 +257,7 @@ def _yahoo_active_rows(market: str) -> list[dict[str, Any]]:
             "lang": "zh-Hant-HK" if market == "HK" else "en-US",
         },
         headers={"User-Agent": "Mozilla/5.0"},
-        timeout=12,
+        timeout=5,
     )
     response.raise_for_status()
     finance = response.json().get("finance") or {}

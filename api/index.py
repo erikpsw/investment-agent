@@ -26,6 +26,7 @@ if os.getenv("SUPABASE_KEY") and not os.getenv("SUPABASE_ANON_KEY"):
 
 from fastapi import APIRouter, FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.middleware.gzip import GZipMiddleware
 
 from investment.api.routes import (
     disclosure,
@@ -43,6 +44,7 @@ from investment.api.routes import (
     search,
     sectors,
     sentiment,
+    strategy,
     tokens,
     watchlists,
 )
@@ -72,6 +74,7 @@ allow_origins = [
 if frontend_origin:
     allow_origins.append(frontend_origin.rstrip("/"))
 
+app.add_middleware(GZipMiddleware, minimum_size=1024)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=allow_origins,
@@ -103,6 +106,7 @@ from investment.api.routes import ai_screener
 app.include_router(ai_screener.router, prefix="/api", tags=["ai-screener"])
 app.include_router(disclosure.router, prefix="/api", tags=["disclosure"])
 app.include_router(etfs.router, prefix="/api", tags=["etfs"])
+app.include_router(strategy.router, prefix="/api", tags=["strategy"])
 
 # Listing disclosures is lightweight; keep document download routes local.
 foreign_disclosures = APIRouter()

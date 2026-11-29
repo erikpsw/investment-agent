@@ -10,8 +10,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   if (pathname === "/") return <>{children}</>;
   return (
     <Providers>
-      <div className="flex min-h-screen">
-        <aside className="hidden lg:block">
+      <div className="flex min-h-screen bg-background">
+        <aside className="hidden lg:sticky lg:top-0 lg:block lg:h-screen lg:shrink-0">
           <Sidebar />
         </aside>
         <div className="flex min-w-0 flex-1 flex-col pb-[calc(4rem+env(safe-area-inset-bottom))] lg:pb-0">

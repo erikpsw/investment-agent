@@ -12,7 +12,10 @@
       "config": {
         "includeFiles": [
           "storage/market/instrument-catalog.json",
-          "storage/market/sentiment.json"
+          "storage/market/sentiment.json",
+          "storage/market/hot-hk.json",
+          "storage/market/hot-us.json",
+          "storage/market/sectors.json"
         ]
       }
     }

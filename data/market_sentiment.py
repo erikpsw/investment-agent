@@ -1713,13 +1713,53 @@ def _compute_live_sentiment() -> dict[str, Any]:
     }
 
 
+_bg_refresh_lock = threading.Lock()
+_bg_refresh_running = False
+
+
+def _trigger_background_refresh() -> None:
+    global _bg_refresh_running
+    with _bg_refresh_lock:
+        if _bg_refresh_running:
+            return
+        _bg_refresh_running = True
+
+    def _worker() -> None:
+        global _bg_refresh_running
+        try:
+            fresh = _compute_live_sentiment()
+            with _cache_lock:
+                _cache["payload"] = fresh
+                _cache["expires_at"] = time.time() + CACHE_SECONDS
+        except Exception:
+            pass
+        finally:
+            with _bg_refresh_lock:
+                _bg_refresh_running = False
+
+    threading.Thread(target=_worker, daemon=True).start()
+
+
 def get_market_sentiment(force_refresh: bool = False) -> dict[str, Any]:
-    """Return 3-market sentiment payload using TTL cache + snapshot fallback."""
+    """Return 3-market sentiment payload using TTL cache + instant snapshot SWR."""
     now = time.time()
     if not force_refresh:
         with _cache_lock:
             if _cache["payload"] is not None and now < _cache["expires_at"]:
                 return _cache["payload"]
+
+        # Fast cold-start path: serve persisted snapshot immediately (<5ms) and refresh in background.
+        snap = _read_snapshot()
+        if snap and snap.get("markets"):
+            snap_result = {
+                **snap,
+                "stale": False,
+            }
+            with _cache_lock:
+                _cache["payload"] = snap_result
+                _cache["expires_at"] = now + 120.0
+            _trigger_background_refresh()
+            return snap_result
 
     try:
         result = _compute_live_sentiment()

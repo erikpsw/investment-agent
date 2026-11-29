@@ -1,7 +1,12 @@
 from concurrent.futures import ThreadPoolExecutor
 from typing import Any, Optional, List, Dict
 from datetime import datetime
+from urllib.parse import quote
+import math
+import threading
+import time
 import pandas as pd
+import requests
 from .yfinance_client import YFinanceClient
 from .tencent_client import TencentClient
 from .akshare_client import AKShareClient
@@ -24,6 +29,80 @@ GLOBAL_INDICES = (
     ("^IXIC", "纳斯达克综合", "US"),
     ("^DJI", "道琼斯工业指数", "US"),
 )
+
+
+_OVERVIEW_CACHE_TTL = 60.0
+_overview_cache_lock = threading.Lock()
+_overview_cache: Dict[str, Any] = {"expires_at": 0.0, "payload": None}
+
+
+def _fetch_tencent_indices_batch() -> Dict[str, Dict[str, Any]]:
+    """Fetch all A-share indices in a single batched Tencent quote request."""
+    codes = ",".join(code for code, _, _ in A_SHARE_INDICES)
+    resp = requests.get(
+        f"https://qt.gtimg.cn/q={codes}",
+        headers={"User-Agent": "Mozilla/5.0"},
+        timeout=4,
+    )
+    resp.raise_for_status()
+    results: Dict[str, Dict[str, Any]] = {}
+    for line in resp.text.splitlines():
+        if '="' not in line:
+            continue
+        left, right = line.split('="', 1)
+        code = left.replace("v_", "").strip()
+        parts = right.rstrip('";').split("~")
+        if len(parts) < 33:
+            continue
+        try:
+            price = float(parts[3])
+            prev_close = float(parts[4])
+            change = float(parts[31]) if parts[31] else price - prev_close
+            change_pct = float(parts[32]) if parts[32] else ((price / prev_close - 1.0) * 100.0 if prev_close > 0 else 0.0)
+            if math.isfinite(price) and price > 0:
+                results[code] = {
+                    "price": price,
+                    "change": round(change, 2),
+                    "change_percent": round(change_pct, 2),
+                }
+        except (ValueError, IndexError):
+            continue
+    return results
+
+
+def _fetch_yahoo_index_fast(ticker: str) -> Optional[Dict[str, Any]]:
+    """Fetch global index quote via lightweight Yahoo v8 chart meta (~150ms vs 2-3s yfinance .info)."""
+    resp = requests.get(
+        f"https://query1.finance.yahoo.com/v8/finance/chart/{quote(ticker, safe='')}",
+        params={"range": "5d", "interval": "1d"},
+        headers={"User-Agent": "Mozilla/5.0"},
+        timeout=4,
+    )
+    resp.raise_for_status()
+    result = ((resp.json().get("chart") or {}).get("result") or [None])[0] or {}
+    meta = result.get("meta") or {}
+    price = meta.get("regularMarketPrice")
+    prev_close = meta.get("chartPreviousClose") or meta.get("previousClose")
+    closes = [
+        float(c)
+        for c in (((result.get("indicators") or {}).get("quote") or [{}])[0].get("close") or [])
+        if isinstance(c, (int, float)) and math.isfinite(c)
+    ]
+    if price is None and closes:
+        price = closes[-1]
+    if len(closes) >= 2:
+        prev_close = closes[-2]
+    if price is None or not math.isfinite(float(price)):
+        return None
+    price_f = float(price)
+    if prev_close and math.isfinite(float(prev_close)) and float(prev_close) > 0:
+        prev_f = float(prev_close)
+        change = round(price_f - prev_f, 2)
+        change_pct = round((price_f / prev_f - 1.0) * 100.0, 2)
+    else:
+        change = None
+        change_pct = None
+    return {"price": round(price_f, 2), "change": change, "change_percent": change_pct}
 
 
 class StockFetcher:
@@ -401,15 +480,30 @@ class StockFetcher:
         return self.yfinance.get_key_metrics(ticker.upper())
 
     def get_market_overview(self) -> Dict[str, Any]:
-        """获取 A 股、港股和美股主要指数，单个行情失败不影响其他指数。"""
-        indices: List[Dict[str, Any]] = []
+        """并发获取 A 股、港股和美股主要指数，带 60s 内存缓存与降级兜底。"""
+        now = time.time()
+        with _overview_cache_lock:
+            if _overview_cache["payload"] is not None and now < _overview_cache["expires_at"]:
+                return _overview_cache["payload"]
 
-        for code, name, history_ticker in A_SHARE_INDICES:
+        def _load_cn() -> List[Dict[str, Any]]:
+            cn_out: List[Dict[str, Any]] = []
             try:
-                quote = self.tencent.get_index(code, name)
-                if quote.get("price") is None or quote.get("error"):
+                batch = _fetch_tencent_indices_batch()
+            except Exception:
+                batch = {}
+            for code, name, history_ticker in A_SHARE_INDICES:
+                quote = batch.get(code)
+                if not quote:
+                    try:
+                        q = self.tencent.get_index(code, name)
+                        if q.get("price") is not None and not q.get("error"):
+                            quote = q
+                    except Exception:
+                        quote = None
+                if not quote or quote.get("price") is None:
                     continue
-                indices.append({
+                cn_out.append({
                     "code": code,
                     "name": name,
                     "market": "CN",
@@ -418,30 +512,57 @@ class StockFetcher:
                     "change": quote.get("change"),
                     "change_percent": quote.get("change_percent"),
                 })
-            except Exception:
-                continue
+            return cn_out
 
-        for ticker, name, market in GLOBAL_INDICES:
+        def _load_global_one(item: tuple[str, str, str]) -> Optional[Dict[str, Any]]:
+            ticker, name, market = item
+            quote = None
             try:
-                quote = self.yfinance.get_quote(ticker)
-                if quote.get("price") is None or quote.get("error"):
-                    continue
-                indices.append({
-                    "code": ticker,
-                    "name": name,
-                    "market": market,
-                    "history_ticker": ticker,
-                    "price": quote.get("price"),
-                    "change": quote.get("change"),
-                    "change_percent": quote.get("change_percent"),
-                })
+                quote = _fetch_yahoo_index_fast(ticker)
             except Exception:
-                continue
+                quote = None
+            if not quote:
+                try:
+                    q = self.yfinance.get_quote(ticker)
+                    if q.get("price") is not None and not q.get("error"):
+                        quote = q
+                except Exception:
+                    quote = None
+            if not quote or quote.get("price") is None:
+                return None
+            return {
+                "code": ticker,
+                "name": name,
+                "market": market,
+                "history_ticker": ticker,
+                "price": quote.get("price"),
+                "change": quote.get("change"),
+                "change_percent": quote.get("change_percent"),
+            }
 
-        return {
+        with ThreadPoolExecutor(max_workers=6) as executor:
+            cn_future = executor.submit(_load_cn)
+            global_futures = [executor.submit(_load_global_one, item) for item in GLOBAL_INDICES]
+            indices: List[Dict[str, Any]] = list(cn_future.result())
+            for fut in global_futures:
+                res = fut.result()
+                if res is not None:
+                    indices.append(res)
+
+        if not indices:
+            with _overview_cache_lock:
+                if _overview_cache["payload"] is not None:
+                    return _overview_cache["payload"]
+
+        payload = {
             "timestamp": datetime.now().isoformat(),
             "indices": indices,
         }
+        if indices:
+            with _overview_cache_lock:
+                _overview_cache["payload"] = payload
+                _overview_cache["expires_at"] = now + _OVERVIEW_CACHE_TTL
+        return payload
 
     def _is_china_stock(self, ticker: str) -> bool:
         """判断是否为 A 股"""

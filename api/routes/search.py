@@ -8,7 +8,7 @@ import re
 from pathlib import Path
 from typing import List, Dict, Any
 from concurrent.futures import ThreadPoolExecutor
-from fastapi import APIRouter, Query
+from fastapi import APIRouter, Query, Response
 
 # 加载 .env 文件
 try:
@@ -311,6 +311,7 @@ def _search_yfinance(query: str, limit: int = 5) -> List[Dict[str, Any]]:
 
 @router.get("/search", response_model=SearchResponse)
 async def search_stocks(
+    response: Response,
     q: str = Query(..., min_length=1, description="Search query (name or code)"),
     market: str = Query("all", description="Market filter: all, cn, hk, us"),
     limit: int = Query(10, ge=1, le=50, description="Max results"),
@@ -432,6 +433,7 @@ async def search_stocks(
         return 3
     results.sort(key=priority)
 
+    response.headers["Cache-Control"] = "public, max-age=60, s-maxage=300, stale-while-revalidate=900"
     return SearchResponse(
         results=[
             SearchResult(

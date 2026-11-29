@@ -9,7 +9,7 @@ import { MarketOverview } from "@/components/market-overview";
 import { MarketSentimentPanel } from "@/components/market-sentiment";
 import { StockSearch } from "@/components/stock-search";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
+import { cn } from "@/lib/utils";
 import type { HotStockMode } from "@/lib/api";
 
 
@@ -28,42 +28,60 @@ export default function DashboardPage() {
       <Header onSearchClick={() => setSearchOpen(true)} />
       <StockSearch open={searchOpen} onOpenChange={setSearchOpen} />
 
-      <main className="flex-1 space-y-6 p-4 sm:p-6">
-        <div className="flex flex-wrap items-start justify-between gap-4">
-          <div>
-            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight">投资仪表盘</h1>
-            <p className="text-muted-foreground">动态追踪 A 股、港股和美股的市场热点</p>
+      <main className="mx-auto w-full max-w-7xl flex-1 space-y-6 p-4 sm:p-6 lg:p-8">
+        <div className="flex flex-wrap items-end justify-between gap-4 border-b border-border/70 pb-5">
+          <div className="space-y-1">
+            <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">投资仪表盘</h1>
+            <p className="text-sm text-muted-foreground">
+              实时追踪 A 股、港股与美股的核心指数、市场情绪与热点资金动向
+            </p>
           </div>
-          <Button onClick={() => setSearchOpen(true)}><Search className="mr-2 h-4 w-4" />搜索股票或 ETF</Button>
+          <Button onClick={() => setSearchOpen(true)} className="shadow-xs">
+            <Search className="mr-2 h-4 w-4" />
+            搜索股票或 ETF
+          </Button>
         </div>
 
         <MarketOverview />
 
         <MarketSentimentPanel />
 
-        <Card>
-          <CardContent className="flex flex-wrap items-center justify-between gap-3 py-4">
-            <div className="flex items-center gap-2 font-medium"><TrendingUp className="h-5 w-5 text-primary" />热门股票排行</div>
-            <div className="flex flex-wrap gap-2">
-              {MODES.map((item) => (
-                <Button
-                  key={item.value}
-                  size="sm"
-                  variant={mode === item.value ? "default" : "outline"}
-                  onClick={() => setMode(item.value)}
-                >
-                  {item.label}
-                </Button>
-              ))}
+        <section className="space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border/80 bg-card px-4 py-3 shadow-xs">
+            <div className="flex items-center gap-2 font-semibold tracking-tight">
+              <TrendingUp className="h-4 w-4 text-primary" />
+              <span>热门股票排行</span>
             </div>
-          </CardContent>
-        </Card>
+            <div className="inline-flex rounded-lg border border-border/70 bg-muted/60 p-1">
+              {MODES.map((item) => {
+                const active = mode === item.value;
+                return (
+                  <button
+                    key={item.value}
+                    type="button"
+                    onClick={() => setMode(item.value)}
+                    className={cn(
+                      "rounded-md px-3 py-1 text-xs font-medium transition-all",
+                      active
+                        ? "bg-card text-foreground shadow-xs"
+                        : "text-muted-foreground hover:text-foreground"
+                    )}
+                  >
+                    {item.label}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
 
-        <HotStockSection market="CN" mode={mode} />
-        <HotStockSection market="HK" mode={mode} />
-        <HotStockSection market="US" mode={mode} />
+          <HotStockSection market="CN" mode={mode} />
+          <HotStockSection market="HK" mode={mode} />
+          <HotStockSection market="US" mode={mode} />
+        </section>
 
-        <p className="text-center text-xs text-muted-foreground">热度来自成交额、涨跌幅、换手率和量比的综合评分，仅供参考，不构成投资建议。</p>
+        <p className="pb-2 text-center text-xs text-muted-foreground">
+          热度来自成交额、涨跌幅、换手率和量比的综合评分，仅供参考，不构成投资建议。
+        </p>
       </main>
     </>
   );

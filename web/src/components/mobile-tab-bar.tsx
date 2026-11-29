@@ -36,7 +36,7 @@ export function MobileTabBar() {
     <nav
       data-slot="mobile-tab-bar"
       aria-label="移动端主导航"
-      className="fixed inset-x-0 bottom-0 z-40 border-t bg-background/95 pb-[env(safe-area-inset-bottom)] backdrop-blur supports-[backdrop-filter]:bg-background/80 lg:hidden"
+      className="fixed inset-x-0 bottom-0 z-40 border-t border-border/80 bg-background/90 pb-[env(safe-area-inset-bottom)] backdrop-blur-md supports-[backdrop-filter]:bg-background/75 lg:hidden"
     >
       <ul className="grid grid-cols-5">
         {items.map((item) => {
@@ -47,13 +47,20 @@ export function MobileTabBar() {
                 href={item.href}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "flex h-14 min-h-11 flex-col items-center justify-center gap-1 text-[11px] font-medium transition-colors",
+                  "flex h-14 min-h-11 flex-col items-center justify-center gap-0.5 text-[11px] font-medium transition-colors",
                   active
-                    ? "text-primary"
+                    ? "text-primary font-semibold"
                     : "text-muted-foreground hover:text-foreground",
                 )}
               >
-                <item.icon className="h-5 w-5" aria-hidden="true" />
+                <span
+                  className={cn(
+                    "flex h-7 w-11 items-center justify-center rounded-full transition-colors",
+                    active && "bg-primary/10"
+                  )}
+                >
+                  <item.icon className="h-4 w-4" aria-hidden="true" />
+                </span>
                 <span>{item.name}</span>
               </Link>
             </li>

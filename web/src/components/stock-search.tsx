@@ -15,6 +15,8 @@ import { Badge } from "@/components/ui/badge";
 import { useSearch } from "@/hooks/use-search";
 import { useDebounce } from "@/hooks/use-debounce";
 
+const QUICK_PICKS = ["茅台", "苹果", "腾讯", "AAPL", "NVDA"];
+
 interface StockSearchProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
@@ -23,7 +25,7 @@ interface StockSearchProps {
 export function StockSearch({ open, onOpenChange }: StockSearchProps) {
   const router = useRouter();
   const [query, setQuery] = React.useState("");
-  const debouncedQuery = useDebounce(query, 300);
+  const debouncedQuery = useDebounce(query, 200);
 
   const { data, isLoading, isError } = useSearch(debouncedQuery, {
     limit: 10,
@@ -49,9 +51,9 @@ export function StockSearch({ open, onOpenChange }: StockSearchProps) {
 
   const marketBadge = (market: string) => {
     const variants: Record<string, { label: string; className: string }> = {
-      CN: { label: "A股", className: "bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-200" },
-      HK: { label: "港股", className: "bg-purple-100 text-purple-800 dark:bg-purple-900 dark:text-purple-200" },
-      US: { label: "美股", className: "bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200" },
+      CN: { label: "A股", className: "border-rose-200 bg-rose-50 text-rose-700 dark:border-rose-800/60 dark:bg-rose-950/60 dark:text-rose-300" },
+      HK: { label: "港股", className: "border-violet-200 bg-violet-50 text-violet-700 dark:border-violet-800/60 dark:bg-violet-950/60 dark:text-violet-300" },
+      US: { label: "美股", className: "border-blue-200 bg-blue-50 text-blue-700 dark:border-blue-800/60 dark:bg-blue-950/60 dark:text-blue-300" },
     };
     const v = variants[market] || { label: market, className: "" };
     return <Badge variant="outline" className={v.className}>{v.label}</Badge>;
@@ -77,16 +79,22 @@ export function StockSearch({ open, onOpenChange }: StockSearchProps) {
           </CommandEmpty>
         ) : query.length === 0 ? (
           <CommandEmpty>
-            <div className="flex flex-col items-center gap-2 py-6">
-              <Search className="h-10 w-10 text-muted-foreground" />
+            <div className="flex flex-col items-center gap-2.5 py-6">
+              <Search className="h-9 w-9 text-muted-foreground/70" />
               <p className="text-sm text-muted-foreground">
                 输入公司名称或股票代码开始搜索
               </p>
-              <div className="flex gap-2 mt-2">
-                <Badge variant="secondary">茅台</Badge>
-                <Badge variant="secondary">苹果</Badge>
-                <Badge variant="secondary">腾讯</Badge>
-                <Badge variant="secondary">AAPL</Badge>
+              <div className="mt-1 flex flex-wrap justify-center gap-1.5">
+                {QUICK_PICKS.map((term) => (
+                  <button
+                    key={term}
+                    type="button"
+                    onClick={() => setQuery(term)}
+                    className="rounded-full border border-border bg-secondary/80 px-2.5 py-0.5 text-xs font-medium text-secondary-foreground transition-colors hover:border-primary/40 hover:bg-accent"
+                  >
+                    {term}
+                  </button>
+                ))}
               </div>
             </div>
           </CommandEmpty>
@@ -103,17 +111,17 @@ export function StockSearch({ open, onOpenChange }: StockSearchProps) {
               >
                 <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-secondary">
                   {result.market === "CN" ? (
-                    <TrendingUp className="h-5 w-5 text-red-600" />
+                    <TrendingUp className="h-5 w-5 text-rose-600 dark:text-rose-400" />
                   ) : (
                     <Building2 className="h-5 w-5 text-primary" />
                   )}
                 </div>
-                <div className="flex-1 min-w-0">
+                <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-2">
-                    <span className="font-medium truncate">{result.name}</span>
+                    <span className="truncate font-medium">{result.name}</span>
                     {marketBadge(result.market)}
                   </div>
-                  <p className="text-sm text-muted-foreground">{result.code}</p>
+                  <p className="font-mono text-xs text-muted-foreground">{result.code}</p>
                 </div>
               </CommandItem>
             ))}
