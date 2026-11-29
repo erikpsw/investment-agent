@@ -1,11 +1,13 @@
 """
 Stock Quotes API Routes
 """
+from __future__ import annotations
+
 import asyncio
 import threading
 import time
 from datetime import datetime
-from typing import Any, Dict, Tuple
+from typing import Any, Dict, Optional, Tuple
 
 from fastapi import APIRouter, HTTPException, Response
 
@@ -21,7 +23,7 @@ _quote_cache_lock = threading.Lock()
 _quote_cache: Dict[str, Tuple[float, Dict[str, Any]]] = {}
 
 
-def _cache_get(key: str) -> Dict[str, Any] | None:
+def _cache_get(key: str) -> Optional[Dict[str, Any]]:
     now = time.time()
     with _quote_cache_lock:
         entry = _quote_cache.get(key)

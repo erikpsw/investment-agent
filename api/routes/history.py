@@ -1,10 +1,12 @@
 """
 Historical Data API Routes
 """
+from __future__ import annotations
+
 import asyncio
 import threading
 import time
-from typing import Dict, Tuple
+from typing import Dict, Optional, Tuple
 
 from fastapi import APIRouter, HTTPException, Query, Response
 
@@ -20,7 +22,7 @@ _history_cache_lock = threading.Lock()
 _history_cache: Dict[Tuple[str, str, str], Tuple[float, HistoryResponse]] = {}
 
 
-def _history_cache_get(key: Tuple[str, str, str]) -> HistoryResponse | None:
+def _history_cache_get(key: Tuple[str, str, str]) -> Optional[HistoryResponse]:
     now = time.time()
     with _history_cache_lock:
         entry = _history_cache.get(key)
