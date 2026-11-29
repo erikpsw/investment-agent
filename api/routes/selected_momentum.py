@@ -1,4 +1,4 @@
-"""Selected policy snapshot, real-time candidate enrichment, and non-executing scenarios."""
+"""Selected policy snapshot, true real-time momentum re-ranking, and non-executing scenarios."""
 from __future__ import annotations
 
 import json
@@ -45,7 +45,6 @@ def _fetch_live_csi300_gate() -> Optional[Dict[str, Any]]:
     latest_date = str(bars[-1][0])
     latest_close = closes[-1]
 
-    # Overlay live intraday quote if available for today
     change_pct: Optional[float] = None
     try:
         q_resp = requests.get(
@@ -83,8 +82,91 @@ def _fetch_live_csi300_gate() -> Optional[Dict[str, Any]]:
     }
 
 
+def _fetch_eastmoney_momentum_page(fs: str, pn: int) -> List[Dict[str, Any]]:
+    resp = requests.get(
+        "https://push2.eastmoney.com/api/qt/clist/get",
+        params={
+            "pn": str(pn),
+            "pz": "100",
+            "po": "1",
+            "np": "1",
+            "fltt": "2",
+            "fid": "f24",  # 60-day (~12-week) momentum descending
+            "fs": fs,
+            "fields": "f2,f3,f8,f12,f14,f24",
+        },
+        headers={"User-Agent": "Mozilla/5.0"},
+        timeout=5,
+        verify=True,
+    )
+    resp.raise_for_status()
+    return (resp.json().get("data") or {}).get("diff") or []
+
+
+def _fetch_live_momentum_ranking(
+    scope: Literal["mainboard", "reference793"],
+    universe: Optional[Dict[str, str]],
+) -> List[Dict[str, Any]]:
+    """Live 60-trading-day (~12-week) momentum re-ranking via Eastmoney Push2."""
+    if scope == "mainboard":
+        fs = "m:0+t:6,m:1+t:2"
+        pages = [_fetch_eastmoney_momentum_page(fs, 1)]
+    else:
+        fs = "m:0+t:6,m:0+t:80,m:1+t:2,m:1+t:23"
+        with ThreadPoolExecutor(max_workers=8) as pool:
+            pages = list(
+                pool.map(lambda p: _fetch_eastmoney_momentum_page(fs, p), range(1, 9))
+            )
+
+    seen: set[str] = set()
+    rows: List[Dict[str, Any]] = []
+    for diff in pages:
+        for row in diff:
+            code = str(row.get("f12") or "")
+            if not code.isdigit() or len(code) != 6:
+                continue
+            name = str(row.get("f14") or code)
+            if "ST" in name.upper():
+                continue
+            ticker = ("sh" if code.startswith("6") else "sz") + code
+            if ticker in seen:
+                continue
+            if scope == "reference793" and universe is not None and ticker not in universe:
+                continue
+            px = row.get("f2")
+            m60 = row.get("f24")
+            pct = row.get("f3")
+            turnover = row.get("f8")
+            if (
+                not isinstance(px, (int, float))
+                or not isinstance(m60, (int, float))
+                or not math.isfinite(px)
+                or not math.isfinite(m60)
+                or px <= 0
+            ):
+                continue
+            seen.add(ticker)
+            rows.append({
+                "ticker": ticker,
+                "name": name,
+                "momentum_pct": round(float(m60), 2),
+                "live_price": round(float(px), 2),
+                "live_change_pct": round(float(pct), 2)
+                if isinstance(pct, (int, float)) and math.isfinite(pct)
+                else None,
+                "turnover_rate": round(float(turnover), 2)
+                if isinstance(turnover, (int, float)) and math.isfinite(turnover)
+                else None,
+                "is_live_quote": True,
+                "native_quote": None,
+            })
+
+    rows.sort(key=lambda r: -r["momentum_pct"])
+    return [dict(r, rank=i + 1) for i, r in enumerate(rows[:40])]
+
+
 def _fetch_batch_quotes(tickers: List[str]) -> Dict[str, Dict[str, Any]]:
-    """Fetch real-time A-share quotes for up to ~60 tickers in a single batched Tencent call."""
+    """Fallback batched Tencent real-time quotes for snapshot candidates."""
     if not tickers:
         return {}
     resp = requests.get(
@@ -115,13 +197,12 @@ def _fetch_batch_quotes(tickers: List[str]) -> Dict[str, Dict[str, Any]]:
                 else (((price / prev_close) - 1.0) * 100.0 if prev_close > 0 else 0.0)
             )
             turnover = float(parts[38]) if parts[38] else None
-            quote_ts = parts[30] if len(parts) > 30 else ""
             quotes[code] = {
                 "price": round(price, 2),
-                "prev_close": round(prev_close, 2) if prev_close > 0 else None,
                 "change_pct": round(change_pct, 2),
-                "turnover_rate": round(turnover, 2) if turnover is not None and math.isfinite(turnover) else None,
-                "quote_time": quote_ts,
+                "turnover_rate": round(turnover, 2)
+                if turnover is not None and math.isfinite(turnover)
+                else None,
             }
         except (ValueError, IndexError):
             continue
@@ -184,7 +265,7 @@ def live_momentum_dashboard(
     scope: Literal["mainboard", "reference793"] = "reference793",
     refresh: bool = False,
 ):
-    """Real-time enriched momentum dashboard: live CSI 300 MA120 gate + batched live candidate quotes."""
+    """Real-time momentum workbench: live CSI 300 MA120 gate + live 60-day momentum re-ranking."""
     now = time.time()
     if not refresh:
         with _live_cache_lock:
@@ -201,22 +282,25 @@ def live_momentum_dashboard(
 
     report = json.loads(path.read_text(encoding="utf-8"))
     report.pop("_rankings", None)
-    candidates = report.get("candidates") or []
-    tickers = [c["ticker"] for c in candidates if c.get("ticker")]
+    universe: Optional[Dict[str, str]] = None
+    if scope == "reference793":
+        u_path = REPORT.with_name("momentum-universe.json")
+        if u_path.exists():
+            universe = json.loads(u_path.read_text(encoding="utf-8")).get("universe")
 
     live_market: Optional[Dict[str, Any]] = None
-    live_quotes: Dict[str, Dict[str, Any]] = {}
+    live_ranked: List[Dict[str, Any]] = []
     with ThreadPoolExecutor(max_workers=2) as pool:
         f_market = pool.submit(_fetch_live_csi300_gate)
-        f_quotes = pool.submit(_fetch_batch_quotes, tickers)
+        f_rank = pool.submit(_fetch_live_momentum_ranking, scope, universe)
         try:
             live_market = f_market.result()
         except Exception:
             live_market = None
         try:
-            live_quotes = f_quotes.result()
+            live_ranked = f_rank.result()
         except Exception:
-            live_quotes = {}
+            live_ranked = []
 
     if live_market is None:
         fallback = report.get("market") or {}
@@ -233,14 +317,36 @@ def live_momentum_dashboard(
             "is_live": False,
         }
 
+    ranking_is_live = len(live_ranked) >= 20
+    if ranking_is_live:
+        base_candidates = live_ranked
+        signal_as_of = live_market["as_of"] or report.get("signal_as_of")
+    else:
+        # Fallback to snapshot list + Tencent live quotes
+        snap_candidates = report.get("candidates") or []
+        tickers = [c["ticker"] for c in snap_candidates if c.get("ticker")]
+        try:
+            live_quotes = _fetch_batch_quotes(tickers)
+        except Exception:
+            live_quotes = {}
+        base_candidates = []
+        for c in snap_candidates:
+            q = live_quotes.get(c["ticker"])
+            fallback_px = (c.get("native_quote") or {}).get("price")
+            base_candidates.append({
+                **c,
+                "live_price": q["price"] if q else fallback_px,
+                "live_change_pct": q["change_pct"] if q else None,
+                "turnover_rate": q.get("turnover_rate") if q else None,
+                "is_live_quote": q is not None,
+            })
+        signal_as_of = report.get("signal_as_of")
+
     allow_open = bool(live_market["allow_open"])
     enriched_candidates: List[Dict[str, Any]] = []
-    for c in candidates:
-        ticker = c["ticker"]
-        q = live_quotes.get(ticker)
-        fallback_px = (c.get("native_quote") or {}).get("price")
-        live_px = q["price"] if q else fallback_px
-        change_pct = q["change_pct"] if q else None
+    for c in base_candidates:
+        live_px = c.get("live_price")
+        change_pct = c.get("live_change_pct")
         ref_stop = round(live_px * 0.88, 2) if live_px else None
 
         if not allow_open:
@@ -258,11 +364,7 @@ def live_momentum_dashboard(
 
         enriched_candidates.append({
             **c,
-            "live_price": live_px,
-            "live_change_pct": change_pct,
-            "turnover_rate": q.get("turnover_rate") if q else None,
             "reference_stop": ref_stop,
-            "is_live_quote": q is not None,
             "signal": signal,
             "signal_label": signal_label,
         })
@@ -271,12 +373,13 @@ def live_momentum_dashboard(
     payload = {
         "version": report.get("version"),
         "scope": scope,
-        "signal_as_of": report.get("signal_as_of"),
+        "signal_as_of": signal_as_of,
+        "ranking_is_live": ranking_is_live,
         "generated_at": report.get("generated_at"),
         "fetched_at": fetched_at,
         "universe_size": report.get("universe_size"),
-        "ranked_count": report.get("ranked_count"),
-        "live_quotes_count": len(live_quotes),
+        "ranked_count": len(enriched_candidates) if ranking_is_live else report.get("ranked_count"),
+        "live_quotes_count": sum(1 for c in enriched_candidates if c.get("is_live_quote")),
         "market": live_market,
         "allow_open": allow_open,
         "candidates": enriched_candidates,

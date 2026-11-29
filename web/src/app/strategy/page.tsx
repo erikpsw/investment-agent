@@ -48,6 +48,7 @@ type LiveMomentumResponse = {
   version: string;
   scope: "reference793" | "mainboard";
   signal_as_of: string;
+  ranking_is_live?: boolean;
   generated_at: string;
   fetched_at: string;
   universe_size: number;
@@ -147,10 +148,13 @@ export default function StrategyPage() {
     detail: string;
   } | null>(null);
 
+  const [refreshTick, setRefreshTick] = useState(0);
+
   const query = useQuery<LiveMomentumResponse>({
-    queryKey: ["strategy-momentum-live", scope],
+    queryKey: ["strategy-momentum-live", scope, refreshTick],
     queryFn: async () => {
-      const r = await fetch(`/api/strategy/momentum-live?scope=${scope}`);
+      const qs = refreshTick > 0 ? `&refresh=true` : "";
+      const r = await fetch(`/api/strategy/momentum-live?scope=${scope}${qs}`);
       if (!r.ok) throw new Error("实时策略数据加载失败，请稍后重试");
       return r.json();
     },
@@ -176,8 +180,8 @@ export default function StrategyPage() {
     });
   }, [data, filterMode, keyword]);
 
-  const handleForceRefresh = async () => {
-    await query.refetch();
+  const handleForceRefresh = () => {
+    setRefreshTick((t) => t + 1);
   };
 
   const handleJump = (e: React.FormEvent) => {
@@ -509,7 +513,7 @@ export default function StrategyPage() {
               </div>
 
               <div className="text-xs text-muted-foreground tabular-nums">
-                实时报价已覆盖 {data.live_quotes_count}/{data.candidates.length} 只 · 动量排名周期 {data.signal_as_of}
+                {data.ranking_is_live ? "实时重算排名" : "快照降级排名"} · 截至 {data.signal_as_of} · 报价 {data.live_quotes_count}/{data.candidates.length} 只
               </div>
             </div>
 
