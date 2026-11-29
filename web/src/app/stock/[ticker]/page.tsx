@@ -7,6 +7,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { StockFormulaScore } from "@/components/stock-formula-score";
+import { CapitalFlowCard } from "@/components/capital-flow-card";
 import { SecurityFundamentals } from "@/components/security-fundamentals";
 import { AddToWatchlistButton } from "@/components/add-to-watchlist-button";
 import { detailValuation } from "@/lib/detail-valuation";
@@ -125,6 +126,7 @@ export default function StockDetailPage({ params, searchParams }: PageProps) {
         {message && <p role="status" className="rounded-md border p-3 text-sm">{message}</p>}
 
         <StockFormulaScore key={`formula:${decodedTicker}:${formulaMode}`} ticker={decodedTicker} mode={formulaMode} onModeChange={changeFormulaMode} />
+        <CapitalFlowCard ticker={decodedTicker} />
         <div className="grid min-w-0 gap-4 lg:grid-cols-3 sm:gap-6">
           <div className="min-w-0 lg:col-span-2 space-y-4 sm:space-y-6">
             <Card>

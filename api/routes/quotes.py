@@ -12,6 +12,7 @@ from typing import Any, Dict, Optional, Tuple
 from fastapi import APIRouter, HTTPException, Response
 
 from investment.data import StockFetcher
+from investment.data.capital_flow import get_stock_capital_flow
 from investment.api.schemas import StockQuote, MarketOverview, MarketIndex
 
 router = APIRouter()
@@ -155,6 +156,21 @@ async def get_market_overview(response: Response):
             ],
             timestamp=datetime.now().isoformat(),
         )
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+@router.get("/stock/capital-flow/{ticker}")
+async def get_capital_flow(ticker: str, response: Response, refresh: bool = False):
+    """Get institutional capital flow & chip-accumulation analysis for a stock."""
+    try:
+        result = await asyncio.to_thread(get_stock_capital_flow, ticker, refresh)
+        response.headers["Cache-Control"] = (
+            "no-store"
+            if refresh
+            else "public, max-age=60, s-maxage=120, stale-while-revalidate=600"
+        )
+        return {"status": "ok", "result": result}
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
 

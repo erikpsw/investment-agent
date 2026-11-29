@@ -1,42 +1,524 @@
 "use client";
-import { useEffect,useRef,useState } from "react";
+
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import {LiveDecisionMonitor} from "@/components/live-decision-monitor";
-import { createChart,CandlestickSeries,HistogramSeries,LineSeries,createSeriesMarkers,ColorType,Time,SeriesMarker } from "lightweight-charts";
-type Trade={entry_date:string;exit_date:string;entry_price:number;exit_price:number;exit_reason:string;ret_pct:number};
-type Payload={ticker:string;name:string;price_basis:string;bars:[string,number,number,number,number,number][];trades:Trade[];eligibility:string;in_reference793:boolean};
-type Gate={signal_as_of:string;selected_rank:{rank:number;momentum_pct:number}|null;market:{as_of:string;close:number;ma:number};allow_new_by_snapshot:boolean};
-const reasons:Record<string,string>={stop:'12%止损',time:'持有到期',end_of_period:'回测期末统计清算'};
+import { ArrowLeft, RefreshCw, ShieldAlert, ShieldCheck } from "lucide-react";
+import {
+  CandlestickSeries,
+  ColorType,
+  HistogramSeries,
+  LineSeries,
+  SeriesMarker,
+  Time,
+  createChart,
+  createSeriesMarkers,
+} from "lightweight-charts";
 
-type Analysis={name:string;in_reference793:boolean;eligibility:string;analyzed_at:string;stock_as_of:string;signal_as_of:string;momentum_pct:number|null;data_fresh:boolean;bars:Payload['bars'];market:Gate['market']&{allow_open:boolean};note:string};
+import { CapitalFlowCard } from "@/components/capital-flow-card";
+import { LiveDecisionMonitor } from "@/components/live-decision-monitor";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { cn } from "@/lib/utils";
 
-export function MomentumDecisionChart({ticker,scope="reference793"}:{ticker:string;scope?:string}){
- const [data,setData]=useState<Payload|null>(null),[error,setError]=useState(''),[selected,setSelected]=useState(-1);
- const [rank,setRank]=useState<{rank:number;momentum_pct:number}|null>(null),[gate,setGate]=useState<Gate|null>(null);
- const [analysis,setAnalysis]=useState<Analysis|null>(null),[analyzing,setAnalyzing]=useState(false),[analysisError,setAnalysisError]=useState('');
- async function refresh(signal?:AbortSignal){setAnalyzing(true);setAnalysis(null);setAnalysisError('');try{const r=await fetch(`/api/strategy/reanalyze/${encodeURIComponent(ticker)}`,{cache:'no-store',signal});const a=await r.json();if(!r.ok)throw Error(a.detail??'重新分析失败');if(!signal?.aborted){setAnalysis(a);setData(previous=>previous??{ticker,name:a.name,price_basis:'hfq',bars:a.bars,trades:[],eligibility:a.eligibility,in_reference793:a.in_reference793});setSelected(-1);}}catch(e){if(e instanceof Error&&e.name!=='AbortError')setAnalysisError(e.message);}finally{if(!signal?.aborted)setAnalyzing(false);}}
- const container=useRef<HTMLDivElement>(null);
- useEffect(()=>{const abort=new AbortController();
-  async function load(){try{const r=await fetch(`/strategy/momentum/${encodeURIComponent(ticker)}.json.gz`,{signal:abort.signal});if(!r.ok)throw Error('该股票没有历史回测图表；正在另行获取行情，重新分析当前走势。');const bytes=new Uint8Array(await r.arrayBuffer());let text:string;if(bytes[0]===31&&bytes[1]===139){text=await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).text();}else{text=new TextDecoder().decode(bytes);}const p=JSON.parse(text) as Payload;if(p.ticker!==ticker||p.price_basis!=='hfq')throw Error('图表身份或价格口径不匹配');setData(p);setSelected(-1);}catch(e){if(e instanceof Error&&e.name!=='AbortError')setError(e.message);}}
-  setData(null);setGate(null);setRank(null);setError('');void load();void refresh(abort.signal);
-  fetch(`/api/strategy/momentum-selected?scope=${scope}&ticker=${encodeURIComponent(ticker)}`,{signal:abort.signal}).then(r=>r.json()).then((g:Gate)=>{setGate(g);setRank(g.selected_rank);}).catch(()=>{});
-  return()=>abort.abort();
- },[ticker,scope]);
- useEffect(()=>{if(!data||!container.current)return;const host=container.current;
-  const bars=selected<0&&analysis?analysis.bars:data.bars;
-  const chart=createChart(host,{width:host.clientWidth,height:440,layout:{background:{type:ColorType.Solid,color:'transparent'},textColor:'#8993a4'},grid:{vertLines:{color:'#8893a420'},horzLines:{color:'#8893a420'}}});
-  const candles=chart.addSeries(CandlestickSeries,{upColor:'#ef4444',downColor:'#10b981',borderVisible:false,wickUpColor:'#ef4444',wickDownColor:'#10b981'});
-  candles.setData(bars.map(b=>({time:b[0] as Time,open:b[1],high:b[2],low:b[3],close:b[4]})));
-  const vol=chart.addSeries(HistogramSeries,{priceScaleId:'',priceFormat:{type:'volume'}});vol.priceScale().applyOptions({scaleMargins:{top:.83,bottom:0}});vol.setData(bars.map(b=>({time:b[0] as Time,value:b[5],color:b[4]>=b[1]?'#ef444455':'#10b98155'})));
-  const markers:SeriesMarker<Time>[]=(selected<0?[]:data.trades).flatMap(t=>[{time:t.entry_date as Time,position:'belowBar' as const,color:'#2563eb',shape:'arrowUp' as const,text:'回测买入'},{time:t.exit_date as Time,position:'aboveBar' as const,color:'#f97316',shape:'arrowDown' as const,text:reasons[t.exit_reason]??t.exit_reason}]);markers.sort((a,b)=>String(a.time).localeCompare(String(b.time)));createSeriesMarkers(candles,markers);
-  const trade=data.trades[selected];if(trade){const stop=chart.addSeries(LineSeries,{color:'#d946ef',lineWidth:2,priceLineVisible:false,lastValueVisible:false,title:'回测参考止损'});stop.setData(bars.filter(b=>b[0]>=trade.entry_date&&b[0]<=trade.exit_date).map(b=>({time:b[0] as Time,value:trade.entry_price*.88})));const first=bars.findIndex(b=>b[0]===trade.entry_date),last=bars.findIndex(b=>b[0]===trade.exit_date);chart.timeScale().setVisibleLogicalRange({from:Math.max(0,first-15),to:Math.min(bars.length-1,last+15)});}else chart.timeScale().setVisibleLogicalRange({from:Math.max(0,bars.length-180),to:bars.length-1});
-  const observer=new ResizeObserver(()=>chart.applyOptions({width:host.clientWidth}));observer.observe(host);return()=>{observer.disconnect();chart.remove();};
- },[data,selected,analysis]);
- return <div className="space-y-5"><Link className="text-sm underline" href="/strategy">← 返回策略</Link><h1 className="text-2xl font-bold">{data?.name??ticker} · 买卖决策图</h1>{error&&<p role="alert" className="rounded border p-4">{error}</p>}{!data&&!error&&<p>正在加载K线与决策点…</p>}
- <section className="rounded-xl border p-4 space-y-3"><div className="flex items-center justify-between gap-3"><h2 className="font-semibold">当前重新分析 · 原动量策略</h2><button className="rounded border px-3 py-2 disabled:opacity-50" disabled={analyzing} onClick={()=>void refresh()}>{analyzing?'重新获取行情并计算…':'重新分析这只股票'}</button></div>{analysisError&&<p role="alert">{analysisError} 当前结论已清空；下方归档仅供回看。</p>}{analysis&&<><p className="font-semibold">{scope==='reference793'&&data&&!data.in_reference793?'不在原793只策略池：仅展示计算，不产生原策略介入结论':scope==='mainboard'&&data&&data.eligibility==='excluded_board'?'不在自定义主板池：仅展示计算':!analysis.data_fresh?'行情日期未通过检查，暂停当前判断':!analysis.market.allow_open?'当前不新增：沪深300未站上MA120':analysis.momentum_pct===null?'周线历史不足，暂不能介入':'大盘门槛通过：等待整池排名、周度时点及账户空位确认'}</p><p className="text-sm">该股日线截至 {analysis.stock_as_of}；已完成周线 {analysis.signal_as_of}；12周动量 {analysis.momentum_pct?.toFixed(2)??'不足'}%。沪深300 {analysis.market.close.toFixed(2)} / MA120 {analysis.market.ma.toFixed(2)}。</p><p className="text-sm">整池排名：{gate&&gate.signal_as_of===analysis.signal_as_of&&rank?`快照排名 ${rank.rank}（周信号日期一致，非本次全池重排）`:'当前没有同日期的可用整池排名'}。每周补空位，单笔目标权益5%；实际入场价下跌12%或原持有计数到期考虑退出，遵守T+1。</p><p className="text-xs text-muted-foreground">计算时间 {analysis.analyzed_at}。{analysis.note} 重新分析不会产生个人真实买卖记录。</p></>}</section>
- <LiveDecisionMonitor ticker={ticker}/>{data&&<><section className="grid gap-3 md:grid-cols-3"><div className="rounded-xl border p-4"><p className="text-sm text-muted-foreground">所选股票池候选判断</p><p className="mt-2 font-semibold">{scope==='reference793'&&!data.in_reference793?'不在原793只回测池':scope==='mainboard'&&data.eligibility==='excluded_board'?'自定义主板池已排除':rank?`排名 ${rank.rank} · 12周 ${rank.momentum_pct.toFixed(2)}%`:'未进入有效主板排名'}</p></div><div className="rounded-xl border p-4"><p className="text-sm text-muted-foreground">大盘门槛</p><p className="mt-2 font-semibold">{gate?gate.allow_new_by_snapshot?'大盘允许新增，仍须检查空位和时点':'停止新增':'数据待核验'}</p><p className="mt-2 text-xs">{gate?.market.as_of} 收盘 {gate?.market.close.toFixed(2)} / MA120 {gate?.market.ma.toFixed(2)}</p></div><div className="rounded-xl border p-4"><p className="text-sm text-muted-foreground">退出判断</p><p className="mt-2 text-sm">实际入场价×88%止损，原持有计数到期退出；排名下降不单独触发卖出。</p></div></section>
- <section className="rounded-xl border p-4"><div className="flex gap-2"><button className="rounded border px-3 py-2" aria-pressed={selected<0} onClick={()=>setSelected(-1)}>当前走势与判断</button><button className="rounded border px-3 py-2" disabled={!data.trades.length} aria-pressed={selected>=0} onClick={()=>setSelected(data.trades.length-1)}>历史回测回放</button></div><h2 className="mt-3 font-semibold">{selected<0?analysis?`重新获取的后复权日线 · 截至 ${analysis.stock_as_of}`:'归档走势 · 等待重新分析':'历史后复权K线 · 回测模拟买卖'}</h2><p className="mt-2 text-sm text-muted-foreground">当前模式不显示历史买卖箭头。切换回测回放后：蓝色箭头=原793只回测买入；橙色箭头=回测卖出；紫线=所选交易约12%止损线。不是你的实际成交，也不是主板范围回测结果。图中价格不可直接用于下单。</p><div ref={container} className="mt-4 w-full" style={{height:440}}/><p className="mt-2 text-xs text-muted-foreground">{selected<0&&analysis?'本次日线截至':'图表归档截至'} {selected<0&&analysis?analysis.stock_as_of:data.bars.at(-1)?.[0]}。买卖点是事后执行记录，不能视为当时可知的未来预测。</p></section>
- <section className="rounded-xl border p-4"><h2 className="font-semibold">交易记录 · 点击定位K线</h2>{data.trades.length===0?<p className="mt-3 text-sm">没有原793只回测的交易记录，不伪造买卖点。新主板池交易回测尚未计算。</p>:<div className="mt-3 max-h-72 overflow-auto"><table className="w-full min-w-[550px] text-left text-sm"><thead><tr><th>买入日期</th><th>卖出日期</th><th>原因</th><th>净收益率</th><th>定位</th></tr></thead><tbody>{data.trades.map((t,i)=><tr key={`${t.entry_date}-${i}`} className="border-b"><td className="py-3">{t.entry_date}</td><td>{t.exit_date}</td><td>{reasons[t.exit_reason]??t.exit_reason}</td><td>{t.ret_pct.toFixed(2)}%</td><td><button className="rounded border px-3 py-1" onClick={()=>setSelected(i)}>查看</button></td></tr>)}</tbody></table></div>}</section>
- <p className="text-sm text-muted-foreground">介入需要：处于所选股票池、动量排序靠前、前日大盘高于MA120、周后首交易日、账户有空位及可用现金，且实际交易未受限制。当前未读取你的原始成交记录，不能自动标注个人买卖点。</p></>}
- </div>;
+type Trade = {
+  entry_date: string;
+  exit_date: string;
+  entry_price: number;
+  exit_price: number;
+  exit_reason: string;
+  ret_pct: number;
+};
+
+type Payload = {
+  ticker: string;
+  name: string;
+  price_basis: string;
+  bars: [string, number, number, number, number, number][];
+  trades: Trade[];
+  eligibility: string;
+  in_reference793: boolean;
+};
+
+type Gate = {
+  signal_as_of: string;
+  selected_rank: { rank: number; momentum_pct: number } | null;
+  market: { as_of: string; close: number; ma: number };
+  allow_new_by_snapshot: boolean;
+};
+
+type Analysis = {
+  name: string;
+  in_reference793: boolean;
+  eligibility: string;
+  analyzed_at: string;
+  stock_as_of: string;
+  signal_as_of: string;
+  momentum_pct: number | null;
+  data_fresh: boolean;
+  bars: Payload["bars"];
+  market: Gate["market"] & { allow_open: boolean };
+  note: string;
+};
+
+const REASONS: Record<string, string> = {
+  stop: "12% 止损",
+  time: "持有到期",
+  end_of_period: "回测期末清算",
+};
+
+export function MomentumDecisionChart({
+  ticker,
+  scope = "reference793",
+}: {
+  ticker: string;
+  scope?: string;
+}) {
+  const [data, setData] = useState<Payload | null>(null);
+  const [error, setError] = useState("");
+  const [selected, setSelected] = useState(-1);
+  const [rank, setRank] = useState<{ rank: number; momentum_pct: number } | null>(null);
+  const [analysis, setAnalysis] = useState<Analysis | null>(null);
+  const [analyzing, setAnalyzing] = useState(false);
+  const [analysisError, setAnalysisError] = useState("");
+  const container = useRef<HTMLDivElement>(null);
+
+  async function refresh(signal?: AbortSignal) {
+    setAnalyzing(true);
+    setAnalysisError("");
+    try {
+      const r = await fetch(`/api/strategy/reanalyze/${encodeURIComponent(ticker)}`, {
+        cache: "no-store",
+        signal,
+      });
+      const a = await r.json();
+      if (!r.ok) throw Error(a.detail ?? "实时分析获取失败");
+      if (!signal?.aborted) {
+        setAnalysis(a);
+        setData((prev) =>
+          prev ?? {
+            ticker,
+            name: a.name,
+            price_basis: "hfq",
+            bars: a.bars,
+            trades: [],
+            eligibility: a.eligibility,
+            in_reference793: a.in_reference793,
+          }
+        );
+        setSelected(-1);
+      }
+    } catch (e) {
+      if (e instanceof Error && e.name !== "AbortError") {
+        setAnalysisError(e.message);
+      }
+    } finally {
+      if (!signal?.aborted) setAnalyzing(false);
+    }
+  }
+
+  useEffect(() => {
+    const abort = new AbortController();
+    async function loadArchive() {
+      try {
+        const r = await fetch(
+          `/strategy/momentum/${encodeURIComponent(ticker)}.json.gz`,
+          { signal: abort.signal }
+        );
+        if (!r.ok) return;
+        const bytes = new Uint8Array(await r.arrayBuffer());
+        const text =
+          bytes[0] === 31 && bytes[1] === 139
+            ? await new Response(
+                new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"))
+              ).text()
+            : new TextDecoder().decode(bytes);
+        const p = JSON.parse(text) as Payload;
+        if (p.ticker === ticker && p.price_basis === "hfq") {
+          setData(p);
+        }
+      } catch (e) {
+        if (e instanceof Error && e.name !== "AbortError") {
+          setError(e.message);
+        }
+      }
+    }
+
+    setData(null);
+    setRank(null);
+    setError("");
+    void loadArchive();
+    void refresh(abort.signal);
+
+    fetch(
+      `/api/strategy/momentum-selected?scope=${scope}&ticker=${encodeURIComponent(ticker)}`,
+      { signal: abort.signal }
+    )
+      .then((r) => r.json())
+      .then((g: Gate) => setRank(g.selected_rank))
+      .catch(() => {});
+
+    return () => abort.abort();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ticker, scope]);
+
+  useEffect(() => {
+    if (!data || !container.current) return;
+    const host = container.current;
+    const bars = selected < 0 && analysis ? analysis.bars : data.bars;
+    if (!bars.length) return;
+
+    const chart = createChart(host, {
+      width: host.clientWidth,
+      height: 420,
+      layout: {
+        background: { type: ColorType.Solid, color: "transparent" },
+        textColor: "#8993a4",
+      },
+      grid: {
+        vertLines: { color: "#8893a420" },
+        horzLines: { color: "#8893a420" },
+      },
+    });
+
+    const candles = chart.addSeries(CandlestickSeries, {
+      upColor: "#ef4444",
+      downColor: "#10b981",
+      borderVisible: false,
+      wickUpColor: "#ef4444",
+      wickDownColor: "#10b981",
+    });
+    candles.setData(
+      bars.map((b) => ({
+        time: b[0] as Time,
+        open: b[1],
+        high: b[2],
+        low: b[3],
+        close: b[4],
+      }))
+    );
+
+    const vol = chart.addSeries(HistogramSeries, {
+      priceScaleId: "",
+      priceFormat: { type: "volume" },
+    });
+    vol.priceScale().applyOptions({ scaleMargins: { top: 0.83, bottom: 0 } });
+    vol.setData(
+      bars.map((b) => ({
+        time: b[0] as Time,
+        value: b[5],
+        color: b[4] >= b[1] ? "#ef444455" : "#10b98155",
+      }))
+    );
+
+    const markers: SeriesMarker<Time>[] = (selected < 0 ? [] : data.trades).flatMap((t) => [
+      {
+        time: t.entry_date as Time,
+        position: "belowBar" as const,
+        color: "#2563eb",
+        shape: "arrowUp" as const,
+        text: "回测买",
+      },
+      {
+        time: t.exit_date as Time,
+        position: "aboveBar" as const,
+        color: "#f97316",
+        shape: "arrowDown" as const,
+        text: REASONS[t.exit_reason] ?? t.exit_reason,
+      },
+    ]);
+    markers.sort((a, b) => String(a.time).localeCompare(String(b.time)));
+    createSeriesMarkers(candles, markers);
+
+    const trade = data.trades[selected];
+    if (trade) {
+      const stop = chart.addSeries(LineSeries, {
+        color: "#d946ef",
+        lineWidth: 2,
+        priceLineVisible: false,
+        lastValueVisible: false,
+        title: "12% 止损线",
+      });
+      stop.setData(
+        bars
+          .filter((b) => b[0] >= trade.entry_date && b[0] <= trade.exit_date)
+          .map((b) => ({ time: b[0] as Time, value: trade.entry_price * 0.88 }))
+      );
+      const first = bars.findIndex((b) => b[0] === trade.entry_date);
+      const last = bars.findIndex((b) => b[0] === trade.exit_date);
+      chart.timeScale().setVisibleLogicalRange({
+        from: Math.max(0, first - 15),
+        to: Math.min(bars.length - 1, last + 15),
+      });
+    } else {
+      chart.timeScale().setVisibleLogicalRange({
+        from: Math.max(0, bars.length - 160),
+        to: bars.length - 1,
+      });
+    }
+
+    const observer = new ResizeObserver(() =>
+      chart.applyOptions({ width: host.clientWidth })
+    );
+    observer.observe(host);
+    return () => {
+      observer.disconnect();
+      chart.remove();
+    };
+  }, [data, selected, analysis]);
+
+  const gateOpen = analysis ? analysis.market.allow_open && analysis.data_fresh : false;
+  const verdict = !analysis
+    ? analyzing
+      ? "正在获取最新行情计算..."
+      : "等待实时分析"
+    : scope === "reference793" && data && !data.in_reference793
+    ? "不在原 793 策略池（仅供参考）"
+    : !analysis.data_fresh
+    ? "最新交易日数据未就绪"
+    : !analysis.market.allow_open
+    ? "大盘低于 MA120 · 暂停开新仓"
+    : analysis.momentum_pct === null
+    ? "周线样本不足"
+    : "大盘门控通过 · 符合动量跟踪条件";
+
+  return (
+    <div className="space-y-5">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border/70 pb-4">
+        <div className="flex items-center gap-3">
+          <Link
+            href="/strategy"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border/80 bg-card text-muted-foreground transition-colors hover:text-foreground"
+            aria-label="返回策略工作台"
+          >
+            <ArrowLeft className="h-4 w-4" />
+          </Link>
+          <div>
+            <div className="flex flex-wrap items-center gap-2">
+              <h1 className="text-xl font-bold tracking-tight sm:text-2xl">
+                {data?.name ?? ticker}
+              </h1>
+              <Badge variant="outline" className="font-mono text-xs">
+                {ticker}
+              </Badge>
+              {rank && (
+                <Badge variant="secondary" className="text-xs">
+                  策略排名 #{rank.rank}
+                </Badge>
+              )}
+            </div>
+            <p className="text-xs text-muted-foreground">
+              动量轮动＋MA120 实时买卖决策视图
+            </p>
+          </div>
+        </div>
+
+        <Button
+          size="sm"
+          variant="outline"
+          disabled={analyzing}
+          onClick={() => void refresh()}
+        >
+          <RefreshCw className={cn("mr-1.5 h-3.5 w-3.5", analyzing && "animate-spin")} />
+          {analyzing ? "实时计算中..." : "刷新实时分析"}
+        </Button>
+      </div>
+
+      {error && (
+        <p role="alert" className="rounded-xl border border-amber-500/40 bg-amber-500/10 p-3 text-xs">
+          {error}
+        </p>
+      )}
+      {analysisError && (
+        <p role="alert" className="rounded-xl border border-rose-500/40 bg-rose-500/10 p-3 text-xs">
+          {analysisError}
+        </p>
+      )}
+
+      {/* 4-Card Live Decision Summary */}
+      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <Card
+          className={cn(
+            "border shadow-xs",
+            gateOpen ? "border-emerald-500/35 bg-emerald-500/[0.04]" : "border-border/80"
+          )}
+        >
+          <CardContent className="p-4">
+            <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
+              {gateOpen ? (
+                <ShieldCheck className="h-3.5 w-3.5 text-emerald-600" />
+              ) : (
+                <ShieldAlert className="h-3.5 w-3.5 text-amber-600" />
+              )}
+              <span>实时策略结论</span>
+            </div>
+            <p className="mt-1.5 text-sm font-semibold">{verdict}</p>
+          </CardContent>
+        </Card>
+
+        <Card className="border-border/80 shadow-xs">
+          <CardContent className="p-4">
+            <p className="text-xs text-muted-foreground">实时 12 周动量</p>
+            <p className="mt-1.5 text-xl font-bold tabular-nums">
+              {analysis?.momentum_pct != null
+                ? `${analysis.momentum_pct >= 0 ? "+" : ""}${analysis.momentum_pct.toFixed(2)}%`
+                : rank
+                ? `+${rank.momentum_pct.toFixed(2)}%`
+                : "--"}
+            </p>
+            <p className="mt-0.5 text-[11px] text-muted-foreground">
+              日线截至 {analysis?.stock_as_of ?? data?.bars.at(-1)?.[0] ?? "--"}
+            </p>
+          </CardContent>
+        </Card>
+
+        <Card className="border-border/80 shadow-xs">
+          <CardContent className="p-4">
+            <p className="text-xs text-muted-foreground">沪深300 vs MA120</p>
+            <p className="mt-1.5 text-base font-bold tabular-nums">
+              {analysis
+                ? `${analysis.market.close.toFixed(1)} / ${analysis.market.ma.toFixed(1)}`
+                : "--"}
+            </p>
+            <p className="mt-0.5 text-[11px] text-muted-foreground">
+              {analysis
+                ? analysis.market.allow_open
+                  ? "站上均线 · 允许开仓"
+                  : "低于均线 · 暂停开仓"
+                : "获取中..."}
+            </p>
+          </CardContent>
+        </Card>
+
+        <Card className="border-border/80 shadow-xs">
+          <CardContent className="p-4">
+            <p className="text-xs text-muted-foreground">止损与卖出纪律</p>
+            <p className="mt-1.5 text-sm font-semibold">-12% 止损 · 21 日到期</p>
+            <p className="mt-0.5 text-[11px] text-muted-foreground">
+              单笔目标 5% · 遵守 T+1
+            </p>
+          </CardContent>
+        </Card>
+      </div>
+
+      {/* Live Institutional Capital Flow & Chip Accumulation */}
+      <CapitalFlowCard ticker={ticker} />
+
+      {/* Live Quote & Personal Stop-Loss Monitor */}
+      <LiveDecisionMonitor ticker={ticker} />
+
+      {/* Chart Card */}
+      {data && (
+        <Card className="border-border/80 shadow-xs">
+          <CardHeader className="pb-2">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <CardTitle className="text-base font-semibold">
+                  {selected < 0
+                    ? `实时后复权 K 线（截至 ${analysis?.stock_as_of ?? data.bars.at(-1)?.[0] ?? "--"}）`
+                    : "历史回测买卖点回放"}
+                </CardTitle>
+                <p className="mt-0.5 text-xs text-muted-foreground">
+                  {selected < 0
+                    ? "展示最新拉取的日线走势；切换至右侧可复盘原策略历史回测买卖与止损线。"
+                    : "蓝箭头=回测买入，橙箭头=回测卖出，紫线=12% 参考止损线。"}
+                </p>
+              </div>
+              <div className="inline-flex rounded-lg border border-border/80 bg-muted/60 p-0.5">
+                <button
+                  type="button"
+                  aria-pressed={selected < 0}
+                  onClick={() => setSelected(-1)}
+                  className={cn(
+                    "rounded-md px-3 py-1 text-xs font-medium transition-all",
+                    selected < 0
+                      ? "bg-card text-foreground shadow-xs"
+                      : "text-muted-foreground hover:text-foreground"
+                  )}
+                >
+                  实时走势
+                </button>
+                <button
+                  type="button"
+                  disabled={!data.trades.length}
+                  aria-pressed={selected >= 0}
+                  onClick={() => setSelected(data.trades.length - 1)}
+                  className={cn(
+                    "rounded-md px-3 py-1 text-xs font-medium transition-all disabled:opacity-40",
+                    selected >= 0
+                      ? "bg-card text-foreground shadow-xs"
+                      : "text-muted-foreground hover:text-foreground"
+                  )}
+                >
+                  回测买卖点 ({data.trades.length})
+                </button>
+              </div>
+            </div>
+          </CardHeader>
+          <CardContent>
+            <div ref={container} className="w-full" style={{ height: 420 }} />
+          </CardContent>
+        </Card>
+      )}
+
+      {/* Backtest Trade History */}
+      {data && data.trades.length > 0 && (
+        <Card className="border-border/80 shadow-xs">
+          <CardHeader className="pb-2">
+            <CardTitle className="text-base font-semibold">
+              历史回测交易记录（点击定位 K 线）
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="max-h-72 overflow-auto">
+              <table className="w-full min-w-[520px] text-left text-xs sm:text-sm">
+                <thead className="border-b text-muted-foreground">
+                  <tr>
+                    <th className="py-2 font-medium">买入日期</th>
+                    <th className="py-2 font-medium">卖出日期</th>
+                    <th className="py-2 font-medium">退出原因</th>
+                    <th className="py-2 text-right font-medium">净收益率</th>
+                    <th className="py-2 text-right font-medium">定位</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-border/60">
+                  {data.trades.map((t, i) => (
+                    <tr
+                      key={`${t.entry_date}-${i}`}
+                      className={cn(selected === i && "bg-primary/5")}
+                    >
+                      <td className="py-2.5 tabular-nums">{t.entry_date}</td>
+                      <td className="py-2.5 tabular-nums">{t.exit_date}</td>
+                      <td className="py-2.5">{REASONS[t.exit_reason] ?? t.exit_reason}</td>
+                      <td
+                        className={cn(
+                          "py-2.5 text-right font-semibold tabular-nums",
+                          t.ret_pct >= 0
+                            ? "text-emerald-600 dark:text-emerald-400"
+                            : "text-rose-600 dark:text-rose-400"
+                        )}
+                      >
+                        {t.ret_pct >= 0 ? "+" : ""}
+                        {t.ret_pct.toFixed(2)}%
+                      </td>
+                      <td className="py-2.5 text-right">
+                        <Button
+                          size="sm"
+                          variant={selected === i ? "default" : "outline"}
+                          className="h-7 px-2.5 text-xs"
+                          onClick={() => setSelected(i)}
+                        >
+                          查看
+                        </Button>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </CardContent>
+        </Card>
+      )}
+    </div>
+  );
 }
