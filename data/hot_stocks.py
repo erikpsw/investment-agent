@@ -228,8 +228,12 @@ def _cn_rows() -> list[dict[str, Any]]:
             })
         if len(fast_rows) >= 10:
             return fast_rows
+        raise RuntimeError("CN hot-stock fast provider returned too few rows")
     except Exception:
-        pass
+        # On Vercel/overseas servers where Eastmoney is blocked, fail fast into the
+        # bundled storage/market/latest.json snapshot instead of hanging in scan_cn_market().
+        if (SNAPSHOT_DIR / "latest.json").exists():
+            raise
     return list(scan_cn_market()["rows"])
 
 
