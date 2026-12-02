@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   refresh:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 55
     steps:
       - uses: actions/checkout@v4
@@ -19,7 +19,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install pandas numpy requests pytest fastapi httpx
+      - run: pip install pandas numpy requests pytest fastapi httpx yfinance
       - run: python -m scripts.refresh_mainboard_momentum
       - run: python -m pytest tests/test_full_cn_scope.py tests/test_selected_momentum.py -q
       - uses: actions/upload-artifact@v4
