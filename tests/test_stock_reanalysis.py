@@ -59,3 +59,53 @@ def test_api_reanalysis_refetches_both_series_and_fails_closed(monkeypatch):
     monkeypatch.setattr(route.requests,'get',lambda *a,**kw:(_ for _ in ()).throw(ValueError('offline')))
     r=client.get('/strategy/reanalyze/sz002027');assert r.status_code==503
     assert 'momentum_pct' not in r.json()
+
+
+def test_simulate_live_trades_breakout_and_trailing_take_profit():
+    from data.stock_reanalysis import simulate_live_trades
+    day = datetime(2025, 1, 1)
+    dates = [(day + timedelta(days=i)).date().isoformat() for i in range(400) if (day + timedelta(days=i)).weekday() < 5]
+    # 100 flat base bars at 10.0, then a decisive volume breakout bar (+5%, 2x vol), rally to 14.0, then pull back 12%
+    bars = []
+    for idx, d in enumerate(dates[:160]):
+        if idx < 100:
+            bars.append([d, 10.0, 10.1, 9.9, 10.0, 1000.0])
+        elif idx == 100:
+            bars.append([d, 10.05, 10.6, 10.0, 10.55, 2200.0])  # decisive breakout (+5.5%, 2.2x vol)
+        elif idx < 115:
+            p = 10.55 + (idx - 100) * 0.25
+            bars.append([d, p - 0.1, p + 0.1, p - 0.15, p, 1500.0])
+        else:
+            p = max(11.8, 14.0 - (idx - 114) * 0.5)
+            bars.append([d, p + 0.1, p + 0.15, p - 0.1, p, 1300.0])
+    bench = [[b[0], 4000.0, 4050.0, 3980.0, 4020.0 + i, 10000.0] for i, b in enumerate(bars)]
+    res = simulate_live_trades(bars, bench, window_days=120)
+    assert len(res["trades"]) >= 1
+    first = res["trades"][0]
+    assert first["entry_date"] == dates[100]
+    assert first["entry_reason"] == "突破买"
+    assert first["exit_reason"] == "take_profit"
+    assert first["ret_pct"] > 10.0
+
+
+def test_simulate_live_trades_hard_stop_and_never_mislabeled_take_profit():
+    from data.stock_reanalysis import simulate_live_trades
+    day = datetime(2025, 1, 1)
+    dates = [(day + timedelta(days=i)).date().isoformat() for i in range(400) if (day + timedelta(days=i)).weekday() < 5]
+    bars = []
+    for idx, d in enumerate(dates[:140]):
+        if idx < 100:
+            bars.append([d, 10.0, 10.1, 9.9, 10.0, 1000.0])
+        elif idx == 100:
+            bars.append([d, 10.05, 10.6, 10.0, 10.55, 2200.0])  # breakout buy @ 10.55
+        elif idx == 101:
+            bars.append([d, 10.2, 10.3, 9.2, 9.3, 1800.0])      # hits -10% hard stop (9.495)
+        else:
+            bars.append([d, 9.3, 9.4, 9.2, 9.3, 900.0])
+    bench = [[b[0], 4000.0, 4050.0, 3980.0, 4020.0 + i, 10000.0] for i, b in enumerate(bars)]
+    res = simulate_live_trades(bars, bench, window_days=120)
+    assert len(res["trades"]) == 1
+    t = res["trades"][0]
+    assert t["exit_reason"] == "stop"
+    assert t["ret_pct"] == pytest.approx(-10.0, abs=0.1)
+    assert all(not (x["exit_reason"] == "take_profit" and x["ret_pct"] <= 0) for x in res["trades"])

@@ -95,9 +95,9 @@ def simulate_live_trades(
                 reason = "stop"
                 exit_px = min(o, stop_px)
             elif peak_gain >= 25.0 and (dd_from_peak >= 12.0 or c < ma10):
-                reason = "take_profit"
+                reason = "take_profit" if c > pos["entry_price"] else "trend_break"
             elif peak_gain >= 15.0 and dd_from_peak >= 10.0:
-                reason = "take_profit"
+                reason = "take_profit" if c > pos["entry_price"] else "trend_break"
             elif below_ma20_streak >= 2:
                 reason = "trend_break"
 
@@ -128,6 +128,8 @@ def simulate_live_trades(
                 and ma20 >= ma60 * 0.98
                 and c > hhv20_prev
                 and v >= v20 * 1.4
+                and c > o
+                and c >= closes[i - 1] * 1.02
                 and 0.0 <= ext_ma20 <= 12.0
                 and ret5 < 20.0
             )
