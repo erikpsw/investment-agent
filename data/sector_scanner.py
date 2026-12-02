@@ -27,13 +27,27 @@ CACHE_SECONDS = 600
 _lock = Lock()
 _cache: dict[str, Any] = {"expires_at": 0.0, "rows": [], "generated_at": None}
 _constituent_cache: dict[str, tuple[float, dict[str, Any]]] = {}
-SNAPSHOT_PATH = Path(__file__).resolve().parent.parent / "storage" / "market" / "sectors.json"
+def _resolve_snapshot_path() -> Path:
+    candidates = [
+        Path(__file__).resolve().parent.parent / "storage" / "market" / "sectors.json",
+        Path.cwd() / "storage" / "market" / "sectors.json",
+    ]
+    if len(Path(__file__).resolve().parents) >= 3:
+        candidates.append(Path(__file__).resolve().parents[2] / "storage" / "market" / "sectors.json")
+    for path in candidates:
+        if path.exists():
+            return path
+    return candidates[0]
+
+
+SNAPSHOT_PATH = _resolve_snapshot_path()
 
 
 def scan_sectors() -> dict[str, Any]:
-    if SNAPSHOT_PATH.exists():
+    snap = SNAPSHOT_PATH if SNAPSHOT_PATH.exists() else _resolve_snapshot_path()
+    if snap.exists():
         try:
-            payload = json.loads(SNAPSHOT_PATH.read_text(encoding="utf-8"))
+            payload = json.loads(snap.read_text(encoding="utf-8"))
             rows = payload.get("rows") if isinstance(payload, dict) else None
             if isinstance(rows, list) and len(rows) >= 300:
                 return {

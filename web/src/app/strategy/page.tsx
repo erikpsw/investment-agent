@@ -592,8 +592,17 @@ export default function StrategyPage() {
 
                 {filteredCandidates.length === 0 ? (
                   <Card>
-                    <CardContent className="py-10 text-center text-sm text-muted-foreground">
-                      当前筛选条件下无匹配标的
+                    <CardContent className="flex flex-col items-center gap-3 py-10 text-center text-sm text-muted-foreground">
+                      <p>当前榜单前 {data.candidates.length} 名中无匹配标的</p>
+                      {keyword.trim() && (
+                        <Link
+                          href={`/strategy/stock/${encodeURIComponent(normalizeTicker(keyword))}?scope=${scope}`}
+                          className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-primary px-4 text-xs font-medium text-primary-foreground transition-opacity hover:opacity-90"
+                        >
+                          直接查看「{keyword.trim()}」实时买卖点图
+                          <ArrowUpRight className="h-3.5 w-3.5" />
+                        </Link>
+                      )}
                     </CardContent>
                   </Card>
                 ) : view === "cards" ? (

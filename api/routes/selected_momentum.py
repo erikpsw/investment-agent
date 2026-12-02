@@ -181,7 +181,8 @@ def _fetch_live_momentum_ranking(
             })
 
     rows.sort(key=lambda r: -r["momentum_pct"])
-    return [dict(r, rank=i + 1) for i, r in enumerate(rows[:40])], total_count
+    limit = 100 if scope in ("all", "mainboard") else 40
+    return [dict(r, rank=i + 1) for i, r in enumerate(rows[:limit])], total_count
 
 
 def _fetch_batch_quotes(tickers: List[str]) -> Dict[str, Dict[str, Any]]:
@@ -228,8 +229,16 @@ def _fetch_batch_quotes(tickers: List[str]) -> Dict[str, Dict[str, Any]]:
     return quotes
 
 
+def _normalize_a_ticker(raw: str) -> str:
+    t = raw.strip().lower()
+    if re.fullmatch(r"\d{6}", t):
+        return ("sh" if t.startswith("6") else "sz") + t
+    return t
+
+
 @router.get("/strategy/reanalyze/{ticker}")
 def reanalyze(ticker: str):
+    ticker = _normalize_a_ticker(ticker)
     if not re.fullmatch(r"(?:sh(?:60|68)\d{4}|sz(?:00|30)\d{4})", ticker):
         raise HTTPException(422, "不支持的A股代码")
 
@@ -267,6 +276,7 @@ def reanalyze(ticker: str):
 
 @router.get("/strategy/live-quote/{ticker}")
 def live_quote(ticker: str):
+    ticker = _normalize_a_ticker(ticker)
     if not re.fullmatch(r"(?:sh(?:60|68)\d{4}|sz(?:00|30)\d{4})", ticker):
         raise HTTPException(422, "不支持的A股代码")
     try:
