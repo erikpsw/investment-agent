@@ -5,7 +5,7 @@ import time
 import traceback
 from pathlib import Path
 from typing import List, Optional
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, HTTPException, Response
 from pydantic import BaseModel
 from concurrent.futures import ThreadPoolExecutor
 import asyncio
@@ -406,17 +406,20 @@ def _fetch_financial_history(ticker: str) -> dict:
 
 
 @router.get("/financial-history/{ticker}", response_model=FinancialHistoryResponse)
-async def get_financial_history(ticker: str, refresh: bool = False):
+async def get_financial_history(response: Response, ticker: str, refresh: bool = False):
     """获取财务历史数据，用于图表可视化"""
+    cache_hdr = "no-store" if refresh else "public, max-age=600, s-maxage=3600, stale-while-revalidate=14400"
     if not refresh:
         cached = _load_cache(ticker)
         if cached:
+            response.headers["Cache-Control"] = cache_hdr
             return FinancialHistoryResponse(**cached)
-    
+
     loop = asyncio.get_event_loop()
     try:
         data = await loop.run_in_executor(executor, _fetch_financial_history, ticker)
         _save_cache(ticker, data)
+        response.headers["Cache-Control"] = cache_hdr
         return FinancialHistoryResponse(**data)
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))

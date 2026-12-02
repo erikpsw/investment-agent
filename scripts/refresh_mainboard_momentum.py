@@ -32,7 +32,7 @@ def main():
         r=ranked_rows(frame,signal,{code:name})
         return r,('ok' if r else 'insufficient_or_stale_history')
     ranks=[];counts=Counter()
-    with ThreadPoolExecutor(max_workers=4) as pool:
+    with ThreadPoolExecutor(max_workers=8) as pool:
         for rows,status in pool.map(one,universe.items()):ranks.extend(rows);counts[status]+=1
     if len(ranks)<len(universe)*.8:raise ValueError('ranking_coverage_too_low')
     ranks.sort(key=lambda r:(-r['momentum_pct'],r['ticker']))

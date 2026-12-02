@@ -90,14 +90,22 @@ export function CapitalFlowCard({ ticker }: { ticker: string }) {
     );
   }
 
-  if (query.isError || !query.data?.result) {
+  const d = query.data?.result;
+  if (
+    query.isError ||
+    !d ||
+    typeof d.score !== "number" ||
+    !d.metrics ||
+    !d.data_sources
+  ) {
     return null;
   }
 
-  const d = query.data.result;
+  const dailyFlow = Array.isArray(d.daily_flow) ? d.daily_flow : [];
+  const evidences = Array.isArray(d.evidences) ? d.evidences : [];
   const maxAbsFlow = Math.max(
     1,
-    ...d.daily_flow.map((item) => Math.abs(item.main_net))
+    ...dailyFlow.map((item) => Math.abs(item.main_net))
   );
 
   return (
@@ -224,17 +232,17 @@ export function CapitalFlowCard({ ticker }: { ticker: string }) {
         </div>
 
         {/* Mini 10-Day Main-Force Net Flow Bar Chart (when available) */}
-        {d.daily_flow.length > 0 && (
+        {dailyFlow.length > 0 && (
           <div className="rounded-lg border border-border/70 bg-muted/30 p-3">
             <div className="mb-2 flex items-center justify-between text-[11px] text-muted-foreground">
               <span className="inline-flex items-center gap-1 font-medium text-foreground">
                 <Activity className="h-3 w-3" />
-                近 {d.daily_flow.length} 日主力净流入走势
+                近 {dailyFlow.length} 日主力净流入走势
               </span>
               <span>绿=净流入 · 红=净流出</span>
             </div>
             <div className="grid grid-cols-10 items-end gap-1.5" style={{ height: 56 }}>
-              {d.daily_flow.map((item) => {
+              {dailyFlow.map((item) => {
                 const h = Math.max(12, Math.round((Math.abs(item.main_net) / maxAbsFlow) * 100));
                 const positive = item.main_net >= 0;
                 return (
@@ -262,7 +270,7 @@ export function CapitalFlowCard({ ticker }: { ticker: string }) {
 
         {/* Evidence Bullets */}
         <div className="flex flex-wrap gap-1.5">
-          {d.evidences.map((ev) => (
+          {evidences.map((ev) => (
             <span
               key={ev}
               className="rounded-md border border-border/70 bg-muted/45 px-2.5 py-1 text-xs text-muted-foreground"

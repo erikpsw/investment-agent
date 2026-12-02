@@ -1,5 +1,6 @@
 """Build exact-universe selected-policy snapshot; optionally refresh verified raw data."""
 import argparse
+from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import json
 from datetime import datetime, timedelta, timezone
@@ -43,13 +44,13 @@ def build(refresh=False):
         universe=frozen['universe'];end=now.date().isoformat()
         start=(now.date()-timedelta(days=730)).isoformat()
         run=ROOT/'storage/stock_picker/research/selected-momentum-refresh'/now.strftime('%Y%m%dT%H%M%S')
-        frames=[]
-        for code in universe:
+        def _fetch_one(code):
             fetched=real.tencent_daily(run,code,start,end,'hfq')
             audit=real.validate_bars(fetched['bars'])
             if not audit['ok']:raise ValueError(f'invalid_history:{code}')
-            rows=fetched['bars']
-            frames.append(pd.DataFrame(rows).assign(code=code))
+            return pd.DataFrame(fetched['bars']).assign(code=code)
+        with ThreadPoolExecutor(max_workers=8) as pool:
+            frames=list(pool.map(_fetch_one,universe))
         panel=pd.concat(frames,ignore_index=True);panel['date']=pd.to_datetime(panel['date'])
         market=real.csindex_perf(run,'000300',start,end)['bars']
         provenance=dict(universe_sha256=hashlib.sha256(UNIVERSE.read_bytes()).hexdigest(),refresh_archive=str(run.relative_to(ROOT)))

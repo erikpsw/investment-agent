@@ -1,6 +1,6 @@
 "use client";
 
-import { useQuery } from "@tanstack/react-query";
+import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { api, HistoryResponse } from "@/lib/api";
 
 export function useHistory(
@@ -17,6 +17,7 @@ export function useHistory(
     queryKey: ["history", ticker, period, interval],
     queryFn: () => api.getHistory(ticker!, period, interval),
     enabled: enabled && !!ticker,
-    staleTime: 60000,
+    staleTime: 120_000,
+    placeholderData: keepPreviousData,
   });
 }

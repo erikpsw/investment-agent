@@ -1,10 +1,13 @@
 """
 Financial Data API Routes
 """
-import asyncio
+from __future__ import annotations
 
-from typing import Any, Dict, List, Optional
-from fastapi import APIRouter, HTTPException, Query
+import asyncio
+import threading
+import time
+from typing import Any, Dict, List, Optional, Tuple
+from fastapi import APIRouter, HTTPException, Query, Response
 import akshare as ak
 import re
 
@@ -14,6 +17,29 @@ from investment.data.formula_scoring import number as _finite_number
 
 router = APIRouter()
 fetcher = StockFetcher()
+
+_FIN_CACHE_TTL = 600.0
+_FIN_CACHE_MAX = 256
+_fin_cache_lock = threading.Lock()
+_fin_cache: Dict[str, Tuple[float, FinancialMetrics]] = {}
+
+
+def _fin_cache_get(key: str) -> Optional[FinancialMetrics]:
+    now = time.time()
+    with _fin_cache_lock:
+        entry = _fin_cache.get(key)
+        if entry and now < entry[0]:
+            return entry[1]
+    return None
+
+
+def _fin_cache_set(key: str, value: FinancialMetrics) -> None:
+    now = time.time()
+    with _fin_cache_lock:
+        if len(_fin_cache) >= _FIN_CACHE_MAX:
+            oldest = min(_fin_cache.items(), key=lambda item: item[1][0])[0]
+            _fin_cache.pop(oldest, None)
+        _fin_cache[key] = (now + _FIN_CACHE_TTL, value)
 
 
 def _parse_amount(val: str) -> Optional[float]:
@@ -96,9 +122,14 @@ def _ratio_metric(metrics: Dict[str, Any], standard_key: str, *percent_keys: str
 
 
 @router.get("/financials/{ticker}", response_model=FinancialMetrics)
-async def get_financials(ticker: str):
+async def get_financials(ticker: str, response: Response):
     """Get key financial metrics for a stock"""
     try:
+        cache_key = ticker.strip().lower()
+        cached = _fin_cache_get(cache_key)
+        if cached is not None:
+            response.headers["Cache-Control"] = "public, max-age=300, s-maxage=1800, stale-while-revalidate=7200"
+            return cached
         metrics = await asyncio.to_thread(fetcher.get_key_metrics, ticker)
         
         if "error" in metrics:
@@ -111,7 +142,7 @@ async def get_financials(ticker: str):
             pe_ratio = _finite_number(quote.get("pe_ratio"))
         
         pb_ratio = _get_metric(metrics, "pb_ratio", "市净率")
-        return FinancialMetrics(
+        result = FinancialMetrics(
             ticker=ticker,
             name=metrics.get("name") or quote.get("name"),
             pe_ratio=pe_ratio,
@@ -128,6 +159,9 @@ async def get_financials(ticker: str):
             debt_ratio=_ratio_metric(metrics, "debt_ratio", "资产负债率"),
             current_ratio=_get_metric(metrics, "current_ratio", "流动比率"),
         )
+        _fin_cache_set(cache_key, result)
+        response.headers["Cache-Control"] = "public, max-age=300, s-maxage=1800, stale-while-revalidate=7200"
+        return result
     except HTTPException:
         raise
     except Exception as e:
