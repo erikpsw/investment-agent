@@ -26,6 +26,7 @@ type Trade = {
   exit_date: string;
   entry_price: number;
   exit_price: number;
+  entry_reason?: string;
   exit_reason: string;
   ret_pct: number;
 };
@@ -72,7 +73,9 @@ type Analysis = {
 };
 
 const REASONS: Record<string, string> = {
-  stop: "12% 止损",
+  stop: "止损卖 (-10%)",
+  take_profit: "移动止盈",
+  trend_break: "破MA20卖",
   time: "持有到期",
   end_of_period: "回测期末清算",
 };
@@ -221,6 +224,22 @@ export function MomentumDecisionChart({
       }))
     );
 
+    if (bars.length >= 20) {
+      const ma20Series = chart.addSeries(LineSeries, {
+        color: "#f59e0b",
+        lineWidth: 1,
+        priceLineVisible: false,
+        lastValueVisible: false,
+        title: "MA20",
+      });
+      const ma20Data = bars.slice(19).map((b, idx) => {
+        const slice = bars.slice(idx, idx + 20);
+        const avg = slice.reduce((acc, row) => acc + row[4], 0) / 20;
+        return { time: b[0] as Time, value: avg };
+      });
+      ma20Series.setData(ma20Data);
+    }
+
     const liveTrades = analysis?.trades?.length ? analysis.trades : data.trades;
     const activeTrades = selected < 0 ? liveTrades : data.trades.length ? data.trades : liveTrades;
     const barDates = new Set(bars.map((b) => b[0]));
@@ -233,7 +252,7 @@ export function MomentumDecisionChart({
           position: "belowBar" as const,
           color: "#2563eb",
           shape: "arrowUp" as const,
-          text: "买",
+          text: t.entry_reason ?? "买",
         });
       }
       if (barDates.has(t.exit_date)) {
@@ -271,7 +290,7 @@ export function MomentumDecisionChart({
       stop.setData(
         bars
           .filter((b) => b[0] >= trade.entry_date && b[0] <= trade.exit_date)
-          .map((b) => ({ time: b[0] as Time, value: trade.entry_price * 0.88 }))
+          .map((b) => ({ time: b[0] as Time, value: trade.entry_price * 0.9 }))
       );
       const first = bars.findIndex((b) => b[0] === trade.entry_date);
       const last = bars.findIndex((b) => b[0] === trade.exit_date);
