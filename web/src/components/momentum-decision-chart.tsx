@@ -47,6 +47,14 @@ type Gate = {
   allow_new_by_snapshot: boolean;
 };
 
+type OpenTrade = {
+  entry_date: string;
+  entry_price: number;
+  stop_price: number;
+  held_sessions: number;
+  unrealized_pct: number;
+};
+
 type Analysis = {
   name: string;
   in_reference793: boolean;
@@ -58,6 +66,8 @@ type Analysis = {
   data_fresh: boolean;
   bars: Payload["bars"];
   market: Gate["market"] & { allow_open: boolean };
+  trades?: Trade[];
+  open_trade?: OpenTrade | null;
   note: string;
 };
 
@@ -101,7 +111,7 @@ export function MomentumDecisionChart({
             name: a.name,
             price_basis: "hfq",
             bars: a.bars,
-            trades: [],
+            trades: a.trades ?? [],
             eligibility: a.eligibility,
             in_reference793: a.in_reference793,
           }
@@ -211,26 +221,45 @@ export function MomentumDecisionChart({
       }))
     );
 
-    const markers: SeriesMarker<Time>[] = (selected < 0 ? [] : data.trades).flatMap((t) => [
-      {
-        time: t.entry_date as Time,
+    const liveTrades = analysis?.trades?.length ? analysis.trades : data.trades;
+    const activeTrades = selected < 0 ? liveTrades : data.trades.length ? data.trades : liveTrades;
+    const barDates = new Set(bars.map((b) => b[0]));
+
+    const markers: SeriesMarker<Time>[] = activeTrades.flatMap((t) => {
+      const m: SeriesMarker<Time>[] = [];
+      if (barDates.has(t.entry_date)) {
+        m.push({
+          time: t.entry_date as Time,
+          position: "belowBar" as const,
+          color: "#2563eb",
+          shape: "arrowUp" as const,
+          text: "买",
+        });
+      }
+      if (barDates.has(t.exit_date)) {
+        m.push({
+          time: t.exit_date as Time,
+          position: "aboveBar" as const,
+          color: "#f97316",
+          shape: "arrowDown" as const,
+          text: REASONS[t.exit_reason] ?? "卖",
+        });
+      }
+      return m;
+    });
+    if (selected < 0 && analysis?.open_trade && barDates.has(analysis.open_trade.entry_date)) {
+      markers.push({
+        time: analysis.open_trade.entry_date as Time,
         position: "belowBar" as const,
-        color: "#2563eb",
+        color: "#16a34a",
         shape: "arrowUp" as const,
-        text: "回测买",
-      },
-      {
-        time: t.exit_date as Time,
-        position: "aboveBar" as const,
-        color: "#f97316",
-        shape: "arrowDown" as const,
-        text: REASONS[t.exit_reason] ?? t.exit_reason,
-      },
-    ]);
+        text: "持仓买点",
+      });
+    }
     markers.sort((a, b) => String(a.time).localeCompare(String(b.time)));
     createSeriesMarkers(candles, markers);
 
-    const trade = data.trades[selected];
+    const trade = activeTrades[selected];
     if (trade) {
       const stop = chart.addSeries(LineSeries, {
         color: "#d946ef",
@@ -251,6 +280,20 @@ export function MomentumDecisionChart({
         to: Math.min(bars.length - 1, last + 15),
       });
     } else {
+      if (analysis?.open_trade) {
+        const openStop = chart.addSeries(LineSeries, {
+          color: "#d946ef",
+          lineWidth: 2,
+          priceLineVisible: false,
+          lastValueVisible: true,
+          title: "当前12%止损",
+        });
+        openStop.setData(
+          bars
+            .filter((b) => b[0] >= analysis.open_trade!.entry_date)
+            .map((b) => ({ time: b[0] as Time, value: analysis.open_trade!.stop_price }))
+        );
+      }
       chart.timeScale().setVisibleLogicalRange({
         from: Math.max(0, bars.length - 160),
         to: bars.length - 1,
@@ -267,6 +310,10 @@ export function MomentumDecisionChart({
     };
   }, [data, selected, analysis]);
 
+  const displayTrades =
+    analysis?.trades && analysis.trades.length > 0
+      ? analysis.trades
+      : data?.trades ?? [];
   const gateOpen = analysis ? analysis.market.allow_open && analysis.data_fresh : false;
   const verdict = !analysis
     ? analyzing
@@ -420,8 +467,8 @@ export function MomentumDecisionChart({
                 </CardTitle>
                 <p className="mt-0.5 text-xs text-muted-foreground">
                   {selected < 0
-                    ? "展示最新拉取的日线走势；切换至右侧可复盘原策略历史回测买卖与止损线。"
-                    : "蓝箭头=回测买入，橙箭头=回测卖出，紫线=12% 参考止损线。"}
+                    ? "蓝色箭头=策略买点，橙色箭头=止损/到期卖点，紫线=12%参考止损线（基于近1年实时日线动态计算）。"
+                    : "蓝箭头=策略买入，橙箭头=策略卖出，紫线=12% 参考止损线。"}
                 </p>
               </div>
               <div className="inline-flex rounded-lg border border-border/80 bg-muted/60 p-0.5">
@@ -436,13 +483,13 @@ export function MomentumDecisionChart({
                       : "text-muted-foreground hover:text-foreground"
                   )}
                 >
-                  实时走势
+                  实时走势 ({displayTrades.length}笔信号)
                 </button>
                 <button
                   type="button"
-                  disabled={!data.trades.length}
+                  disabled={!displayTrades.length}
                   aria-pressed={selected >= 0}
-                  onClick={() => setSelected(data.trades.length - 1)}
+                  onClick={() => setSelected(displayTrades.length - 1)}
                   className={cn(
                     "rounded-md px-3 py-1 text-xs font-medium transition-all disabled:opacity-40",
                     selected >= 0
@@ -450,7 +497,7 @@ export function MomentumDecisionChart({
                       : "text-muted-foreground hover:text-foreground"
                   )}
                 >
-                  回测买卖点 ({data.trades.length})
+                  定位最近买卖
                 </button>
               </div>
             </div>
@@ -461,12 +508,12 @@ export function MomentumDecisionChart({
         </Card>
       )}
 
-      {/* Backtest Trade History */}
-      {data && data.trades.length > 0 && (
+      {/* Strategy Trade Signals */}
+      {data && displayTrades.length > 0 && (
         <Card className="border-border/80 shadow-xs">
           <CardHeader className="pb-2">
             <CardTitle className="text-base font-semibold">
-              历史回测交易记录（点击定位 K 线）
+              策略买卖点记录（近 1 年共 {displayTrades.length} 笔 · 点击定位 K 线）
             </CardTitle>
           </CardHeader>
           <CardContent>
@@ -482,7 +529,7 @@ export function MomentumDecisionChart({
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-border/60">
-                  {data.trades.map((t, i) => (
+                  {displayTrades.map((t, i) => (
                     <tr
                       key={`${t.entry_date}-${i}`}
                       className={cn(selected === i && "bg-primary/5")}

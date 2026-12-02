@@ -191,6 +191,45 @@ def load_hot_stock_snapshot(
 
 
 def _cn_rows() -> list[dict[str, Any]]:
+    try:
+        resp = requests.get(
+            "https://push2.eastmoney.com/api/qt/clist/get",
+            params={
+                "pn": "1", "pz": "100", "po": "1", "np": "1", "fltt": "2",
+                "fid": "f6", "fs": "m:0+t:6,m:0+t:80,m:1+t:2,m:1+t:23",
+                "fields": "f2,f3,f6,f8,f10,f12,f14",
+            },
+            headers={"User-Agent": "Mozilla/5.0"},
+            timeout=4,
+        )
+        resp.raise_for_status()
+        entries = (resp.json().get("data") or {}).get("diff") or []
+        if isinstance(entries, dict):
+            entries = list(entries.values())
+        fast_rows: list[dict[str, Any]] = []
+        for entry in entries:
+            code = str(entry.get("f12") or "")
+            if not re.fullmatch(r"\d{6}", code):
+                continue
+            price = _number(entry.get("f2"))
+            amount = _number(entry.get("f6"))
+            if not price or not amount:
+                continue
+            prefix = "sh" if code.startswith("6") else "sz"
+            fast_rows.append({
+                "ticker": f"{prefix}{code}",
+                "name": str(entry.get("f14") or code),
+                "market": "CN",
+                "price": price,
+                "amount": amount,
+                "today_change_percent": _number(entry.get("f3")) or 0.0,
+                "turnover_rate": _number(entry.get("f8")),
+                "volume_ratio": _number(entry.get("f10")),
+            })
+        if len(fast_rows) >= 10:
+            return fast_rows
+    except Exception:
+        pass
     return list(scan_cn_market()["rows"])
 
 

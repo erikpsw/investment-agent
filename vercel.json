@@ -15,7 +15,8 @@
           "storage/market/sentiment.json",
           "storage/market/hot-hk.json",
           "storage/market/hot-us.json",
-          "storage/market/sectors.json"
+          "storage/market/sectors.json",
+          "storage/market/latest.json"
         ]
       }
     }
