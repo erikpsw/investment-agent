@@ -82,26 +82,43 @@ def _fetch_live_csi300_gate() -> Optional[Dict[str, Any]]:
     }
 
 
+_EM_CLIST_HOSTS = (
+    "https://push2.eastmoney.com/api/qt/clist/get",
+    "https://82.push2.eastmoney.com/api/qt/clist/get",
+    "https://17.push2.eastmoney.com/api/qt/clist/get",
+)
+
+
 def _fetch_eastmoney_momentum_page(fs: str, pn: int) -> Tuple[List[Dict[str, Any]], int]:
-    resp = requests.get(
-        "https://push2.eastmoney.com/api/qt/clist/get",
-        params={
-            "pn": str(pn),
-            "pz": "100",
-            "po": "1",
-            "np": "1",
-            "fltt": "2",
-            "fid": "f24",  # 60-day (~12-week) momentum descending
-            "fs": fs,
-            "fields": "f2,f3,f8,f12,f14,f24,f26",
-        },
-        headers={"User-Agent": "Mozilla/5.0"},
-        timeout=5,
-        verify=True,
-    )
-    resp.raise_for_status()
-    data = resp.json().get("data") or {}
-    return (data.get("diff") or []), int(data.get("total") or 0)
+    last_exc: Optional[Exception] = None
+    for url in _EM_CLIST_HOSTS:
+        try:
+            resp = requests.get(
+                url,
+                params={
+                    "pn": str(pn),
+                    "pz": "100",
+                    "po": "1",
+                    "np": "1",
+                    "fltt": "2",
+                    "fid": "f24",  # 60-day (~12-week) momentum descending
+                    "fs": fs,
+                    "fields": "f2,f3,f8,f12,f14,f24,f26",
+                },
+                headers={"User-Agent": "Mozilla/5.0"},
+                timeout=4,
+                verify=True,
+            )
+            resp.raise_for_status()
+            data = resp.json().get("data") or {}
+            diff = data.get("diff") or []
+            if diff:
+                return diff, int(data.get("total") or 0)
+        except Exception as exc:
+            last_exc = exc
+    if last_exc is not None:
+        raise last_exc
+    return [], 0
 
 
 def _fetch_live_momentum_ranking(
