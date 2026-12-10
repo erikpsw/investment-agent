@@ -3,14 +3,14 @@
   "active_policy": true,
   "mode": "decision_support",
   "automation_enabled": false,
-  "generated_at": "2026-12-09T05:59:15.266470+08:00",
+  "generated_at": "2026-12-10T08:59:50.172999+08:00",
   "signal_as_of": "2026-12-04",
   "market": {
     "ready": true,
     "allow_open": false,
-    "close": 4013.84,
-    "ma": 4449.828333333334,
-    "as_of": "2026-12-08"
+    "close": 3995.85,
+    "ma": 4442.362833333334,
+    "as_of": "2026-12-09"
   },
   "policy": {
     "version": "momentum-ma120-selected-r2",
@@ -42,10 +42,10 @@
       "price_basis": "hfq_not_executable",
       "rank": 1,
       "native_quote": {
-        "price": 37.3,
-        "as_of": "2026-12-08",
+        "price": 34.06,
+        "as_of": "2026-12-09",
         "price_basis": "unadjusted",
-        "source_sha256": "f2a8137c587dd151198577fb78f2358e46460bcf388d34e0ee8e3e0b4b04f41b"
+        "source_sha256": "f43fa41296e2f00ccc773e85d049e229e51dc664f6cf65d84f7e6aced1579126"
       }
     },
     {
@@ -56,10 +56,10 @@
       "price_basis": "hfq_not_executable",
       "rank": 2,
       "native_quote": {
-        "price": 25.08,
-        "as_of": "2026-12-08",
+        "price": 27.59,
+        "as_of": "2026-12-09",
         "price_basis": "unadjusted",
-        "source_sha256": "2d83fdc58db2c9536f855a67380ee4e3f2061b067e31de22f5ea49f5f739ca13"
+        "source_sha256": "2ede02726fbcc351b5d8d4ca6449f1b4a6d978e06ef592b31f6edc0fb9a5f5a2"
       }
     },
     {
@@ -70,10 +70,10 @@
       "price_basis": "hfq_not_executable",
       "rank": 3,
       "native_quote": {
-        "price": 11.61,
-        "as_of": "2026-12-08",
+        "price": 10.65,
+        "as_of": "2026-12-09",
         "price_basis": "unadjusted",
-        "source_sha256": "4c55ebcbf38a8811f369d8ef2b13f7af045eb1a19c558d6890b07aae99f20ad0"
+        "source_sha256": "2a7646e4a1397bfac0f5440087ddb53680f77271a726d3f1f2260f15d806ab8e"
       }
     },
     {
@@ -84,10 +84,10 @@
       "price_basis": "hfq_not_executable",
       "rank": 4,
       "native_quote": {
-        "price": 5.84,
-        "as_of": "2026-12-08",
+        "price": 6.19,
+        "as_of": "2026-12-09",
         "price_basis": "unadjusted",
-        "source_sha256": "437fe86bd92bb6c50123279a3a31977fe7b77836b0db5ac154df4166e1c5d788"
+        "source_sha256": "aae03231c4f23a32f011c7aa7708a3ecc48fb14dcae39a647588446a60aa4837"
       }
     },
     {
@@ -98,10 +98,10 @@
       "price_basis": "hfq_not_executable",
       "rank": 5,
       "native_quote": {
-        "price": 17.47,
-        "as_of": "2026-12-08",
+        "price": 18.35,
+        "as_of": "2026-12-09",
         "price_basis": "unadjusted",
-        "source_sha256": "1cda206c22359a8622021b13d30a5714e1f98ea5ed54cdb2ff328f7ca9deef3f"
+        "source_sha256": "5f84d103b165b8eb90d173123489eb9f7bf579fd7ea74864851662c2ee96f6eb"
       }
     },
     {
@@ -112,10 +112,10 @@
       "price_basis": "hfq_not_executable",
       "rank": 6,
       "native_quote": {
-        "price": 12.3,
-        "as_of": "2026-12-08",
+        "price": 12.74,
+        "as_of": "2026-12-09",
         "price_basis": "unadjusted",
-        "source_sha256": "d0b0397a560158b575a8887cbee5368f6a15fe157070c9aa6458f9b8632c028d"
+        "source_sha256": "ab459897256dee5578bd1e3189ed0681b632b6462994e6639bc786388e0fdbcb"
       }
     },
     {
@@ -126,10 +126,10 @@
       "price_basis": "hfq_not_executable",
       "rank": 7,
       "native_quote": {
-        "price": 25.0,
-        "as_of": "2026-12-08",
+        "price": 25.25,
+        "as_of": "2026-12-09",
         "price_basis": "unadjusted",
-        "source_sha256": "282f353cc3e80368ffd55939a908b7b9a413bdc5cb84920732f86d683c13af5e"
+        "source_sha256": "492f69b77c2c09e5f3ffdbc43693235a599e80305f23835fc6df225d1ce24236"
       }
     },
     {
@@ -140,10 +140,10 @@
       "price_basis": "hfq_not_executable",
       "rank": 8,
       "native_quote": {
-        "price": 9.92,
-        "as_of": "2026-12-08",
+        "price": 9.35,
+        "as_of": "2026-12-09",
         "price_basis": "unadjusted",
-        "source_sha256": "effd1f4dddb29c9a082c567c21848b898db84705125d7f5d39aacd80af96d79f"
+        "source_sha256": "5a6a5f1f0573f9dd65503f41fd184c47840fb04cac37d1e544a4ceb64e7e1345"
       }
     },
     {
@@ -154,10 +154,10 @@
       "price_basis": "hfq_not_executable",
       "rank": 9,
       "native_quote": {
-        "price": 29.77,
-        "as_of": "2026-12-08",
+        "price": 28.51,
+        "as_of": "2026-12-09",
         "price_basis": "unadjusted",
-        "source_sha256": "608bd78208308b290104f5f27802a50c59aecb91319dfd95720ceaafc8ce06c2"
+        "source_sha256": "3bbf30e7fdd1444d3e58e06fbe258ecd857d429a0e0a7a6615590bd46be5b655"
       }
     },
     {
@@ -168,10 +168,10 @@
       "price_basis": "hfq_not_executable",
       "rank": 10,
       "native_quote": {
-        "price": 29.61,
-        "as_of": "2026-12-08",
+        "price": 29.29,
+        "as_of": "2026-12-09",
         "price_basis": "unadjusted",
-        "source_sha256": "f11f2d2b561191dafdddd6cc6692a3421f44e323d6e8932525fd71448f74b442"
+        "source_sha256": "97d567b1738fc342b03d32cb288910cb7fa3d5d2d1ceb3edb193aa310cfc84aa"
       }
     },
     {
@@ -182,10 +182,10 @@
       "price_basis": "hfq_not_executable",
       "rank": 11,
       "native_quote": {
-        "price": 49.03,
-        "as_of": "2026-12-08",
+        "price": 48.5,
+        "as_of": "2026-12-09",
         "price_basis": "unadjusted",
-        "source_sha256": "bb9ed14785636ec0c6d15814005281214f87c83453ff905728096113af1ea46d"
+        "source_sha256": "1945f1ba37711027871c920fbc336b7501e2531f8c79d80359c6f07795b3476d"
       }
     },
     {
@@ -196,10 +196,10 @@
       "price_basis": "hfq_not_executable",
       "rank": 12,
       "native_quote": {
-        "price": 17.41,
-        "as_of": "2026-12-08",
+        "price": 16.72,
+        "as_of": "2026-12-09",
         "price_basis": "unadjusted",
-        "source_sha256": "55ac7a6c7dd086c7278847b72bff80b1be4afbaec291b808d1821ac01e8fe850"
+        "source_sha256": "d600608754f3abcff3bd33107a26c22615fbaaebad0b5f1d54e896acfa0d73a2"
       }
     },
     {
@@ -210,10 +210,10 @@
       "price_basis": "hfq_not_executable",
       "rank": 13,
       "native_quote": {
-        "price": 30.01,
-        "as_of": "2026-12-08",
+        "price": 30.88,
+        "as_of": "2026-12-09",
         "price_basis": "unadjusted",
-        "source_sha256": "50083b540c5ab52c3c0c3fa3f8ab1ea0eecd32b9d43754fcbc4fae999e94671a"
+        "source_sha256": "4d90d093bb1011bc80a7d31359f3431849d8b90cd3c0239249649282fbf7b2c8"
       }
     },
     {
@@ -224,10 +224,10 @@
       "price_basis": "hfq_not_executable",
       "rank": 14,
       "native_quote": {
-        "price": 11.36,
-        "as_of": "2026-12-08",
+        "price": 11.0,
+        "as_of": "2026-12-09",
         "price_basis": "unadjusted",
-        "source_sha256": "01b911f6961ac987d44e4d2df005ce4227fc2a74fa39620fd8c82d5a857efee3"
+        "source_sha256": "05174db60fe1ffcac4e057db727d256a2a52a3b8cb37b46456fa6fabd6f381f5"
       }
     },
     {
@@ -238,10 +238,10 @@
       "price_basis": "hfq_not_executable",
       "rank": 15,
       "native_quote": {
-        "price": 2.57,
-        "as_of": "2026-12-08",
+        "price": 2.59,
+        "as_of": "2026-12-09",
         "price_basis": "unadjusted",
-        "source_sha256": "adae2940e705703ab8a49e1846935462ad11093938d174e752cbe12059d8b562"
+        "source_sha256": "15c5b3a462e87d2eb264db46c2a04887d15d9ffd561b103774555fdf5c337ba5"
       }
     },
     {
@@ -252,10 +252,10 @@
       "price_basis": "hfq_not_executable",
       "rank": 16,
       "native_quote": {
-        "price": 9.49,
-        "as_of": "2026-12-08",
+        "price": 10.44,
+        "as_of": "2026-12-09",
         "price_basis": "unadjusted",
-        "source_sha256": "089caba712ea12b50ae987fecb15228d4135a0e71b6cdabee606f873b2d8e300"
+        "source_sha256": "5e6b1f1b443162ebfa0f33d3c5a5f7b9f23f9b7ffa356a4fd9e480fb04befd13"
       }
     },
     {
@@ -266,10 +266,10 @@
       "price_basis": "hfq_not_executable",
       "rank": 17,
       "native_quote": {
-        "price": 8.45,
-        "as_of": "2026-12-08",
+        "price": 8.5,
+        "as_of": "2026-12-09",
         "price_basis": "unadjusted",
-        "source_sha256": "ba838d723dc33aa3199ca6c81f20bea28f218bf7a24f75e96dcc95fd459c885d"
+        "source_sha256": "50d43d2f50f98db306ddf8816277bc3bb20366f1a52b16e674fe67edf5aa9313"
       }
     },
     {
@@ -280,10 +280,10 @@
       "price_basis": "hfq_not_executable",
       "rank": 18,
       "native_quote": {
-        "price": 87.37,
-        "as_of": "2026-12-08",
+        "price": 80.4,
+        "as_of": "2026-12-09",
         "price_basis": "unadjusted",
-        "source_sha256": "cd02906045d0b7d7c494ca3c06aef33c77c9113de9b18b00c6e619a5013c213e"
+        "source_sha256": "0c689ac00e6c109ac4d0c770e3f006674009832e7bda732db76422f20b9fbc02"
       }
     },
     {
@@ -294,10 +294,10 @@
       "price_basis": "hfq_not_executable",
       "rank": 19,
       "native_quote": {
-        "price": 6.18,
-        "as_of": "2026-12-08",
+        "price": 6.28,
+        "as_of": "2026-12-09",
         "price_basis": "unadjusted",
-        "source_sha256": "8bdc65767c292c247651694687a7656ad18277b11827be638e44f3c20e909d93"
+        "source_sha256": "0e2815c02e7e92ef1c357c07193047152a060187e344986c96d13c7b472283c7"
       }
     },
     {
@@ -308,10 +308,10 @@
       "price_basis": "hfq_not_executable",
       "rank": 20,
       "native_quote": {
-        "price": 8.58,
-        "as_of": "2026-12-08",
+        "price": 8.06,
+        "as_of": "2026-12-09",
         "price_basis": "unadjusted",
-        "source_sha256": "6e6f5df9fc01a5916aad922a82f31d4942ecb9d0d11feedc5243c2801c0b92a1"
+        "source_sha256": "bcdf02804da674ee7bdc85990463ea9239c760c4e547b521e934654c7c6f2725"
       }
     },
     {
@@ -322,10 +322,10 @@
       "price_basis": "hfq_not_executable",
       "rank": 21,
       "native_quote": {
-        "price": 26.6,
-        "as_of": "2026-12-08",
+        "price": 26.7,
+        "as_of": "2026-12-09",
         "price_basis": "unadjusted",
-        "source_sha256": "2d44b39869743925e34e72780aedd4c8e206a0a057202617f3fc5750b355176b"
+        "source_sha256": "4ad7afafec4cd82ba7f48d5977f75f08bc91d93a5210428ce71431f80088116b"
       }
     },
     {
@@ -336,10 +336,10 @@
       "price_basis": "hfq_not_executable",
       "rank": 22,
       "native_quote": {
-        "price": 17.04,
-        "as_of": "2026-12-08",
+        "price": 17.53,
+        "as_of": "2026-12-09",
         "price_basis": "unadjusted",
-        "source_sha256": "1b1b157652970aacfe553c9aa8882a75c91891a12db59cce5b0e63dd846a9c22"
+        "source_sha256": "276cd3a4e5975f30e3227ad1b78bc7ba822eebd14db760e81a414ccad69393da"
       }
     },
     {
@@ -350,10 +350,10 @@
       "price_basis": "hfq_not_executable",
       "rank": 23,
       "native_quote": {
-        "price": 14.44,
-        "as_of": "2026-12-08",
+        "price": 14.03,
+        "as_of": "2026-12-09",
         "price_basis": "unadjusted",
-        "source_sha256": "6d9e89d03599e8afb0871caec66d0e43da45e54d420c622a9318520c9a331ee1"
+        "source_sha256": "877e51f2243af2e4fc4550af92757aebb326c1c61e528484d0a6fe1738565856"
       }
     },
     {
@@ -364,10 +364,10 @@
       "price_basis": "hfq_not_executable",
       "rank": 24,
       "native_quote": {
-        "price": 29.39,
-        "as_of": "2026-12-08",
+        "price": 32.33,
+        "as_of": "2026-12-09",
         "price_basis": "unadjusted",
-        "source_sha256": "a0a6f82f41ddd75894be15efbd1cd52d12713055cf0a27f927602a1d21b95cae"
+        "source_sha256": "64579a5af04d5f881581f9d01f3811d32a53af21b3ca3f7772aba07e0d1fe478"
       }
     },
     {
@@ -378,10 +378,10 @@
       "price_basis": "hfq_not_executable",
       "rank": 25,
       "native_quote": {
-        "price": 2.17,
-        "as_of": "2026-12-08",
+        "price": 2.06,
+        "as_of": "2026-12-09",
         "price_basis": "unadjusted",
-        "source_sha256": "e984110c4d85aef8cd99ddabc2b7b2bb924531f92d0935d8ca40183c900f2d9c"
+        "source_sha256": "9576799db1ffe705be24917e08868d2ef4aa1951a09cdc3179fcb9d59a2e2ec6"
       }
     },
     {
@@ -392,10 +392,10 @@
       "price_basis": "hfq_not_executable",
       "rank": 26,
       "native_quote": {
-        "price": 18.95,
-        "as_of": "2026-12-08",
+        "price": 18.93,
+        "as_of": "2026-12-09",
         "price_basis": "unadjusted",
-        "source_sha256": "d7ea638ddb5f49fbdfb4b2e90a8d8eb8529ae11a05e8a09f38a117acb772792c"
+        "source_sha256": "72372b54e6c8b365b5c5313cf7d33136d95dade70ef13685fdc7c969f9c1fd77"
       }
     },
     {
@@ -406,10 +406,10 @@
       "price_basis": "hfq_not_executable",
       "rank": 27,
       "native_quote": {
-        "price": 4.8,
-        "as_of": "2026-12-08",
+        "price": 4.56,
+        "as_of": "2026-12-09",
         "price_basis": "unadjusted",
-        "source_sha256": "95fc66f9c7bea448ff8e01a3cd84107db3a64e68bb29c7c20899d9e5133cdcae"
+        "source_sha256": "cc860648c1fdf6ae2b171e06bc1b8114bfd03ce06d0f95654a628b4b4c6655bb"
       }
     },
     {
@@ -420,38 +420,38 @@
       "price_basis": "hfq_not_executable",
       "rank": 28,
       "native_quote": {
-        "price": 67.65,
-        "as_of": "2026-12-08",
+        "price": 69.67,
+        "as_of": "2026-12-09",
         "price_basis": "unadjusted",
-        "source_sha256": "1a21f0016b41fccc4ff16587325a23124d6dc802234f9769a09ba2bbac216b85"
+        "source_sha256": "cf2c6e108f77a662faa1fb85cbd0a848bb14cb086aac985e8dbfceb6138117cc"
       }
     },
     {
       "ticker": "sz003021",
       "name": "兆威机电",
-      "momentum_pct": 30.597159266471863,
-      "signal_close_hfq": 203.17,
+      "momentum_pct": 30.596962571144104,
+      "signal_close_hfq": 203.171,
       "price_basis": "hfq_not_executable",
       "rank": 29,
       "native_quote": {
-        "price": 90.02,
-        "as_of": "2026-12-08",
+        "price": 90.13,
+        "as_of": "2026-12-09",
         "price_basis": "unadjusted",
-        "source_sha256": "fb7233f3d4a866620fcb7be1602a51a28cdc4261892cde5085fa53eb5fb7c101"
+        "source_sha256": "b45e5abef7b203237f02d5d90a85132c03a9a89b88cb45a6b7ea6c936307bbfc"
       }
     },
     {
       "ticker": "sz002889",
       "name": "东方嘉盛",
-      "momentum_pct": 30.4162859916687,
-      "signal_close_hfq": 42.92,
+      "momentum_pct": 30.41602075099945,
+      "signal_close_hfq": 42.916,
       "price_basis": "hfq_not_executable",
       "rank": 30,
       "native_quote": {
-        "price": 14.43,
-        "as_of": "2026-12-08",
+        "price": 15.87,
+        "as_of": "2026-12-09",
         "price_basis": "unadjusted",
-        "source_sha256": "4cd95b1559162639b1027d8c62c08b0974d7777880f5188baa919590dd6fd7c3"
+        "source_sha256": "a14ae4e91aab192d35ef7485a18e769ed2be300df7508b666fe45f94ae061783"
       }
     },
     {
@@ -462,10 +462,10 @@
       "price_basis": "hfq_not_executable",
       "rank": 31,
       "native_quote": {
-        "price": 3.28,
-        "as_of": "2026-12-08",
+        "price": 3.61,
+        "as_of": "2026-12-09",
         "price_basis": "unadjusted",
-        "source_sha256": "ac8d509c959945e0154031b683cd26c6466038ad7b85065aa404e114adf19aea"
+        "source_sha256": "541d664abd7bc913280512f874bc53a27e8bb9f4eca18bc955105588f7413f81"
       }
     },
     {
@@ -476,10 +476,10 @@
       "price_basis": "hfq_not_executable",
       "rank": 32,
       "native_quote": {
-        "price": 9.38,
-        "as_of": "2026-12-08",
+        "price": 8.44,
+        "as_of": "2026-12-09",
         "price_basis": "unadjusted",
-        "source_sha256": "d273acae7c009d549a96362a5057584959ef3aefce31b0bc7b37938f41586d6c"
+        "source_sha256": "9fad94b27bd248665e6b788188b118318f86c2a72fc6ab32fb0f2029a589deca"
       }
     },
     {
@@ -490,10 +490,10 @@
       "price_basis": "hfq_not_executable",
       "rank": 33,
       "native_quote": {
-        "price": 21.86,
-        "as_of": "2026-12-08",
+        "price": 23.1,
+        "as_of": "2026-12-09",
         "price_basis": "unadjusted",
-        "source_sha256": "37e885fad18c7369c1dc72a2e0f11d3458fed534ef16ab0a245888f98999c386"
+        "source_sha256": "41de1cdad2d984f3ca32788180f3430a9f1f7de91fe49df33af2ba3b61afc8bd"
       }
     },
     {
@@ -504,10 +504,10 @@
       "price_basis": "hfq_not_executable",
       "rank": 34,
       "native_quote": {
-        "price": 21.52,
-        "as_of": "2026-12-08",
+        "price": 21.5,
+        "as_of": "2026-12-09",
         "price_basis": "unadjusted",
-        "source_sha256": "0305baf9b1d514272461b9fd2e66cfe2d223f272ea9857d61e4039b15ff8ec21"
+        "source_sha256": "b31948117d40f67ef9f190ee65b11e8b3de56498c125bf5c35c47aad99d5ebaa"
       }
     },
     {
@@ -518,10 +518,10 @@
       "price_basis": "hfq_not_executable",
       "rank": 35,
       "native_quote": {
-        "price": 26.28,
-        "as_of": "2026-12-08",
+        "price": 26.49,
+        "as_of": "2026-12-09",
         "price_basis": "unadjusted",
-        "source_sha256": "52eba874a9ea559703e6639ba3d47ea6ffdadd2ec3d8947d1235635497ffd14a"
+        "source_sha256": "409860e4e76037713bafb23178d3f751fda69922c1de4d3422dca5dce487d82b"
       }
     },
     {
@@ -532,10 +532,10 @@
       "price_basis": "hfq_not_executable",
       "rank": 36,
       "native_quote": {
-        "price": 53.4,
-        "as_of": "2026-12-08",
+        "price": 54.71,
+        "as_of": "2026-12-09",
         "price_basis": "unadjusted",
-        "source_sha256": "3a5ee76d1d2dbc1ae31607e62a79641d5c8583145aff4197a857a1fb233baf1e"
+        "source_sha256": "f9220061316893a8478a6f4c43ca021be4413ae3fc82442bb04f9f362a02a5bd"
       }
     },
     {
@@ -546,10 +546,10 @@
       "price_basis": "hfq_not_executable",
       "rank": 37,
       "native_quote": {
-        "price": 35.56,
-        "as_of": "2026-12-08",
+        "price": 33.8,
+        "as_of": "2026-12-09",
         "price_basis": "unadjusted",
-        "source_sha256": "1a37e92de19f487dcc022566958a32a035a25f341b2186503a242946ed234cf6"
+        "source_sha256": "c0feb298b6e99d156820875b65f4247746f72b4be11ccd5de13694b580191ebd"
       }
     },
     {
@@ -560,10 +560,10 @@
       "price_basis": "hfq_not_executable",
       "rank": 38,
       "native_quote": {
-        "price": 28.27,
-        "as_of": "2026-12-08",
+        "price": 26.57,
+        "as_of": "2026-12-09",
         "price_basis": "unadjusted",
-        "source_sha256": "933c4ca145fd66fd0bbf159ee03dacf154232310727aafbeba112664e7dc58d7"
+        "source_sha256": "80562a34c43784f62320ab70d73d69714749e38bc597d026b4e24623fdb8e5f6"
       }
     },
     {
@@ -574,10 +574,10 @@
       "price_basis": "hfq_not_executable",
       "rank": 39,
       "native_quote": {
-        "price": 14.26,
-        "as_of": "2026-12-08",
+        "price": 13.75,
+        "as_of": "2026-12-09",
         "price_basis": "unadjusted",
-        "source_sha256": "e445aae04fc59e17b1bce2d3a7f36c9b2a3fe9ffa7bd9910070d5b3b570f61e9"
+        "source_sha256": "4cd53c892259f54c24d4c0d08585c811bc07013f98fd5ffe2751f73f6a7011b3"
       }
     },
     {
@@ -588,10 +588,10 @@
       "price_basis": "hfq_not_executable",
       "rank": 40,
       "native_quote": {
-        "price": 20.06,
-        "as_of": "2026-12-08",
+        "price": 18.69,
+        "as_of": "2026-12-09",
         "price_basis": "unadjusted",
-        "source_sha256": "e5b6db6d6d965f6b9804fa4a9eb13e304fbd9b61e9d010261c290b825dbf6e4d"
+        "source_sha256": "67574a29c05446eebf1d8d4656df1c98ed8482850d4106205583f0bd4998babc"
       }
     }
   ],
@@ -847,16 +847,16 @@
     {
       "ticker": "sz003021",
       "name": "兆威机电",
-      "momentum_pct": 30.597159266471863,
-      "signal_close_hfq": 203.17,
+      "momentum_pct": 30.596962571144104,
+      "signal_close_hfq": 203.171,
       "price_basis": "hfq_not_executable",
       "rank": 29
     },
     {
       "ticker": "sz002889",
       "name": "东方嘉盛",
-      "momentum_pct": 30.4162859916687,
-      "signal_close_hfq": 42.92,
+      "momentum_pct": 30.41602075099945,
+      "signal_close_hfq": 42.916,
       "price_basis": "hfq_not_executable",
       "rank": 30
     },
@@ -999,8 +999,8 @@
     {
       "ticker": "sz002956",
       "name": "西麦食品",
-      "momentum_pct": 23.570165038108826,
-      "signal_close_hfq": 83.83,
+      "momentum_pct": 23.575282096862793,
+      "signal_close_hfq": 83.831,
       "price_basis": "hfq_not_executable",
       "rank": 48
     },
@@ -1055,16 +1055,16 @@
     {
       "ticker": "sz003029",
       "name": "吉大正元",
-      "momentum_pct": 22.491730749607086,
-      "signal_close_hfq": 22.22,
+      "momentum_pct": 22.49545156955719,
+      "signal_close_hfq": 22.217,
       "price_basis": "hfq_not_executable",
       "rank": 55
     },
     {
       "ticker": "sz002946",
       "name": "新乳业",
-      "momentum_pct": 22.342456877231598,
-      "signal_close_hfq": 19.22,
+      "momentum_pct": 22.34957069158554,
+      "signal_close_hfq": 19.215,
       "price_basis": "hfq_not_executable",
       "rank": 56
     },
@@ -1111,8 +1111,8 @@
     {
       "ticker": "sz002983",
       "name": "芯瑞达",
-      "momentum_pct": 20.59914469718933,
-      "signal_close_hfq": 42.27,
+      "momentum_pct": 20.601409673690796,
+      "signal_close_hfq": 42.272,
       "price_basis": "hfq_not_executable",
       "rank": 62
     },
@@ -1199,8 +1199,8 @@
     {
       "ticker": "sz002959",
       "name": "小熊电器",
-      "momentum_pct": 18.074223399162292,
-      "signal_close_hfq": 58.86,
+      "momentum_pct": 18.07040423154831,
+      "signal_close_hfq": 58.864,
       "price_basis": "hfq_not_executable",
       "rank": 73
     },
@@ -1407,8 +1407,8 @@
     {
       "ticker": "sz002832",
       "name": "比音勒芬",
-      "momentum_pct": 14.090460538864136,
-      "signal_close_hfq": 161.94,
+      "momentum_pct": 14.087344706058502,
+      "signal_close_hfq": 161.939,
       "price_basis": "hfq_not_executable",
       "rank": 99
     },
@@ -1471,8 +1471,8 @@
     {
       "ticker": "sz002774",
       "name": "快意电梯",
-      "momentum_pct": 13.188745081424713,
-      "signal_close_hfq": 19.31,
+      "momentum_pct": 13.18565458059311,
+      "signal_close_hfq": 19.314,
       "price_basis": "hfq_not_executable",
       "rank": 107
     },
@@ -1703,8 +1703,8 @@
     {
       "ticker": "sz002931",
       "name": "锋龙股份",
-      "momentum_pct": 11.356773227453232,
-      "signal_close_hfq": 103.25,
+      "momentum_pct": 11.354493349790573,
+      "signal_close_hfq": 103.249,
       "price_basis": "hfq_not_executable",
       "rank": 136
     },
@@ -2111,8 +2111,8 @@
     {
       "ticker": "sz002945",
       "name": "华林证券",
-      "momentum_pct": 8.918539434671402,
-      "signal_close_hfq": 15.51,
+      "momentum_pct": 8.920418471097946,
+      "signal_close_hfq": 15.507,
       "price_basis": "hfq_not_executable",
       "rank": 187
     },
@@ -2311,8 +2311,8 @@
     {
       "ticker": "sz003816",
       "name": "中国广核",
-      "momentum_pct": 7.707910984754562,
-      "signal_close_hfq": 5.31,
+      "momentum_pct": 7.704784721136093,
+      "signal_close_hfq": 5.312,
       "price_basis": "hfq_not_executable",
       "rank": 212
     },
@@ -2381,26 +2381,26 @@
       "rank": 220
     },
     {
+      "ticker": "sz002948",
+      "name": "青岛银行",
+      "momentum_pct": 7.495136559009552,
+      "signal_close_hfq": 9.394,
+      "price_basis": "hfq_not_executable",
+      "rank": 221
+    },
+    {
       "ticker": "sh603213",
       "name": "镇洋发展",
       "momentum_pct": 7.46510848402977,
       "signal_close_hfq": 16.555,
       "price_basis": "hfq_not_executable",
-      "rank": 221
+      "rank": 222
     },
     {
       "ticker": "sh603928",
       "name": "兴业股份",
       "momentum_pct": 7.453998923301697,
       "signal_close_hfq": 22.892,
-      "price_basis": "hfq_not_executable",
-      "rank": 222
-    },
-    {
-      "ticker": "sz002948",
-      "name": "青岛银行",
-      "momentum_pct": 7.437071204185486,
-      "signal_close_hfq": 9.39,
       "price_basis": "hfq_not_executable",
       "rank": 223
     },
@@ -2511,8 +2511,8 @@
     {
       "ticker": "sz002960",
       "name": "青鸟智控",
-      "momentum_pct": 6.959378719329834,
-      "signal_close_hfq": 35.81,
+      "momentum_pct": 6.974729895591736,
+      "signal_close_hfq": 35.813,
       "price_basis": "hfq_not_executable",
       "rank": 237
     },
@@ -2583,7 +2583,7 @@
     {
       "ticker": "sz002867",
       "name": "周大生",
-      "momentum_pct": 6.631810963153839,
+      "momentum_pct": 6.623008847236633,
       "signal_close_hfq": 38.75,
       "price_basis": "hfq_not_executable",
       "rank": 246
@@ -2823,8 +2823,8 @@
     {
       "ticker": "sz002929",
       "name": "润建股份",
-      "momentum_pct": 5.235811322927475,
-      "signal_close_hfq": 52.66,
+      "momentum_pct": 5.252218246459961,
+      "signal_close_hfq": 52.664,
       "price_basis": "hfq_not_executable",
       "rank": 276
     },
@@ -2861,26 +2861,26 @@
       "rank": 280
     },
     {
-      "ticker": "sz002966",
-      "name": "苏州银行",
-      "momentum_pct": 5.007949098944664,
-      "signal_close_hfq": 13.21,
-      "price_basis": "hfq_not_executable",
-      "rank": 281
-    },
-    {
       "ticker": "sh601077",
       "name": "渝农商行",
       "momentum_pct": 5.005820840597153,
       "signal_close_hfq": 9.02,
       "price_basis": "hfq_not_executable",
-      "rank": 282
+      "rank": 281
     },
     {
       "ticker": "sz002144",
       "name": "宏达高科",
       "momentum_pct": 4.988308623433113,
       "signal_close_hfq": 13.47,
+      "price_basis": "hfq_not_executable",
+      "rank": 282
+    },
+    {
+      "ticker": "sz002966",
+      "name": "苏州银行",
+      "momentum_pct": 4.984894394874573,
+      "signal_close_hfq": 13.205,
       "price_basis": "hfq_not_executable",
       "rank": 283
     },
@@ -2903,8 +2903,8 @@
     {
       "ticker": "sz002884",
       "name": "凌霄泵业",
-      "momentum_pct": 4.87443134188652,
-      "signal_close_hfq": 106.07,
+      "momentum_pct": 4.87423874437809,
+      "signal_close_hfq": 106.074,
       "price_basis": "hfq_not_executable",
       "rank": 286
     },
@@ -3351,10 +3351,18 @@
     {
       "ticker": "sz002991",
       "name": "甘源食品",
-      "momentum_pct": 3.288521245121956,
-      "signal_close_hfq": 49.94,
+      "momentum_pct": 3.28611321747303,
+      "signal_close_hfq": 49.944,
       "price_basis": "hfq_not_executable",
       "rank": 342
+    },
+    {
+      "ticker": "sz002807",
+      "name": "江阴银行",
+      "momentum_pct": 3.1877845525741577,
+      "signal_close_hfq": 7.704,
+      "price_basis": "hfq_not_executable",
+      "rank": 343
     },
     {
       "ticker": "sh603889",
@@ -3362,7 +3370,7 @@
       "momentum_pct": 3.1819485127925873,
       "signal_close_hfq": 57.526,
       "price_basis": "hfq_not_executable",
-      "rank": 343
+      "rank": 344
     },
     {
       "ticker": "sh603297",
@@ -3370,7 +3378,7 @@
       "momentum_pct": 3.1492382287979126,
       "signal_close_hfq": 145.623,
       "price_basis": "hfq_not_executable",
-      "rank": 344
+      "rank": 345
     },
     {
       "ticker": "sh600927",
@@ -3378,7 +3386,7 @@
       "momentum_pct": 3.1295321881771088,
       "signal_close_hfq": 13.511,
       "price_basis": "hfq_not_executable",
-      "rank": 345
+      "rank": 346
     },
     {
       "ticker": "sz000948",
@@ -3386,7 +3394,7 @@
       "momentum_pct": 3.127017617225647,
       "signal_close_hfq": 33.54,
       "price_basis": "hfq_not_executable",
-      "rank": 346
+      "rank": 347
     },
     {
       "ticker": "sh600535",
@@ -3394,7 +3402,7 @@
       "momentum_pct": 3.12228761613369,
       "signal_close_hfq": 174.651,
       "price_basis": "hfq_not_executable",
-      "rank": 347
+      "rank": 348
     },
     {
       "ticker": "sz001216",
@@ -3402,7 +3410,7 @@
       "momentum_pct": 3.119540773332119,
       "signal_close_hfq": 16.528,
       "price_basis": "hfq_not_executable",
-      "rank": 348
+      "rank": 349
     },
     {
       "ticker": "sh600933",
@@ -3410,7 +3418,7 @@
       "momentum_pct": 3.102310188114643,
       "signal_close_hfq": 15.62,
       "price_basis": "hfq_not_executable",
-      "rank": 349
+      "rank": 350
     },
     {
       "ticker": "sh603496",
@@ -3418,21 +3426,13 @@
       "momentum_pct": 3.0872805044054985,
       "signal_close_hfq": 64.311,
       "price_basis": "hfq_not_executable",
-      "rank": 350
+      "rank": 351
     },
     {
       "ticker": "sz000417",
       "name": "合百集团",
       "momentum_pct": 3.0861562117934227,
       "signal_close_hfq": 125.561,
-      "price_basis": "hfq_not_executable",
-      "rank": 351
-    },
-    {
-      "ticker": "sz002807",
-      "name": "江阴银行",
-      "momentum_pct": 3.0789826065301895,
-      "signal_close_hfq": 7.7,
       "price_basis": "hfq_not_executable",
       "rank": 352
     },
@@ -3453,18 +3453,18 @@
       "rank": 354
     },
     {
-      "ticker": "sz002967",
-      "name": "广电计量",
-      "momentum_pct": 3.0573686584830284,
-      "signal_close_hfq": 30.0,
-      "price_basis": "hfq_not_executable",
-      "rank": 355
-    },
-    {
       "ticker": "sh601577",
       "name": "长沙银行",
       "momentum_pct": 3.0516432598233223,
       "signal_close_hfq": 13.17,
+      "price_basis": "hfq_not_executable",
+      "rank": 355
+    },
+    {
+      "ticker": "sz002967",
+      "name": "广电计量",
+      "momentum_pct": 3.050079010426998,
+      "signal_close_hfq": 30.002,
       "price_basis": "hfq_not_executable",
       "rank": 356
     },
@@ -3719,8 +3719,8 @@
     {
       "ticker": "sz002835",
       "name": "同为股份",
-      "momentum_pct": 2.252906933426857,
-      "signal_close_hfq": 28.14,
+      "momentum_pct": 2.2532345727086067,
+      "signal_close_hfq": 28.136,
       "price_basis": "hfq_not_executable",
       "rank": 388
     },
@@ -3887,8 +3887,8 @@
     {
       "ticker": "sz002901",
       "name": "大博医疗",
-      "momentum_pct": 1.7044128850102425,
-      "signal_close_hfq": 43.56,
+      "momentum_pct": 1.7045322805643082,
+      "signal_close_hfq": 43.557,
       "price_basis": "hfq_not_executable",
       "rank": 409
     },
@@ -3927,8 +3927,8 @@
     {
       "ticker": "sz002813",
       "name": "路畅科技",
-      "momentum_pct": 1.5412511304020882,
-      "signal_close_hfq": 22.4,
+      "momentum_pct": 1.5413209795951843,
+      "signal_close_hfq": 22.399,
       "price_basis": "hfq_not_executable",
       "rank": 414
     },
@@ -3975,8 +3975,8 @@
     {
       "ticker": "sz002892",
       "name": "科力尔",
-      "momentum_pct": 1.4109835028648376,
-      "signal_close_hfq": 73.31,
+      "momentum_pct": 1.4096197672188282,
+      "signal_close_hfq": 73.308,
       "price_basis": "hfq_not_executable",
       "rank": 420
     },
@@ -4069,18 +4069,18 @@
       "rank": 431
     },
     {
-      "ticker": "sz002843",
-      "name": "泰嘉股份",
-      "momentum_pct": 1.1188271455466747,
-      "signal_close_hfq": 26.21,
-      "price_basis": "hfq_not_executable",
-      "rank": 432
-    },
-    {
       "ticker": "sh601901",
       "name": "XD方正证",
       "momentum_pct": 1.1141303926706314,
       "signal_close_hfq": 7.442,
+      "price_basis": "hfq_not_executable",
+      "rank": 432
+    },
+    {
+      "ticker": "sz002843",
+      "name": "泰嘉股份",
+      "momentum_pct": 1.0994098149240017,
+      "signal_close_hfq": 26.208,
       "price_basis": "hfq_not_executable",
       "rank": 433
     },
@@ -4263,8 +4263,8 @@
     {
       "ticker": "sz002818",
       "name": "富森美",
-      "momentum_pct": 0.6146878004074097,
-      "signal_close_hfq": 31.1,
+      "momentum_pct": 0.604903930798173,
+      "signal_close_hfq": 31.101,
       "price_basis": "hfq_not_executable",
       "rank": 456
     },
@@ -4295,8 +4295,8 @@
     {
       "ticker": "sz002911",
       "name": "佛燃能源",
-      "momentum_pct": 0.4677268676459789,
-      "signal_close_hfq": 32.22,
+      "momentum_pct": 0.48333280719816685,
+      "signal_close_hfq": 32.224,
       "price_basis": "hfq_not_executable",
       "rank": 460
     },
@@ -4607,8 +4607,8 @@
     {
       "ticker": "sz002984",
       "name": "森麒麟",
-      "momentum_pct": -0.29013538733124733,
-      "signal_close_hfq": 20.62,
+      "momentum_pct": -0.2708585234358907,
+      "signal_close_hfq": 20.619,
       "price_basis": "hfq_not_executable",
       "rank": 499
     },
@@ -4727,8 +4727,8 @@
     {
       "ticker": "sz003028",
       "name": "振邦智能",
-      "momentum_pct": -0.7322508841753006,
-      "signal_close_hfq": 31.18,
+      "momentum_pct": -0.7449619472026825,
+      "signal_close_hfq": 31.177,
       "price_basis": "hfq_not_executable",
       "rank": 514
     },
@@ -4911,8 +4911,8 @@
     {
       "ticker": "sz002982",
       "name": "湘佳股份",
-      "momentum_pct": -1.1805026791989803,
-      "signal_close_hfq": 25.95,
+      "momentum_pct": -1.1955073103308678,
+      "signal_close_hfq": 25.951,
       "price_basis": "hfq_not_executable",
       "rank": 537
     },
@@ -5077,18 +5077,18 @@
       "rank": 557
     },
     {
-      "ticker": "sh600422",
-      "name": "昆药集团",
-      "momentum_pct": -1.5459243208169937,
-      "signal_close_hfq": 90.116,
+      "ticker": "sz002839",
+      "name": "张家港行",
+      "momentum_pct": -1.5194147825241089,
+      "signal_close_hfq": 7.0,
       "price_basis": "hfq_not_executable",
       "rank": 558
     },
     {
-      "ticker": "sz002839",
-      "name": "张家港行",
-      "momentum_pct": -1.547116693109274,
-      "signal_close_hfq": 7.0,
+      "ticker": "sh600422",
+      "name": "昆药集团",
+      "momentum_pct": -1.5459243208169937,
+      "signal_close_hfq": 90.116,
       "price_basis": "hfq_not_executable",
       "rank": 559
     },
@@ -5183,8 +5183,8 @@
     {
       "ticker": "sz002987",
       "name": "京北方",
-      "momentum_pct": -1.7408907413482666,
-      "signal_close_hfq": 72.81,
+      "momentum_pct": -1.7422636970877647,
+      "signal_close_hfq": 72.808,
       "price_basis": "hfq_not_executable",
       "rank": 571
     },
@@ -5527,8 +5527,8 @@
     {
       "ticker": "sz002767",
       "name": "先锋电子",
-      "momentum_pct": -2.478407882153988,
-      "signal_close_hfq": 25.97,
+      "momentum_pct": -2.478221617639065,
+      "signal_close_hfq": 25.972,
       "price_basis": "hfq_not_executable",
       "rank": 614
     },
@@ -5647,8 +5647,8 @@
     {
       "ticker": "sz002895",
       "name": "川恒股份",
-      "momentum_pct": -2.855631895363331,
-      "signal_close_hfq": 36.74,
+      "momentum_pct": -2.8557075187563896,
+      "signal_close_hfq": 36.739,
       "price_basis": "hfq_not_executable",
       "rank": 629
     },
@@ -5895,8 +5895,8 @@
     {
       "ticker": "sz002737",
       "name": "葵花药业",
-      "momentum_pct": -3.3948536962270737,
-      "signal_close_hfq": 71.71,
+      "momentum_pct": -3.394945338368416,
+      "signal_close_hfq": 71.708,
       "price_basis": "hfq_not_executable",
       "rank": 660
     },
@@ -5949,20 +5949,28 @@
       "rank": 666
     },
     {
+      "ticker": "sz002928",
+      "name": "华夏航空",
+      "momentum_pct": -3.5143770277500153,
+      "signal_close_hfq": 14.194,
+      "price_basis": "hfq_not_executable",
+      "rank": 667
+    },
+    {
+      "ticker": "sz002936",
+      "name": "郑州银行",
+      "momentum_pct": -3.5147391259670258,
+      "signal_close_hfq": 2.553,
+      "price_basis": "hfq_not_executable",
+      "rank": 668
+    },
+    {
       "ticker": "sz002410",
       "name": "广联达",
       "momentum_pct": -3.5321641713380814,
       "signal_close_hfq": 160.399,
       "price_basis": "hfq_not_executable",
-      "rank": 667
-    },
-    {
-      "ticker": "sz002928",
-      "name": "华夏航空",
-      "momentum_pct": -3.5350102931261063,
-      "signal_close_hfq": 14.19,
-      "price_basis": "hfq_not_executable",
-      "rank": 668
+      "rank": 669
     },
     {
       "ticker": "sh603375",
@@ -5970,7 +5978,7 @@
       "momentum_pct": -3.538217395544052,
       "signal_close_hfq": 42.53,
       "price_basis": "hfq_not_executable",
-      "rank": 669
+      "rank": 670
     },
     {
       "ticker": "sh601665",
@@ -5978,15 +5986,15 @@
       "momentum_pct": -3.5566095262765884,
       "signal_close_hfq": 8.135,
       "price_basis": "hfq_not_executable",
-      "rank": 670
+      "rank": 671
     },
     {
       "ticker": "sz003007",
       "name": "直真科技",
-      "momentum_pct": -3.568057343363762,
-      "signal_close_hfq": 51.08,
+      "momentum_pct": -3.5587523132562637,
+      "signal_close_hfq": 51.083,
       "price_basis": "hfq_not_executable",
-      "rank": 671
+      "rank": 672
     },
     {
       "ticker": "sh601921",
@@ -5994,7 +6002,7 @@
       "momentum_pct": -3.5908594727516174,
       "signal_close_hfq": 8.86,
       "price_basis": "hfq_not_executable",
-      "rank": 672
+      "rank": 673
     },
     {
       "ticker": "sh603606",
@@ -6002,15 +6010,15 @@
       "momentum_pct": -3.622865676879883,
       "signal_close_hfq": 168.766,
       "price_basis": "hfq_not_executable",
-      "rank": 673
+      "rank": 674
     },
     {
       "ticker": "sz002913",
       "name": "奥士康",
-      "momentum_pct": -3.6477740854024887,
-      "signal_close_hfq": 147.39,
+      "momentum_pct": -3.647797927260399,
+      "signal_close_hfq": 147.389,
       "price_basis": "hfq_not_executable",
-      "rank": 674
+      "rank": 675
     },
     {
       "ticker": "sh601801",
@@ -6018,15 +6026,15 @@
       "momentum_pct": -3.6732107400894165,
       "signal_close_hfq": 15.21,
       "price_basis": "hfq_not_executable",
-      "rank": 675
+      "rank": 676
     },
     {
       "ticker": "sz003032",
       "name": "传智教育",
-      "momentum_pct": -3.68303582072258,
-      "signal_close_hfq": 8.63,
+      "momentum_pct": -3.6822136491537094,
+      "signal_close_hfq": 8.632,
       "price_basis": "hfq_not_executable",
-      "rank": 676
+      "rank": 677
     },
     {
       "ticker": "sh600507",
@@ -6034,21 +6042,13 @@
       "momentum_pct": -3.7192340940237045,
       "signal_close_hfq": 100.339,
       "price_basis": "hfq_not_executable",
-      "rank": 677
+      "rank": 678
     },
     {
       "ticker": "sz002036",
       "name": "联创电子",
       "momentum_pct": -3.7626396864652634,
       "signal_close_hfq": 41.972,
-      "price_basis": "hfq_not_executable",
-      "rank": 678
-    },
-    {
-      "ticker": "sz002936",
-      "name": "郑州银行",
-      "momentum_pct": -3.7735849618911743,
-      "signal_close_hfq": 2.55,
       "price_basis": "hfq_not_executable",
       "rank": 679
     },
@@ -6325,18 +6325,18 @@
       "rank": 713
     },
     {
-      "ticker": "sz002979",
-      "name": "雷赛智能",
-      "momentum_pct": -4.3455567210912704,
-      "signal_close_hfq": 73.3,
-      "price_basis": "hfq_not_executable",
-      "rank": 714
-    },
-    {
       "ticker": "sz000027",
       "name": "深圳能源",
       "momentum_pct": -4.346175119280815,
       "signal_close_hfq": 83.127,
+      "price_basis": "hfq_not_executable",
+      "rank": 714
+    },
+    {
+      "ticker": "sz002979",
+      "name": "雷赛智能",
+      "momentum_pct": -4.35202457010746,
+      "signal_close_hfq": 73.296,
       "price_basis": "hfq_not_executable",
       "rank": 715
     },
@@ -6671,7 +6671,7 @@
     {
       "ticker": "sz002833",
       "name": "弘亚数控",
-      "momentum_pct": -4.966044053435326,
+      "momentum_pct": -4.968733340501785,
       "signal_close_hfq": 67.17,
       "price_basis": "hfq_not_executable",
       "rank": 757
@@ -6743,8 +6743,8 @@
     {
       "ticker": "sz003015",
       "name": "日久光电",
-      "momentum_pct": -5.140186846256256,
-      "signal_close_hfq": 12.18,
+      "momentum_pct": -5.142189189791679,
+      "signal_close_hfq": 12.175,
       "price_basis": "hfq_not_executable",
       "rank": 766
     },
@@ -6791,16 +6791,16 @@
     {
       "ticker": "sz002864",
       "name": "盘龙药业",
-      "momentum_pct": -5.27055524289608,
-      "signal_close_hfq": 26.96,
+      "momentum_pct": -5.2531711757183075,
+      "signal_close_hfq": 26.964,
       "price_basis": "hfq_not_executable",
       "rank": 772
     },
     {
       "ticker": "sz002766",
       "name": "索菱股份",
-      "momentum_pct": -5.282112956047058,
-      "signal_close_hfq": 15.78,
+      "momentum_pct": -5.282747000455856,
+      "signal_close_hfq": 15.778,
       "price_basis": "hfq_not_executable",
       "rank": 773
     },
@@ -7279,8 +7279,8 @@
     {
       "ticker": "sz002920",
       "name": "德赛西威",
-      "momentum_pct": -6.154190376400948,
-      "signal_close_hfq": 83.87,
+      "momentum_pct": -6.153915077447891,
+      "signal_close_hfq": 83.874,
       "price_basis": "hfq_not_executable",
       "rank": 833
     },
@@ -7333,18 +7333,18 @@
       "rank": 839
     },
     {
-      "ticker": "sz002912",
-      "name": "中新赛克",
-      "momentum_pct": -6.210431084036827,
-      "signal_close_hfq": 62.22,
-      "price_basis": "hfq_not_executable",
-      "rank": 840
-    },
-    {
       "ticker": "sz002398",
       "name": "垒知集团",
       "momentum_pct": -6.212615594267845,
       "signal_close_hfq": 27.596,
+      "price_basis": "hfq_not_executable",
+      "rank": 840
+    },
+    {
+      "ticker": "sz002912",
+      "name": "中新赛克",
+      "momentum_pct": -6.213071197271347,
+      "signal_close_hfq": 62.222,
       "price_basis": "hfq_not_executable",
       "rank": 841
     },
@@ -7503,8 +7503,8 @@
     {
       "ticker": "sz002777",
       "name": "久远银海",
-      "momentum_pct": -6.4649879932403564,
-      "signal_close_hfq": 60.91,
+      "momentum_pct": -6.46795928478241,
+      "signal_close_hfq": 60.909,
       "price_basis": "hfq_not_executable",
       "rank": 861
     },
@@ -7591,8 +7591,8 @@
     {
       "ticker": "sz002943",
       "name": "宇晶股份",
-      "momentum_pct": -6.604795157909393,
-      "signal_close_hfq": 60.38,
+      "momentum_pct": -6.613973528146744,
+      "signal_close_hfq": 60.375,
       "price_basis": "hfq_not_executable",
       "rank": 872
     },
@@ -7757,26 +7757,26 @@
       "rank": 892
     },
     {
+      "ticker": "sz002900",
+      "name": "哈三联",
+      "momentum_pct": -6.8947166204452515,
+      "signal_close_hfq": 19.243,
+      "price_basis": "hfq_not_executable",
+      "rank": 893
+    },
+    {
       "ticker": "sh600761",
       "name": "安徽合力",
       "momentum_pct": -6.900652498006821,
       "signal_close_hfq": 170.666,
       "price_basis": "hfq_not_executable",
-      "rank": 893
+      "rank": 894
     },
     {
       "ticker": "sh603027",
       "name": "千禾味业",
       "momentum_pct": -6.906666606664658,
       "signal_close_hfq": 59.347,
-      "price_basis": "hfq_not_executable",
-      "rank": 894
-    },
-    {
-      "ticker": "sz002900",
-      "name": "哈三联",
-      "momentum_pct": -6.9182388484478,
-      "signal_close_hfq": 19.24,
       "price_basis": "hfq_not_executable",
       "rank": 895
     },
@@ -7789,18 +7789,18 @@
       "rank": 896
     },
     {
-      "ticker": "sz002988",
-      "name": "豪美新材",
-      "momentum_pct": -6.969309598207474,
-      "signal_close_hfq": 29.1,
-      "price_basis": "hfq_not_executable",
-      "rank": 897
-    },
-    {
       "ticker": "sh600395",
       "name": "盘江股份",
       "momentum_pct": -6.969621032476425,
       "signal_close_hfq": 33.41,
+      "price_basis": "hfq_not_executable",
+      "rank": 897
+    },
+    {
+      "ticker": "sz002988",
+      "name": "豪美新材",
+      "momentum_pct": -6.969977915287018,
+      "signal_close_hfq": 29.097,
       "price_basis": "hfq_not_executable",
       "rank": 898
     },
@@ -7847,8 +7847,8 @@
     {
       "ticker": "sz003010",
       "name": "若羽臣",
-      "momentum_pct": -7.037828117609024,
-      "signal_close_hfq": 73.97,
+      "momentum_pct": -7.04510360956192,
+      "signal_close_hfq": 73.967,
       "price_basis": "hfq_not_executable",
       "rank": 904
     },
@@ -7991,8 +7991,8 @@
     {
       "ticker": "sz003026",
       "name": "中晶科技",
-      "momentum_pct": -7.293809950351715,
-      "signal_close_hfq": 49.57,
+      "momentum_pct": -7.286601513624191,
+      "signal_close_hfq": 49.572,
       "price_basis": "hfq_not_executable",
       "rank": 922
     },
@@ -8255,8 +8255,8 @@
     {
       "ticker": "sz002779",
       "name": "中坚科技",
-      "momentum_pct": -7.794371247291565,
-      "signal_close_hfq": 154.97,
+      "momentum_pct": -7.796658575534821,
+      "signal_close_hfq": 154.968,
       "price_basis": "hfq_not_executable",
       "rank": 955
     },
@@ -8357,26 +8357,26 @@
       "rank": 967
     },
     {
-      "ticker": "sz002857",
-      "name": "三晖电气",
-      "momentum_pct": -7.878151535987854,
-      "signal_close_hfq": 26.31,
-      "price_basis": "hfq_not_executable",
-      "rank": 968
-    },
-    {
       "ticker": "sh600739",
       "name": "辽宁成大",
       "momentum_pct": -7.886820286512375,
       "signal_close_hfq": 306.502,
       "price_basis": "hfq_not_executable",
-      "rank": 969
+      "rank": 968
     },
     {
       "ticker": "sh600938",
       "name": "中国海油",
       "momentum_pct": -7.887855172157288,
       "signal_close_hfq": 36.633,
+      "price_basis": "hfq_not_executable",
+      "rank": 969
+    },
+    {
+      "ticker": "sz002857",
+      "name": "三晖电气",
+      "momentum_pct": -7.897777110338211,
+      "signal_close_hfq": 26.309,
       "price_basis": "hfq_not_executable",
       "rank": 970
     },
@@ -8397,18 +8397,18 @@
       "rank": 972
     },
     {
-      "ticker": "sz002905",
-      "name": "金逸影视",
-      "momentum_pct": -7.923228293657303,
-      "signal_close_hfq": 18.71,
-      "price_basis": "hfq_not_executable",
-      "rank": 973
-    },
-    {
       "ticker": "sh600623",
       "name": "华谊集团",
       "momentum_pct": -7.923597097396851,
       "signal_close_hfq": 248.598,
+      "price_basis": "hfq_not_executable",
+      "rank": 973
+    },
+    {
+      "ticker": "sz002905",
+      "name": "金逸影视",
+      "momentum_pct": -7.936039566993713,
+      "signal_close_hfq": 18.712,
       "price_basis": "hfq_not_executable",
       "rank": 974
     },
@@ -8509,12 +8509,20 @@
       "rank": 986
     },
     {
+      "ticker": "sz002825",
+      "name": "纳尔股份",
+      "momentum_pct": -8.020107448101044,
+      "signal_close_hfq": 27.995,
+      "price_basis": "hfq_not_executable",
+      "rank": 987
+    },
+    {
       "ticker": "sh600161",
       "name": "天坛生物",
       "momentum_pct": -8.02285373210907,
       "signal_close_hfq": 199.297,
       "price_basis": "hfq_not_executable",
-      "rank": 987
+      "rank": 988
     },
     {
       "ticker": "sz001325",
@@ -8522,7 +8530,7 @@
       "momentum_pct": -8.023535460233688,
       "signal_close_hfq": 34.39,
       "price_basis": "hfq_not_executable",
-      "rank": 988
+      "rank": 989
     },
     {
       "ticker": "sh600995",
@@ -8530,7 +8538,7 @@
       "momentum_pct": -8.031526952981949,
       "signal_close_hfq": 92.764,
       "price_basis": "hfq_not_executable",
-      "rank": 989
+      "rank": 990
     },
     {
       "ticker": "sh600206",
@@ -8538,7 +8546,7 @@
       "momentum_pct": -8.037842810153961,
       "signal_close_hfq": 172.83,
       "price_basis": "hfq_not_executable",
-      "rank": 990
+      "rank": 991
     },
     {
       "ticker": "sz002165",
@@ -8546,7 +8554,7 @@
       "momentum_pct": -8.040928095579147,
       "signal_close_hfq": 51.498,
       "price_basis": "hfq_not_executable",
-      "rank": 991
+      "rank": 992
     },
     {
       "ticker": "sh603859",
@@ -8554,21 +8562,13 @@
       "momentum_pct": -8.041539043188095,
       "signal_close_hfq": 51.448,
       "price_basis": "hfq_not_executable",
-      "rank": 992
+      "rank": 993
     },
     {
       "ticker": "sh600104",
       "name": "上汽集团",
       "momentum_pct": -8.043370395898819,
       "signal_close_hfq": 131.795,
-      "price_basis": "hfq_not_executable",
-      "rank": 993
-    },
-    {
-      "ticker": "sz002825",
-      "name": "纳尔股份",
-      "momentum_pct": -8.048620074987411,
-      "signal_close_hfq": 27.99,
       "price_basis": "hfq_not_executable",
       "rank": 994
     },
@@ -8733,26 +8733,26 @@
       "rank": 1014
     },
     {
-      "ticker": "sz002876",
-      "name": "三利谱",
-      "momentum_pct": -8.217112720012665,
-      "signal_close_hfq": 48.7,
-      "price_basis": "hfq_not_executable",
-      "rank": 1015
-    },
-    {
       "ticker": "sh601992",
       "name": "金隅集团",
       "momentum_pct": -8.217301964759827,
       "signal_close_hfq": 4.021,
       "price_basis": "hfq_not_executable",
-      "rank": 1016
+      "rank": 1015
     },
     {
       "ticker": "sh603138",
       "name": "海量数据",
       "momentum_pct": -8.221124112606049,
       "signal_close_hfq": 41.987,
+      "price_basis": "hfq_not_executable",
+      "rank": 1016
+    },
+    {
+      "ticker": "sz002876",
+      "name": "三利谱",
+      "momentum_pct": -8.226381242275238,
+      "signal_close_hfq": 48.696,
       "price_basis": "hfq_not_executable",
       "rank": 1017
     },
@@ -8933,12 +8933,20 @@
       "rank": 1039
     },
     {
+      "ticker": "sz003000",
+      "name": "劲仔食品",
+      "momentum_pct": -8.492400497198105,
+      "signal_close_hfq": 10.355,
+      "price_basis": "hfq_not_executable",
+      "rank": 1040
+    },
+    {
       "ticker": "sh600126",
       "name": "杭钢股份",
       "momentum_pct": -8.504824340343475,
       "signal_close_hfq": 27.121,
       "price_basis": "hfq_not_executable",
-      "rank": 1040
+      "rank": 1041
     },
     {
       "ticker": "sz000987",
@@ -8946,7 +8954,7 @@
       "momentum_pct": -8.50590467453003,
       "signal_close_hfq": 49.351,
       "price_basis": "hfq_not_executable",
-      "rank": 1041
+      "rank": 1042
     },
     {
       "ticker": "sz000685",
@@ -8954,7 +8962,7 @@
       "momentum_pct": -8.513759821653366,
       "signal_close_hfq": 155.877,
       "price_basis": "hfq_not_executable",
-      "rank": 1042
+      "rank": 1043
     },
     {
       "ticker": "sh600371",
@@ -8962,7 +8970,7 @@
       "momentum_pct": -8.521413058042526,
       "signal_close_hfq": 47.868,
       "price_basis": "hfq_not_executable",
-      "rank": 1043
+      "rank": 1044
     },
     {
       "ticker": "sh600997",
@@ -8970,7 +8978,7 @@
       "momentum_pct": -8.52406993508339,
       "signal_close_hfq": 25.938,
       "price_basis": "hfq_not_executable",
-      "rank": 1044
+      "rank": 1045
     },
     {
       "ticker": "sz000997",
@@ -8978,21 +8986,13 @@
       "momentum_pct": -8.531024307012558,
       "signal_close_hfq": 197.991,
       "price_basis": "hfq_not_executable",
-      "rank": 1045
+      "rank": 1046
     },
     {
       "ticker": "sh601566",
       "name": "九牧王",
       "momentum_pct": -8.563829958438873,
       "signal_close_hfq": 17.19,
-      "price_basis": "hfq_not_executable",
-      "rank": 1046
-    },
-    {
-      "ticker": "sz003000",
-      "name": "劲仔食品",
-      "momentum_pct": -8.568904548883438,
-      "signal_close_hfq": 10.35,
       "price_basis": "hfq_not_executable",
       "rank": 1047
     },
@@ -9069,18 +9069,18 @@
       "rank": 1056
     },
     {
-      "ticker": "sh600284",
-      "name": "浦东建设",
-      "momentum_pct": -8.647873997688293,
-      "signal_close_hfq": 19.12,
+      "ticker": "sz002869",
+      "name": "金溢科技",
+      "momentum_pct": -8.644449710845947,
+      "signal_close_hfq": 25.522,
       "price_basis": "hfq_not_executable",
       "rank": 1057
     },
     {
-      "ticker": "sz002869",
-      "name": "金溢科技",
-      "momentum_pct": -8.661417663097382,
-      "signal_close_hfq": 25.52,
+      "ticker": "sh600284",
+      "name": "浦东建设",
+      "momentum_pct": -8.647873997688293,
+      "signal_close_hfq": 19.12,
       "price_basis": "hfq_not_executable",
       "rank": 1058
     },
@@ -9311,8 +9311,8 @@
     {
       "ticker": "sz002881",
       "name": "美格智能",
-      "momentum_pct": -8.97744670510292,
-      "signal_close_hfq": 83.14,
+      "momentum_pct": -8.975159376859665,
+      "signal_close_hfq": 83.143,
       "price_basis": "hfq_not_executable",
       "rank": 1087
     },
@@ -9383,8 +9383,8 @@
     {
       "ticker": "sz002801",
       "name": "微光股份",
-      "momentum_pct": -9.075239300727844,
-      "signal_close_hfq": 105.5,
+      "momentum_pct": -9.07539576292038,
+      "signal_close_hfq": 105.498,
       "price_basis": "hfq_not_executable",
       "rank": 1096
     },
@@ -9543,8 +9543,8 @@
     {
       "ticker": "sz002819",
       "name": "东方中科",
-      "momentum_pct": -9.231828898191452,
-      "signal_close_hfq": 26.35,
+      "momentum_pct": -9.225893020629883,
+      "signal_close_hfq": 26.349,
       "price_basis": "hfq_not_executable",
       "rank": 1116
     },
@@ -9591,8 +9591,8 @@
     {
       "ticker": "sz003008",
       "name": "开普检测",
-      "momentum_pct": -9.292183816432953,
-      "signal_close_hfq": 27.04,
+      "momentum_pct": -9.288517385721207,
+      "signal_close_hfq": 27.042,
       "price_basis": "hfq_not_executable",
       "rank": 1122
     },
@@ -9709,20 +9709,12 @@
       "rank": 1136
     },
     {
-      "ticker": "sz003025",
-      "name": "思进智能",
-      "momentum_pct": -9.50578823685646,
-      "signal_close_hfq": 40.65,
-      "price_basis": "hfq_not_executable",
-      "rank": 1137
-    },
-    {
       "ticker": "sz000919",
       "name": "金陵药业",
       "momentum_pct": -9.508632868528366,
       "signal_close_hfq": 22.431,
       "price_basis": "hfq_not_executable",
-      "rank": 1138
+      "rank": 1137
     },
     {
       "ticker": "sh600539",
@@ -9730,7 +9722,7 @@
       "momentum_pct": -9.510733932256699,
       "signal_close_hfq": 14.5,
       "price_basis": "hfq_not_executable",
-      "rank": 1139
+      "rank": 1138
     },
     {
       "ticker": "sh603609",
@@ -9738,13 +9730,21 @@
       "momentum_pct": -9.511329233646393,
       "signal_close_hfq": 10.703,
       "price_basis": "hfq_not_executable",
-      "rank": 1140
+      "rank": 1139
     },
     {
       "ticker": "sz000656",
       "name": "金科股份",
       "momentum_pct": -9.512370824813843,
       "signal_close_hfq": 15.068,
+      "price_basis": "hfq_not_executable",
+      "rank": 1140
+    },
+    {
+      "ticker": "sz003025",
+      "name": "思进智能",
+      "momentum_pct": -9.514904767274857,
+      "signal_close_hfq": 40.645,
       "price_basis": "hfq_not_executable",
       "rank": 1141
     },
@@ -9855,8 +9855,8 @@
     {
       "ticker": "sz002841",
       "name": "视源股份",
-      "momentum_pct": -9.719758480787277,
-      "signal_close_hfq": 76.35,
+      "momentum_pct": -9.72425863146782,
+      "signal_close_hfq": 76.348,
       "price_basis": "hfq_not_executable",
       "rank": 1155
     },
@@ -9885,18 +9885,18 @@
       "rank": 1158
     },
     {
-      "ticker": "sz002891",
-      "name": "中宠股份",
-      "momentum_pct": -9.738191217184067,
-      "signal_close_hfq": 65.16,
-      "price_basis": "hfq_not_executable",
-      "rank": 1159
-    },
-    {
       "ticker": "sz002465",
       "name": "海格通信",
       "momentum_pct": -9.743941575288773,
       "signal_close_hfq": 64.469,
+      "price_basis": "hfq_not_executable",
+      "rank": 1159
+    },
+    {
+      "ticker": "sz002891",
+      "name": "中宠股份",
+      "momentum_pct": -9.748867899179459,
+      "signal_close_hfq": 65.155,
       "price_basis": "hfq_not_executable",
       "rank": 1160
     },
@@ -10029,26 +10029,26 @@
       "rank": 1176
     },
     {
-      "ticker": "sh603739",
-      "name": "蔚蓝生物",
-      "momentum_pct": -10.060234367847443,
-      "signal_close_hfq": 17.022,
+      "ticker": "sz003017",
+      "name": "大洋生物",
+      "momentum_pct": -10.05266159772873,
+      "signal_close_hfq": 36.381,
       "price_basis": "hfq_not_executable",
       "rank": 1177
     },
     {
-      "ticker": "sz003017",
-      "name": "大洋生物",
-      "momentum_pct": -10.061804950237274,
-      "signal_close_hfq": 36.38,
+      "ticker": "sh603739",
+      "name": "蔚蓝生物",
+      "momentum_pct": -10.060234367847443,
+      "signal_close_hfq": 17.022,
       "price_basis": "hfq_not_executable",
       "rank": 1178
     },
     {
       "ticker": "sz002907",
       "name": "华森制药",
-      "momentum_pct": -10.06612777709961,
-      "signal_close_hfq": 12.24,
+      "momentum_pct": -10.063909739255905,
+      "signal_close_hfq": 12.243,
       "price_basis": "hfq_not_executable",
       "rank": 1179
     },
@@ -10183,8 +10183,8 @@
     {
       "ticker": "sz003012",
       "name": "东鹏控股",
-      "momentum_pct": -10.252100974321365,
-      "signal_close_hfq": 5.34,
+      "momentum_pct": -10.255548357963562,
+      "signal_close_hfq": 5.338,
       "price_basis": "hfq_not_executable",
       "rank": 1196
     },
@@ -10221,34 +10221,34 @@
       "rank": 1200
     },
     {
-      "ticker": "sz002971",
-      "name": "和远气体",
-      "momentum_pct": -10.299474000930786,
-      "signal_close_hfq": 44.33,
-      "price_basis": "hfq_not_executable",
-      "rank": 1201
-    },
-    {
       "ticker": "sz002722",
       "name": "物产金轮",
       "momentum_pct": -10.305783152580261,
       "signal_close_hfq": 13.229,
       "price_basis": "hfq_not_executable",
+      "rank": 1201
+    },
+    {
+      "ticker": "sz002971",
+      "name": "和远气体",
+      "momentum_pct": -10.310988873243332,
+      "signal_close_hfq": 44.327,
+      "price_basis": "hfq_not_executable",
       "rank": 1202
+    },
+    {
+      "ticker": "sz002962",
+      "name": "五方光电",
+      "momentum_pct": -10.311111062765121,
+      "signal_close_hfq": 18.162,
+      "price_basis": "hfq_not_executable",
+      "rank": 1203
     },
     {
       "ticker": "sh600390",
       "name": "五矿资本",
       "momentum_pct": -10.319609940052032,
       "signal_close_hfq": 29.799,
-      "price_basis": "hfq_not_executable",
-      "rank": 1203
-    },
-    {
-      "ticker": "sz002962",
-      "name": "五方光电",
-      "momentum_pct": -10.320987552404404,
-      "signal_close_hfq": 18.16,
       "price_basis": "hfq_not_executable",
       "rank": 1204
     },
@@ -10317,18 +10317,18 @@
       "rank": 1212
     },
     {
-      "ticker": "sz002996",
-      "name": "顺博合金",
-      "momentum_pct": -10.431654751300812,
-      "signal_close_hfq": 7.47,
-      "price_basis": "hfq_not_executable",
-      "rank": 1213
-    },
-    {
       "ticker": "sh605368",
       "name": "蓝天燃气",
       "momentum_pct": -10.43204814195633,
       "signal_close_hfq": 13.102,
+      "price_basis": "hfq_not_executable",
+      "rank": 1213
+    },
+    {
+      "ticker": "sz002996",
+      "name": "顺博合金",
+      "momentum_pct": -10.441141575574875,
+      "signal_close_hfq": 7.471,
       "price_basis": "hfq_not_executable",
       "rank": 1214
     },
@@ -10455,8 +10455,8 @@
     {
       "ticker": "sz002826",
       "name": "易明医药",
-      "momentum_pct": -10.632345080375671,
-      "signal_close_hfq": 15.97,
+      "momentum_pct": -10.634130239486694,
+      "signal_close_hfq": 15.967,
       "price_basis": "hfq_not_executable",
       "rank": 1230
     },
@@ -10591,8 +10591,8 @@
     {
       "ticker": "sz002831",
       "name": "裕同科技",
-      "momentum_pct": -10.853487998247147,
-      "signal_close_hfq": 89.2,
+      "momentum_pct": -10.858267545700073,
+      "signal_close_hfq": 89.197,
       "price_basis": "hfq_not_executable",
       "rank": 1247
     },
@@ -10631,8 +10631,8 @@
     {
       "ticker": "sz002939",
       "name": "长城证券",
-      "momentum_pct": -10.913140326738358,
-      "signal_close_hfq": 8.0,
+      "momentum_pct": -10.911925137043,
+      "signal_close_hfq": 8.001,
       "price_basis": "hfq_not_executable",
       "rank": 1252
     },
@@ -10685,12 +10685,20 @@
       "rank": 1258
     },
     {
+      "ticker": "sz002950",
+      "name": "奥美医疗",
+      "momentum_pct": -10.997067391872406,
+      "signal_close_hfq": 13.961,
+      "price_basis": "hfq_not_executable",
+      "rank": 1259
+    },
+    {
       "ticker": "sh600288",
       "name": "大恒科技",
       "momentum_pct": -10.99974513053894,
       "signal_close_hfq": 41.912,
       "price_basis": "hfq_not_executable",
-      "rank": 1259
+      "rank": 1260
     },
     {
       "ticker": "sz001298",
@@ -10698,7 +10706,7 @@
       "momentum_pct": -11.001237481832504,
       "signal_close_hfq": 67.591,
       "price_basis": "hfq_not_executable",
-      "rank": 1260
+      "rank": 1261
     },
     {
       "ticker": "sz002222",
@@ -10706,21 +10714,13 @@
       "momentum_pct": -11.008448898792267,
       "signal_close_hfq": 147.459,
       "price_basis": "hfq_not_executable",
-      "rank": 1261
+      "rank": 1262
     },
     {
       "ticker": "sh600106",
       "name": "重庆路桥",
       "momentum_pct": -11.021634936332703,
       "signal_close_hfq": 29.612,
-      "price_basis": "hfq_not_executable",
-      "rank": 1262
-    },
-    {
-      "ticker": "sz002950",
-      "name": "奥美医疗",
-      "momentum_pct": -11.026131361722946,
-      "signal_close_hfq": 13.96,
       "price_basis": "hfq_not_executable",
       "rank": 1263
     },
@@ -10853,26 +10853,26 @@
       "rank": 1279
     },
     {
+      "ticker": "sz002935",
+      "name": "天奥电子",
+      "momentum_pct": -11.180531978607178,
+      "signal_close_hfq": 56.864,
+      "price_basis": "hfq_not_executable",
+      "rank": 1280
+    },
+    {
       "ticker": "sh600720",
       "name": "中交设计",
       "momentum_pct": -11.18060052394867,
       "signal_close_hfq": 83.365,
       "price_basis": "hfq_not_executable",
-      "rank": 1280
+      "rank": 1281
     },
     {
       "ticker": "sh600278",
       "name": "东方创业",
       "momentum_pct": -11.183346807956696,
       "signal_close_hfq": 13.525,
-      "price_basis": "hfq_not_executable",
-      "rank": 1281
-    },
-    {
-      "ticker": "sz002935",
-      "name": "天奥电子",
-      "momentum_pct": -11.184004694223404,
-      "signal_close_hfq": 56.86,
       "price_basis": "hfq_not_executable",
       "rank": 1282
     },
@@ -10927,7 +10927,7 @@
     {
       "ticker": "sz002768",
       "name": "国恩股份",
-      "momentum_pct": -11.298347264528275,
+      "momentum_pct": -11.298991739749908,
       "signal_close_hfq": 244.24,
       "price_basis": "hfq_not_executable",
       "rank": 1289
@@ -11013,26 +11013,26 @@
       "rank": 1299
     },
     {
+      "ticker": "sz002908",
+      "name": "德生科技",
+      "momentum_pct": -11.543678492307663,
+      "signal_close_hfq": 19.563,
+      "price_basis": "hfq_not_executable",
+      "rank": 1300
+    },
+    {
       "ticker": "sh605228",
       "name": "神通科技",
       "momentum_pct": -11.546430736780167,
       "signal_close_hfq": 9.392,
       "price_basis": "hfq_not_executable",
-      "rank": 1300
+      "rank": 1301
     },
     {
       "ticker": "sh603070",
       "name": "万控智造",
       "momentum_pct": -11.567477136850357,
       "signal_close_hfq": 10.55,
-      "price_basis": "hfq_not_executable",
-      "rank": 1301
-    },
-    {
-      "ticker": "sz002908",
-      "name": "德生科技",
-      "momentum_pct": -11.573237180709839,
-      "signal_close_hfq": 19.56,
       "price_basis": "hfq_not_executable",
       "rank": 1302
     },
@@ -11055,8 +11055,8 @@
     {
       "ticker": "sz002802",
       "name": "洪汇新材",
-      "momentum_pct": -11.608558148145676,
-      "signal_close_hfq": 22.31,
+      "momentum_pct": -11.592251062393188,
+      "signal_close_hfq": 22.315,
       "price_basis": "hfq_not_executable",
       "rank": 1305
     },
@@ -11231,8 +11231,8 @@
     {
       "ticker": "sz002823",
       "name": "凯中精密",
-      "momentum_pct": -11.78947389125824,
-      "signal_close_hfq": 25.14,
+      "momentum_pct": -11.766563355922699,
+      "signal_close_hfq": 25.143,
       "price_basis": "hfq_not_executable",
       "rank": 1327
     },
@@ -11263,8 +11263,8 @@
     {
       "ticker": "sz002906",
       "name": "华阳集团",
-      "momentum_pct": -11.838439851999283,
-      "signal_close_hfq": 25.32,
+      "momentum_pct": -11.838852614164352,
+      "signal_close_hfq": 25.319,
       "price_basis": "hfq_not_executable",
       "rank": 1331
     },
@@ -11279,8 +11279,8 @@
     {
       "ticker": "sz002978",
       "name": "安宁股份",
-      "momentum_pct": -11.840828508138657,
-      "signal_close_hfq": 27.25,
+      "momentum_pct": -11.841977387666702,
+      "signal_close_hfq": 27.247,
       "price_basis": "hfq_not_executable",
       "rank": 1333
     },
@@ -11301,18 +11301,18 @@
       "rank": 1335
     },
     {
-      "ticker": "sh600527",
-      "name": "江南高纤",
-      "momentum_pct": -11.860889941453934,
-      "signal_close_hfq": 53.526,
+      "ticker": "sz002968",
+      "name": "新大正",
+      "momentum_pct": -11.857651174068451,
+      "signal_close_hfq": 30.96,
       "price_basis": "hfq_not_executable",
       "rank": 1336
     },
     {
-      "ticker": "sz002968",
-      "name": "新大正",
-      "momentum_pct": -11.870196461677551,
-      "signal_close_hfq": 30.96,
+      "ticker": "sh600527",
+      "name": "江南高纤",
+      "momentum_pct": -11.860889941453934,
+      "signal_close_hfq": 53.526,
       "price_basis": "hfq_not_executable",
       "rank": 1337
     },
@@ -11359,24 +11359,24 @@
     {
       "ticker": "sz002811",
       "name": "郑中设计",
-      "momentum_pct": -11.967545747756958,
-      "signal_close_hfq": 21.7,
+      "momentum_pct": -11.958947032690048,
+      "signal_close_hfq": 21.703,
       "price_basis": "hfq_not_executable",
       "rank": 1343
-    },
-    {
-      "ticker": "sz002820",
-      "name": "桂发祥",
-      "momentum_pct": -11.98030635714531,
-      "signal_close_hfq": 16.09,
-      "price_basis": "hfq_not_executable",
-      "rank": 1344
     },
     {
       "ticker": "sz002088",
       "name": "鲁阳节能",
       "momentum_pct": -11.983343213796616,
       "signal_close_hfq": 53.897,
+      "price_basis": "hfq_not_executable",
+      "rank": 1344
+    },
+    {
+      "ticker": "sz002820",
+      "name": "桂发祥",
+      "momentum_pct": -11.989279836416245,
+      "signal_close_hfq": 16.091,
       "price_basis": "hfq_not_executable",
       "rank": 1345
     },
@@ -11391,8 +11391,8 @@
     {
       "ticker": "sz002812",
       "name": "恩捷股份",
-      "momentum_pct": -12.016091495752335,
-      "signal_close_hfq": 150.91,
+      "momentum_pct": -12.014412134885788,
+      "signal_close_hfq": 150.912,
       "price_basis": "hfq_not_executable",
       "rank": 1347
     },
@@ -11597,12 +11597,20 @@
       "rank": 1372
     },
     {
+      "ticker": "sz002926",
+      "name": "华西证券",
+      "momentum_pct": -12.32982873916626,
+      "signal_close_hfq": 7.921,
+      "price_basis": "hfq_not_executable",
+      "rank": 1373
+    },
+    {
       "ticker": "sh603350",
       "name": "安乃达",
       "momentum_pct": -12.3374342918396,
       "signal_close_hfq": 24.94,
       "price_basis": "hfq_not_executable",
-      "rank": 1373
+      "rank": 1374
     },
     {
       "ticker": "sh601222",
@@ -11610,7 +11618,7 @@
       "momentum_pct": -12.337682396173477,
       "signal_close_hfq": 28.826,
       "price_basis": "hfq_not_executable",
-      "rank": 1374
+      "rank": 1375
     },
     {
       "ticker": "sh601999",
@@ -11618,7 +11626,7 @@
       "momentum_pct": -12.347234785556793,
       "signal_close_hfq": 6.957,
       "price_basis": "hfq_not_executable",
-      "rank": 1375
+      "rank": 1376
     },
     {
       "ticker": "sz000728",
@@ -11626,7 +11634,7 @@
       "momentum_pct": -12.354137003421783,
       "signal_close_hfq": 19.829,
       "price_basis": "hfq_not_executable",
-      "rank": 1376
+      "rank": 1377
     },
     {
       "ticker": "sh601022",
@@ -11634,7 +11642,7 @@
       "momentum_pct": -12.367569655179977,
       "signal_close_hfq": 7.858,
       "price_basis": "hfq_not_executable",
-      "rank": 1377
+      "rank": 1378
     },
     {
       "ticker": "sz000812",
@@ -11642,7 +11650,7 @@
       "momentum_pct": -12.367580085992813,
       "signal_close_hfq": 24.403,
       "price_basis": "hfq_not_executable",
-      "rank": 1378
+      "rank": 1379
     },
     {
       "ticker": "sz001333",
@@ -11650,21 +11658,13 @@
       "momentum_pct": -12.378167361021042,
       "signal_close_hfq": 17.98,
       "price_basis": "hfq_not_executable",
-      "rank": 1379
+      "rank": 1380
     },
     {
       "ticker": "sh600054",
       "name": "黄山旅游",
       "momentum_pct": -12.382854521274567,
       "signal_close_hfq": 44.315,
-      "price_basis": "hfq_not_executable",
-      "rank": 1380
-    },
-    {
-      "ticker": "sz002926",
-      "name": "华西证券",
-      "momentum_pct": -12.389380484819412,
-      "signal_close_hfq": 7.92,
       "price_basis": "hfq_not_executable",
       "rank": 1381
     },
@@ -11965,26 +11965,26 @@
       "rank": 1418
     },
     {
-      "ticker": "sz002780",
-      "name": "三夫户外",
-      "momentum_pct": -12.699028849601746,
-      "signal_close_hfq": 22.48,
-      "price_basis": "hfq_not_executable",
-      "rank": 1419
-    },
-    {
       "ticker": "sh605365",
       "name": "立达信",
       "momentum_pct": -12.70238310098648,
       "signal_close_hfq": 13.264,
       "price_basis": "hfq_not_executable",
-      "rank": 1420
+      "rank": 1419
     },
     {
       "ticker": "sz000972",
       "name": "中基健康",
       "momentum_pct": -12.715916335582733,
       "signal_close_hfq": 11.319,
+      "price_basis": "hfq_not_executable",
+      "rank": 1420
+    },
+    {
+      "ticker": "sz002780",
+      "name": "三夫户外",
+      "momentum_pct": -12.719860672950745,
+      "signal_close_hfq": 22.479,
       "price_basis": "hfq_not_executable",
       "rank": 1421
     },
@@ -12183,8 +12183,8 @@
     {
       "ticker": "sz002925",
       "name": "盈趣科技",
-      "momentum_pct": -12.967529892921448,
-      "signal_close_hfq": 42.35,
+      "momentum_pct": -12.961365282535553,
+      "signal_close_hfq": 42.353,
       "price_basis": "hfq_not_executable",
       "rank": 1446
     },
@@ -12221,18 +12221,18 @@
       "rank": 1450
     },
     {
-      "ticker": "sh605178",
-      "name": "时空科技",
-      "momentum_pct": -12.990036606788635,
-      "signal_close_hfq": 79.99,
+      "ticker": "sz002917",
+      "name": "金奥博",
+      "momentum_pct": -12.983351945877075,
+      "signal_close_hfq": 22.841,
       "price_basis": "hfq_not_executable",
       "rank": 1451
     },
     {
-      "ticker": "sz002917",
-      "name": "金奥博",
-      "momentum_pct": -12.990476191043854,
-      "signal_close_hfq": 22.84,
+      "ticker": "sh605178",
+      "name": "时空科技",
+      "momentum_pct": -12.990036606788635,
+      "signal_close_hfq": 79.99,
       "price_basis": "hfq_not_executable",
       "rank": 1452
     },
@@ -12303,16 +12303,16 @@
     {
       "ticker": "sz002941",
       "name": "新疆交建",
-      "momentum_pct": -13.0952388048172,
-      "signal_close_hfq": 10.22,
+      "momentum_pct": -13.10080885887146,
+      "signal_close_hfq": 10.215,
       "price_basis": "hfq_not_executable",
       "rank": 1461
     },
     {
       "ticker": "sz002878",
       "name": "元隆雅图",
-      "momentum_pct": -13.109244406223297,
-      "signal_close_hfq": 36.19,
+      "momentum_pct": -13.114990293979645,
+      "signal_close_hfq": 36.185,
       "price_basis": "hfq_not_executable",
       "rank": 1462
     },
@@ -12413,18 +12413,18 @@
       "rank": 1474
     },
     {
-      "ticker": "sz003041",
-      "name": "真爱美家",
-      "momentum_pct": -13.252149522304535,
-      "signal_close_hfq": 48.44,
-      "price_basis": "hfq_not_executable",
-      "rank": 1475
-    },
-    {
       "ticker": "sh603660",
       "name": "苏州科达",
       "momentum_pct": -13.254241645336151,
       "signal_close_hfq": 16.159,
+      "price_basis": "hfq_not_executable",
+      "rank": 1475
+    },
+    {
+      "ticker": "sz003041",
+      "name": "真爱美家",
+      "momentum_pct": -13.255730271339417,
+      "signal_close_hfq": 48.438,
       "price_basis": "hfq_not_executable",
       "rank": 1476
     },
@@ -12511,8 +12511,8 @@
     {
       "ticker": "sz002880",
       "name": "卫光生物",
-      "momentum_pct": -13.390374183654785,
-      "signal_close_hfq": 40.49,
+      "momentum_pct": -13.386096060276031,
+      "signal_close_hfq": 40.492,
       "price_basis": "hfq_not_executable",
       "rank": 1487
     },
@@ -12655,8 +12655,8 @@
     {
       "ticker": "sz002821",
       "name": "凯莱英",
-      "momentum_pct": -13.491305708885193,
-      "signal_close_hfq": 416.92,
+      "momentum_pct": -13.490447402000427,
+      "signal_close_hfq": 416.925,
       "price_basis": "hfq_not_executable",
       "rank": 1505
     },
@@ -12951,8 +12951,8 @@
     {
       "ticker": "sz002985",
       "name": "北摩高科",
-      "momentum_pct": -13.825929164886475,
-      "signal_close_hfq": 57.03,
+      "momentum_pct": -13.826137781143188,
+      "signal_close_hfq": 57.029,
       "price_basis": "hfq_not_executable",
       "rank": 1542
     },
@@ -12989,18 +12989,18 @@
       "rank": 1546
     },
     {
-      "ticker": "sz002952",
-      "name": "亚世光电",
-      "momentum_pct": -13.891975581645966,
-      "signal_close_hfq": 38.74,
-      "price_basis": "hfq_not_executable",
-      "rank": 1547
-    },
-    {
       "ticker": "sh601127",
       "name": "赛力斯",
       "momentum_pct": -13.892540335655212,
       "signal_close_hfq": 42.581,
+      "price_basis": "hfq_not_executable",
+      "rank": 1547
+    },
+    {
+      "ticker": "sz002952",
+      "name": "亚世光电",
+      "momentum_pct": -13.903088867664337,
+      "signal_close_hfq": 38.735,
       "price_basis": "hfq_not_executable",
       "rank": 1548
     },
@@ -13085,12 +13085,20 @@
       "rank": 1558
     },
     {
+      "ticker": "sz002797",
+      "name": "第一创业",
+      "momentum_pct": -13.991999626159668,
+      "signal_close_hfq": 9.245,
+      "price_basis": "hfq_not_executable",
+      "rank": 1559
+    },
+    {
       "ticker": "sz002219",
       "name": "新里程",
       "momentum_pct": -13.993804156780243,
       "signal_close_hfq": 40.533,
       "price_basis": "hfq_not_executable",
-      "rank": 1559
+      "rank": 1560
     },
     {
       "ticker": "sh601579",
@@ -13098,7 +13106,7 @@
       "momentum_pct": -14.00626003742218,
       "signal_close_hfq": 21.98,
       "price_basis": "hfq_not_executable",
-      "rank": 1560
+      "rank": 1561
     },
     {
       "ticker": "sh603983",
@@ -13106,7 +13114,7 @@
       "momentum_pct": -14.007240533828735,
       "signal_close_hfq": 30.88,
       "price_basis": "hfq_not_executable",
-      "rank": 1561
+      "rank": 1562
     },
     {
       "ticker": "sh600307",
@@ -13114,21 +13122,13 @@
       "momentum_pct": -14.009395241737366,
       "signal_close_hfq": 6.224,
       "price_basis": "hfq_not_executable",
-      "rank": 1562
+      "rank": 1563
     },
     {
       "ticker": "sh600130",
       "name": "波导股份",
       "momentum_pct": -14.028264582157135,
       "signal_close_hfq": 22.326,
-      "price_basis": "hfq_not_executable",
-      "rank": 1563
-    },
-    {
-      "ticker": "sz002797",
-      "name": "第一创业",
-      "momentum_pct": -14.046511054039001,
-      "signal_close_hfq": 9.24,
       "price_basis": "hfq_not_executable",
       "rank": 1564
     },
@@ -13335,8 +13335,8 @@
     {
       "ticker": "sz002877",
       "name": "智能自控",
-      "momentum_pct": -14.292475581169128,
-      "signal_close_hfq": 18.11,
+      "momentum_pct": -14.289094507694244,
+      "signal_close_hfq": 18.109,
       "price_basis": "hfq_not_executable",
       "rank": 1590
     },
@@ -13591,8 +13591,8 @@
     {
       "ticker": "sz002922",
       "name": "伊戈尔",
-      "momentum_pct": -14.574994146823883,
-      "signal_close_hfq": 36.28,
+      "momentum_pct": -14.570628106594086,
+      "signal_close_hfq": 36.281,
       "price_basis": "hfq_not_executable",
       "rank": 1622
     },
@@ -13631,8 +13631,8 @@
     {
       "ticker": "sz002850",
       "name": "科达利",
-      "momentum_pct": -14.60435688495636,
-      "signal_close_hfq": 229.33,
+      "momentum_pct": -14.606218039989471,
+      "signal_close_hfq": 229.325,
       "price_basis": "hfq_not_executable",
       "rank": 1627
     },
@@ -13767,8 +13767,8 @@
     {
       "ticker": "sz002995",
       "name": "天地在线",
-      "momentum_pct": -14.751037955284119,
-      "signal_close_hfq": 41.09,
+      "momentum_pct": -14.744506776332855,
+      "signal_close_hfq": 41.094,
       "price_basis": "hfq_not_executable",
       "rank": 1644
     },
@@ -13871,8 +13871,8 @@
     {
       "ticker": "sz002896",
       "name": "中大力德",
-      "momentum_pct": -14.835479855537415,
-      "signal_close_hfq": 119.06,
+      "momentum_pct": -14.835797250270844,
+      "signal_close_hfq": 119.057,
       "price_basis": "hfq_not_executable",
       "rank": 1657
     },
@@ -13919,8 +13919,8 @@
     {
       "ticker": "sz002836",
       "name": "新宏泽",
-      "momentum_pct": -14.884820580482483,
-      "signal_close_hfq": 28.82,
+      "momentum_pct": -14.886578917503357,
+      "signal_close_hfq": 28.816,
       "price_basis": "hfq_not_executable",
       "rank": 1663
     },
@@ -13949,20 +13949,12 @@
       "rank": 1666
     },
     {
-      "ticker": "sz002861",
-      "name": "瀛通通讯",
-      "momentum_pct": -14.91875946521759,
-      "signal_close_hfq": 17.28,
-      "price_basis": "hfq_not_executable",
-      "rank": 1667
-    },
-    {
       "ticker": "sz003030",
       "name": "祖名股份",
-      "momentum_pct": -14.921875298023224,
-      "signal_close_hfq": 21.78,
+      "momentum_pct": -14.923040568828583,
+      "signal_close_hfq": 21.778,
       "price_basis": "hfq_not_executable",
-      "rank": 1668
+      "rank": 1667
     },
     {
       "ticker": "sh600841",
@@ -13970,7 +13962,7 @@
       "momentum_pct": -14.923864603042603,
       "signal_close_hfq": 13.465,
       "price_basis": "hfq_not_executable",
-      "rank": 1669
+      "rank": 1668
     },
     {
       "ticker": "sh603106",
@@ -13978,7 +13970,7 @@
       "momentum_pct": -14.925998449325562,
       "signal_close_hfq": 12.186,
       "price_basis": "hfq_not_executable",
-      "rank": 1670
+      "rank": 1669
     },
     {
       "ticker": "sz000036",
@@ -13986,7 +13978,7 @@
       "momentum_pct": -14.927315711975098,
       "signal_close_hfq": 31.368,
       "price_basis": "hfq_not_executable",
-      "rank": 1671
+      "rank": 1670
     },
     {
       "ticker": "sh605268",
@@ -13994,13 +13986,21 @@
       "momentum_pct": -14.933732151985168,
       "signal_close_hfq": 9.114,
       "price_basis": "hfq_not_executable",
-      "rank": 1672
+      "rank": 1671
     },
     {
       "ticker": "sh601179",
       "name": "中国西电",
       "momentum_pct": -14.94278758764267,
       "signal_close_hfq": 11.299,
+      "price_basis": "hfq_not_executable",
+      "rank": 1672
+    },
+    {
+      "ticker": "sz002861",
+      "name": "瀛通通讯",
+      "momentum_pct": -14.951016008853912,
+      "signal_close_hfq": 17.276,
       "price_basis": "hfq_not_executable",
       "rank": 1673
     },
@@ -14173,18 +14173,18 @@
       "rank": 1694
     },
     {
-      "ticker": "sz002817",
-      "name": "黄山胶囊",
-      "momentum_pct": -15.116755664348602,
-      "signal_close_hfq": 20.72,
-      "price_basis": "hfq_not_executable",
-      "rank": 1695
-    },
-    {
       "ticker": "sz000408",
       "name": "藏格矿业",
       "momentum_pct": -15.125463902950287,
       "signal_close_hfq": 455.037,
+      "price_basis": "hfq_not_executable",
+      "rank": 1695
+    },
+    {
+      "ticker": "sz002817",
+      "name": "黄山胶囊",
+      "momentum_pct": -15.126566588878632,
+      "signal_close_hfq": 20.721,
       "price_basis": "hfq_not_executable",
       "rank": 1696
     },
@@ -14295,10 +14295,18 @@
     {
       "ticker": "sz003019",
       "name": "宸展光电",
-      "momentum_pct": -15.279878675937653,
+      "momentum_pct": -15.286287665367126,
       "signal_close_hfq": 33.6,
       "price_basis": "hfq_not_executable",
       "rank": 1710
+    },
+    {
+      "ticker": "sz002758",
+      "name": "浙农股份",
+      "momentum_pct": -15.306596457958221,
+      "signal_close_hfq": 34.654,
+      "price_basis": "hfq_not_executable",
+      "rank": 1711
     },
     {
       "ticker": "sh600805",
@@ -14306,7 +14314,7 @@
       "momentum_pct": -15.313960611820221,
       "signal_close_hfq": 51.263,
       "price_basis": "hfq_not_executable",
-      "rank": 1711
+      "rank": 1712
     },
     {
       "ticker": "sh600165",
@@ -14314,21 +14322,13 @@
       "momentum_pct": -15.31442105770111,
       "signal_close_hfq": 17.911,
       "price_basis": "hfq_not_executable",
-      "rank": 1712
+      "rank": 1713
     },
     {
       "ticker": "sh600793",
       "name": "宜宾纸业",
       "momentum_pct": -15.317060053348541,
       "signal_close_hfq": 31.049,
-      "price_basis": "hfq_not_executable",
-      "rank": 1713
-    },
-    {
-      "ticker": "sz002758",
-      "name": "浙农股份",
-      "momentum_pct": -15.322580933570862,
-      "signal_close_hfq": 34.65,
       "price_basis": "hfq_not_executable",
       "rank": 1714
     },
@@ -14373,26 +14373,26 @@
       "rank": 1719
     },
     {
-      "ticker": "sz002953",
-      "name": "日丰股份",
-      "momentum_pct": -15.375940501689911,
-      "signal_close_hfq": 22.51,
-      "price_basis": "hfq_not_executable",
-      "rank": 1720
-    },
-    {
       "ticker": "sz002438",
       "name": "江苏神通",
       "momentum_pct": -15.37926197052002,
       "signal_close_hfq": 48.64,
       "price_basis": "hfq_not_executable",
-      "rank": 1721
+      "rank": 1720
     },
     {
       "ticker": "sz002760",
       "name": "凤形股份",
       "momentum_pct": -15.381211042404175,
       "signal_close_hfq": 15.294,
+      "price_basis": "hfq_not_executable",
+      "rank": 1721
+    },
+    {
+      "ticker": "sz002953",
+      "name": "日丰股份",
+      "momentum_pct": -15.386639535427094,
+      "signal_close_hfq": 22.508,
       "price_basis": "hfq_not_executable",
       "rank": 1722
     },
@@ -14997,18 +14997,18 @@
       "rank": 1797
     },
     {
-      "ticker": "sz002196",
-      "name": "方正电机",
-      "momentum_pct": -16.134513914585114,
-      "signal_close_hfq": 23.193,
+      "ticker": "sz002919",
+      "name": "名臣健康",
+      "momentum_pct": -16.134294867515564,
+      "signal_close_hfq": 47.811,
       "price_basis": "hfq_not_executable",
       "rank": 1798
     },
     {
-      "ticker": "sz002919",
-      "name": "名臣健康",
-      "momentum_pct": -16.137519478797913,
-      "signal_close_hfq": 47.81,
+      "ticker": "sz002196",
+      "name": "方正电机",
+      "momentum_pct": -16.134513914585114,
+      "signal_close_hfq": 23.193,
       "price_basis": "hfq_not_executable",
       "rank": 1799
     },
@@ -15117,20 +15117,12 @@
       "rank": 1812
     },
     {
-      "ticker": "sz002863",
-      "name": "今飞凯达",
-      "momentum_pct": -16.290131211280823,
-      "signal_close_hfq": 7.04,
-      "price_basis": "hfq_not_executable",
-      "rank": 1813
-    },
-    {
       "ticker": "sh601677",
       "name": "明泰铝业",
       "momentum_pct": -16.293643414974213,
       "signal_close_hfq": 21.505,
       "price_basis": "hfq_not_executable",
-      "rank": 1814
+      "rank": 1813
     },
     {
       "ticker": "sz002321",
@@ -15138,7 +15130,7 @@
       "momentum_pct": -16.297827661037445,
       "signal_close_hfq": 4.047,
       "price_basis": "hfq_not_executable",
-      "rank": 1815
+      "rank": 1814
     },
     {
       "ticker": "sz002357",
@@ -15146,7 +15138,7 @@
       "momentum_pct": -16.298581659793854,
       "signal_close_hfq": 42.599,
       "price_basis": "hfq_not_executable",
-      "rank": 1816
+      "rank": 1815
     },
     {
       "ticker": "sh600163",
@@ -15154,23 +15146,23 @@
       "momentum_pct": -16.30973368883133,
       "signal_close_hfq": 10.473,
       "price_basis": "hfq_not_executable",
-      "rank": 1817
+      "rank": 1816
     },
     {
       "ticker": "sz002940",
       "name": "昂利康",
-      "momentum_pct": -16.312594711780548,
-      "signal_close_hfq": 44.12,
+      "momentum_pct": -16.311316192150116,
+      "signal_close_hfq": 44.119,
       "price_basis": "hfq_not_executable",
-      "rank": 1818
+      "rank": 1817
     },
     {
       "ticker": "sz002847",
       "name": "盐津铺子",
-      "momentum_pct": -16.341672837734222,
-      "signal_close_hfq": 87.95,
+      "momentum_pct": -16.34039133787155,
+      "signal_close_hfq": 87.948,
       "price_basis": "hfq_not_executable",
-      "rank": 1819
+      "rank": 1818
     },
     {
       "ticker": "sh605138",
@@ -15178,7 +15170,7 @@
       "momentum_pct": -16.343826055526733,
       "signal_close_hfq": 5.528,
       "price_basis": "hfq_not_executable",
-      "rank": 1820
+      "rank": 1819
     },
     {
       "ticker": "sz001382",
@@ -15186,7 +15178,7 @@
       "momentum_pct": -16.352201998233795,
       "signal_close_hfq": 13.965,
       "price_basis": "hfq_not_executable",
-      "rank": 1821
+      "rank": 1820
     },
     {
       "ticker": "sh600689",
@@ -15194,13 +15186,21 @@
       "momentum_pct": -16.358143091201782,
       "signal_close_hfq": 19.655,
       "price_basis": "hfq_not_executable",
-      "rank": 1822
+      "rank": 1821
     },
     {
       "ticker": "sz000532",
       "name": "华金资本",
       "momentum_pct": -16.362978518009186,
       "signal_close_hfq": 48.563,
+      "price_basis": "hfq_not_executable",
+      "rank": 1822
+    },
+    {
+      "ticker": "sz002863",
+      "name": "今飞凯达",
+      "momentum_pct": -16.36558175086975,
+      "signal_close_hfq": 7.037,
       "price_basis": "hfq_not_executable",
       "rank": 1823
     },
@@ -15301,12 +15301,20 @@
       "rank": 1835
     },
     {
-      "ticker": "sz002866",
-      "name": "传艺科技",
-      "momentum_pct": -16.43059551715851,
-      "signal_close_hfq": 20.65,
+      "ticker": "sz002930",
+      "name": "宏川智慧",
+      "momentum_pct": -16.430935263633728,
+      "signal_close_hfq": 16.662,
       "price_basis": "hfq_not_executable",
       "rank": 1836
+    },
+    {
+      "ticker": "sz002866",
+      "name": "传艺科技",
+      "momentum_pct": -16.441404819488525,
+      "signal_close_hfq": 20.649,
+      "price_basis": "hfq_not_executable",
+      "rank": 1837
     },
     {
       "ticker": "sz002330",
@@ -15314,7 +15322,7 @@
       "momentum_pct": -16.44279807806015,
       "signal_close_hfq": 7.216,
       "price_basis": "hfq_not_executable",
-      "rank": 1837
+      "rank": 1838
     },
     {
       "ticker": "sz002429",
@@ -15322,21 +15330,13 @@
       "momentum_pct": -16.443291306495667,
       "signal_close_hfq": 59.601,
       "price_basis": "hfq_not_executable",
-      "rank": 1838
+      "rank": 1839
     },
     {
       "ticker": "sz000670",
       "name": "盈方微",
       "momentum_pct": -16.444267332553864,
       "signal_close_hfq": 68.941,
-      "price_basis": "hfq_not_executable",
-      "rank": 1839
-    },
-    {
-      "ticker": "sz002930",
-      "name": "宏川智慧",
-      "momentum_pct": -16.449348628520966,
-      "signal_close_hfq": 16.66,
       "price_basis": "hfq_not_executable",
       "rank": 1840
     },
@@ -15375,8 +15375,8 @@
     {
       "ticker": "sz002838",
       "name": "道恩股份",
-      "momentum_pct": -16.509395837783813,
-      "signal_close_hfq": 101.75,
+      "momentum_pct": -16.50843918323517,
+      "signal_close_hfq": 101.752,
       "price_basis": "hfq_not_executable",
       "rank": 1845
     },
@@ -15471,8 +15471,8 @@
     {
       "ticker": "sz002989",
       "name": "中天精装",
-      "momentum_pct": -16.700680553913116,
-      "signal_close_hfq": 24.49,
+      "momentum_pct": -16.696149110794067,
+      "signal_close_hfq": 24.488,
       "price_basis": "hfq_not_executable",
       "rank": 1857
     },
@@ -15605,18 +15605,18 @@
       "rank": 1873
     },
     {
-      "ticker": "sh600746",
-      "name": "江苏索普",
-      "momentum_pct": -16.861823201179504,
-      "signal_close_hfq": 51.263,
+      "ticker": "sz002846",
+      "name": "英联股份",
+      "momentum_pct": -16.860276460647583,
+      "signal_close_hfq": 22.974,
       "price_basis": "hfq_not_executable",
       "rank": 1874
     },
     {
-      "ticker": "sz002846",
-      "name": "英联股份",
-      "momentum_pct": -16.865725815296173,
-      "signal_close_hfq": 22.97,
+      "ticker": "sh600746",
+      "name": "江苏索普",
+      "momentum_pct": -16.861823201179504,
+      "signal_close_hfq": 51.263,
       "price_basis": "hfq_not_executable",
       "rank": 1875
     },
@@ -15711,8 +15711,8 @@
     {
       "ticker": "sz003020",
       "name": "立方制药",
-      "momentum_pct": -16.941964626312256,
-      "signal_close_hfq": 37.21,
+      "momentum_pct": -16.944915056228638,
+      "signal_close_hfq": 37.212,
       "price_basis": "hfq_not_executable",
       "rank": 1887
     },
@@ -15767,8 +15767,8 @@
     {
       "ticker": "sz002887",
       "name": "绿茵生态",
-      "momentum_pct": -17.020785808563232,
-      "signal_close_hfq": 35.93,
+      "momentum_pct": -17.024274170398712,
+      "signal_close_hfq": 35.926,
       "price_basis": "hfq_not_executable",
       "rank": 1894
     },
@@ -15829,20 +15829,12 @@
       "rank": 1901
     },
     {
-      "ticker": "sz002873",
-      "name": "新天药业",
-      "momentum_pct": -17.071501910686493,
-      "signal_close_hfq": 24.24,
-      "price_basis": "hfq_not_executable",
-      "rank": 1902
-    },
-    {
       "ticker": "sz002083",
       "name": "孚日股份",
       "momentum_pct": -17.087073624134064,
       "signal_close_hfq": 19.492,
       "price_basis": "hfq_not_executable",
-      "rank": 1903
+      "rank": 1902
     },
     {
       "ticker": "sz000725",
@@ -15850,13 +15842,21 @@
       "momentum_pct": -17.093493044376373,
       "signal_close_hfq": 22.985,
       "price_basis": "hfq_not_executable",
-      "rank": 1904
+      "rank": 1903
     },
     {
       "ticker": "sh603530",
       "name": "神马电力",
       "momentum_pct": -17.09516793489456,
       "signal_close_hfq": 36.954,
+      "price_basis": "hfq_not_executable",
+      "rank": 1904
+    },
+    {
+      "ticker": "sz002873",
+      "name": "新天药业",
+      "momentum_pct": -17.0965313911438,
+      "signal_close_hfq": 24.236,
       "price_basis": "hfq_not_executable",
       "rank": 1905
     },
@@ -15887,8 +15887,8 @@
     {
       "ticker": "sz002865",
       "name": "钧达股份",
-      "momentum_pct": -17.127898335456848,
-      "signal_close_hfq": 44.32,
+      "momentum_pct": -17.125119268894196,
+      "signal_close_hfq": 44.319,
       "price_basis": "hfq_not_executable",
       "rank": 1909
     },
@@ -15919,16 +15919,16 @@
     {
       "ticker": "sz002860",
       "name": "星帅尔",
-      "momentum_pct": -17.17272251844406,
-      "signal_close_hfq": 49.92,
+      "momentum_pct": -17.16471165418625,
+      "signal_close_hfq": 49.924,
       "price_basis": "hfq_not_executable",
       "rank": 1913
     },
     {
       "ticker": "sz002845",
       "name": "同兴达",
-      "momentum_pct": -17.182306945323944,
-      "signal_close_hfq": 32.39,
+      "momentum_pct": -17.18011051416397,
+      "signal_close_hfq": 32.395,
       "price_basis": "hfq_not_executable",
       "rank": 1914
     },
@@ -16069,18 +16069,18 @@
       "rank": 1931
     },
     {
-      "ticker": "sz003040",
-      "name": "楚天龙",
-      "momentum_pct": -17.306622862815857,
-      "signal_close_hfq": 14.86,
+      "ticker": "sz002972",
+      "name": "科安达",
+      "momentum_pct": -17.302413284778595,
+      "signal_close_hfq": 17.474,
       "price_basis": "hfq_not_executable",
       "rank": 1932
     },
     {
-      "ticker": "sz002972",
-      "name": "科安达",
-      "momentum_pct": -17.32134371995926,
-      "signal_close_hfq": 17.47,
+      "ticker": "sz003040",
+      "name": "楚天龙",
+      "momentum_pct": -17.304696142673492,
+      "signal_close_hfq": 14.862,
       "price_basis": "hfq_not_executable",
       "rank": 1933
     },
@@ -16133,12 +16133,20 @@
       "rank": 1939
     },
     {
+      "ticker": "sz002840",
+      "name": "华统股份",
+      "momentum_pct": -17.40717589855194,
+      "signal_close_hfq": 17.195,
+      "price_basis": "hfq_not_executable",
+      "rank": 1940
+    },
+    {
       "ticker": "sh603716",
       "name": "塞力医疗",
       "momentum_pct": -17.412033677101135,
       "signal_close_hfq": 47.811,
       "price_basis": "hfq_not_executable",
-      "rank": 1940
+      "rank": 1941
     },
     {
       "ticker": "sh600684",
@@ -16146,7 +16154,7 @@
       "momentum_pct": -17.412273585796356,
       "signal_close_hfq": 39.728,
       "price_basis": "hfq_not_executable",
-      "rank": 1941
+      "rank": 1942
     },
     {
       "ticker": "sz001278",
@@ -16154,29 +16162,21 @@
       "momentum_pct": -17.42822676897049,
       "signal_close_hfq": 13.029,
       "price_basis": "hfq_not_executable",
-      "rank": 1942
-    },
-    {
-      "ticker": "sz002840",
-      "name": "华统股份",
-      "momentum_pct": -17.435158789157867,
-      "signal_close_hfq": 17.19,
-      "price_basis": "hfq_not_executable",
       "rank": 1943
-    },
-    {
-      "ticker": "sz002947",
-      "name": "恒铭达",
-      "momentum_pct": -17.43939518928528,
-      "signal_close_hfq": 89.57,
-      "price_basis": "hfq_not_executable",
-      "rank": 1944
     },
     {
       "ticker": "sh603977",
       "name": "国泰集团",
       "momentum_pct": -17.439614236354828,
       "signal_close_hfq": 20.508,
+      "price_basis": "hfq_not_executable",
+      "rank": 1944
+    },
+    {
+      "ticker": "sz002947",
+      "name": "恒铭达",
+      "momentum_pct": -17.440317571163177,
+      "signal_close_hfq": 89.569,
       "price_basis": "hfq_not_executable",
       "rank": 1945
     },
@@ -16445,18 +16445,18 @@
       "rank": 1978
     },
     {
-      "ticker": "sh603123",
-      "name": "翠微股份",
-      "momentum_pct": -17.849481105804443,
-      "signal_close_hfq": 9.573,
+      "ticker": "sz002799",
+      "name": "环球印务",
+      "momentum_pct": -17.839083075523376,
+      "signal_close_hfq": 14.623,
       "price_basis": "hfq_not_executable",
       "rank": 1979
     },
     {
-      "ticker": "sz002799",
-      "name": "环球印务",
-      "momentum_pct": -17.865169048309326,
-      "signal_close_hfq": 14.62,
+      "ticker": "sh603123",
+      "name": "翠微股份",
+      "momentum_pct": -17.849481105804443,
+      "signal_close_hfq": 9.573,
       "price_basis": "hfq_not_executable",
       "rank": 1980
     },
@@ -16479,8 +16479,8 @@
     {
       "ticker": "sz003016",
       "name": "欣贺股份",
-      "momentum_pct": -17.898383736610413,
-      "signal_close_hfq": 7.11,
+      "momentum_pct": -17.902517318725586,
+      "signal_close_hfq": 7.108,
       "price_basis": "hfq_not_executable",
       "rank": 1983
     },
@@ -16621,18 +16621,18 @@
       "rank": 2000
     },
     {
-      "ticker": "sz003005",
-      "name": "竞业达",
-      "momentum_pct": -18.067504465579987,
-      "signal_close_hfq": 24.76,
-      "price_basis": "hfq_not_executable",
-      "rank": 2001
-    },
-    {
       "ticker": "sz002640",
       "name": "跨境通",
       "momentum_pct": -18.09210479259491,
       "signal_close_hfq": 35.856,
+      "price_basis": "hfq_not_executable",
+      "rank": 2001
+    },
+    {
+      "ticker": "sz003005",
+      "name": "竞业达",
+      "momentum_pct": -18.09489130973816,
+      "signal_close_hfq": 24.755,
       "price_basis": "hfq_not_executable",
       "rank": 2002
     },
@@ -16735,8 +16735,8 @@
     {
       "ticker": "sz002788",
       "name": "鹭燕医药",
-      "momentum_pct": -18.199339509010315,
-      "signal_close_hfq": 29.71,
+      "momentum_pct": -18.1943342089653,
+      "signal_close_hfq": 29.711,
       "price_basis": "hfq_not_executable",
       "rank": 2015
     },
@@ -16781,26 +16781,26 @@
       "rank": 2020
     },
     {
+      "ticker": "sz003023",
+      "name": "彩虹集团",
+      "momentum_pct": -18.326149880886078,
+      "signal_close_hfq": 29.374,
+      "price_basis": "hfq_not_executable",
+      "rank": 2021
+    },
+    {
       "ticker": "sh603693",
       "name": "江苏新能",
       "momentum_pct": -18.33699196577072,
       "signal_close_hfq": 14.879,
       "price_basis": "hfq_not_executable",
-      "rank": 2021
+      "rank": 2022
     },
     {
       "ticker": "sh603326",
       "name": "我乐家居",
       "momentum_pct": -18.33859235048294,
       "signal_close_hfq": 15.011,
-      "price_basis": "hfq_not_executable",
-      "rank": 2022
-    },
-    {
-      "ticker": "sz003023",
-      "name": "彩虹集团",
-      "momentum_pct": -18.34862381219864,
-      "signal_close_hfq": 29.37,
       "price_basis": "hfq_not_executable",
       "rank": 2023
     },
@@ -17231,8 +17231,8 @@
     {
       "ticker": "sz002899",
       "name": "英派斯",
-      "momentum_pct": -18.99852752685547,
-      "signal_close_hfq": 16.5,
+      "momentum_pct": -19.001325964927673,
+      "signal_close_hfq": 16.497,
       "price_basis": "hfq_not_executable",
       "rank": 2077
     },
@@ -17247,8 +17247,8 @@
     {
       "ticker": "sz002942",
       "name": "新农股份",
-      "momentum_pct": -19.026724994182587,
-      "signal_close_hfq": 20.3,
+      "momentum_pct": -19.031472504138947,
+      "signal_close_hfq": 20.298,
       "price_basis": "hfq_not_executable",
       "rank": 2079
     },
@@ -17263,8 +17263,8 @@
     {
       "ticker": "sz002791",
       "name": "坚朗五金",
-      "momentum_pct": -19.04369294643402,
-      "signal_close_hfq": 19.64,
+      "momentum_pct": -19.045263528823853,
+      "signal_close_hfq": 19.638,
       "price_basis": "hfq_not_executable",
       "rank": 2081
     },
@@ -17279,16 +17279,16 @@
     {
       "ticker": "sz002893",
       "name": "京能热力",
-      "momentum_pct": -19.07997876405716,
-      "signal_close_hfq": 15.48,
+      "momentum_pct": -19.083210825920105,
+      "signal_close_hfq": 15.481,
       "price_basis": "hfq_not_executable",
       "rank": 2083
     },
     {
       "ticker": "sz002933",
       "name": "新兴装备",
-      "momentum_pct": -19.090908765792847,
-      "signal_close_hfq": 23.14,
+      "momentum_pct": -19.087572395801544,
+      "signal_close_hfq": 23.145,
       "price_basis": "hfq_not_executable",
       "rank": 2084
     },
@@ -17365,18 +17365,18 @@
       "rank": 2093
     },
     {
-      "ticker": "sh605180",
-      "name": "华生科技",
-      "momentum_pct": -19.217339158058167,
-      "signal_close_hfq": 18.971,
+      "ticker": "sz003003",
+      "name": "天元股份",
+      "momentum_pct": -19.210709631443024,
+      "signal_close_hfq": 9.294,
       "price_basis": "hfq_not_executable",
       "rank": 2094
     },
     {
-      "ticker": "sz003003",
-      "name": "天元股份",
-      "momentum_pct": -19.217391312122345,
-      "signal_close_hfq": 9.29,
+      "ticker": "sh605180",
+      "name": "华生科技",
+      "momentum_pct": -19.217339158058167,
+      "signal_close_hfq": 18.971,
       "price_basis": "hfq_not_executable",
       "rank": 2095
     },
@@ -17447,8 +17447,8 @@
     {
       "ticker": "sz002890",
       "name": "弘宇股份",
-      "momentum_pct": -19.29592341184616,
-      "signal_close_hfq": 30.49,
+      "momentum_pct": -19.28747296333313,
+      "signal_close_hfq": 30.494,
       "price_basis": "hfq_not_executable",
       "rank": 2104
     },
@@ -17501,18 +17501,18 @@
       "rank": 2110
     },
     {
-      "ticker": "sz002961",
-      "name": "瑞达期货",
-      "momentum_pct": -19.38057243824005,
-      "signal_close_hfq": 17.18,
-      "price_basis": "hfq_not_executable",
-      "rank": 2111
-    },
-    {
       "ticker": "sz002575",
       "name": "群兴玩具",
       "momentum_pct": -19.389064610004425,
       "signal_close_hfq": 18.842,
+      "price_basis": "hfq_not_executable",
+      "rank": 2111
+    },
+    {
+      "ticker": "sz002961",
+      "name": "瑞达期货",
+      "momentum_pct": -19.389957189559937,
+      "signal_close_hfq": 17.178,
       "price_basis": "hfq_not_executable",
       "rank": 2112
     },
@@ -17615,8 +17615,8 @@
     {
       "ticker": "sz002923",
       "name": "润都股份",
-      "momentum_pct": -19.52970325946808,
-      "signal_close_hfq": 32.51,
+      "momentum_pct": -19.54111158847809,
+      "signal_close_hfq": 32.507,
       "price_basis": "hfq_not_executable",
       "rank": 2125
     },
@@ -17653,20 +17653,28 @@
       "rank": 2129
     },
     {
-      "ticker": "sz002998",
-      "name": "优彩资源",
-      "momentum_pct": -19.60996687412262,
-      "signal_close_hfq": 7.42,
+      "ticker": "sz002909",
+      "name": "集泰股份",
+      "momentum_pct": -19.59785521030426,
+      "signal_close_hfq": 17.994,
       "price_basis": "hfq_not_executable",
       "rank": 2130
     },
     {
-      "ticker": "sz002909",
-      "name": "集泰股份",
-      "momentum_pct": -19.61572766304016,
-      "signal_close_hfq": 17.99,
+      "ticker": "sz002798",
+      "name": "帝欧水华",
+      "momentum_pct": -19.614234566688538,
+      "signal_close_hfq": 18.004,
       "price_basis": "hfq_not_executable",
       "rank": 2131
+    },
+    {
+      "ticker": "sz002998",
+      "name": "优彩资源",
+      "momentum_pct": -19.616343080997467,
+      "signal_close_hfq": 7.417,
+      "price_basis": "hfq_not_executable",
+      "rank": 2132
     },
     {
       "ticker": "sz002040",
@@ -17674,7 +17682,7 @@
       "momentum_pct": -19.619521498680115,
       "signal_close_hfq": 22.267,
       "price_basis": "hfq_not_executable",
-      "rank": 2132
+      "rank": 2133
     },
     {
       "ticker": "sz002301",
@@ -17682,7 +17690,7 @@
       "momentum_pct": -19.622258841991425,
       "signal_close_hfq": 31.705,
       "price_basis": "hfq_not_executable",
-      "rank": 2133
+      "rank": 2134
     },
     {
       "ticker": "sz000801",
@@ -17690,21 +17698,13 @@
       "momentum_pct": -19.637782871723175,
       "signal_close_hfq": 145.941,
       "price_basis": "hfq_not_executable",
-      "rank": 2134
+      "rank": 2135
     },
     {
       "ticker": "sh601949",
       "name": "中国出版",
       "momentum_pct": -19.64285671710968,
       "signal_close_hfq": 5.85,
-      "price_basis": "hfq_not_executable",
-      "rank": 2135
-    },
-    {
-      "ticker": "sz002798",
-      "name": "帝欧水华",
-      "momentum_pct": -19.64285671710968,
-      "signal_close_hfq": 18.0,
       "price_basis": "hfq_not_executable",
       "rank": 2136
     },
@@ -17751,7 +17751,7 @@
     {
       "ticker": "sz002955",
       "name": "鸿合科技",
-      "momentum_pct": -19.743384420871735,
+      "momentum_pct": -19.740809500217438,
       "signal_close_hfq": 50.04,
       "price_basis": "hfq_not_executable",
       "rank": 2142
@@ -17773,18 +17773,18 @@
       "rank": 2144
     },
     {
-      "ticker": "sz002951",
-      "name": "金时科技",
-      "momentum_pct": -19.748859107494354,
-      "signal_close_hfq": 14.06,
-      "price_basis": "hfq_not_executable",
-      "rank": 2145
-    },
-    {
       "ticker": "sz000925",
       "name": "众合科技",
       "momentum_pct": -19.74947303533554,
       "signal_close_hfq": 22.487,
+      "price_basis": "hfq_not_executable",
+      "rank": 2145
+    },
+    {
+      "ticker": "sz002951",
+      "name": "金时科技",
+      "momentum_pct": -19.751113653182983,
+      "signal_close_hfq": 14.058,
       "price_basis": "hfq_not_executable",
       "rank": 2146
     },
@@ -17919,8 +17919,8 @@
     {
       "ticker": "sz002992",
       "name": "宝明科技",
-      "momentum_pct": -19.88007426261902,
-      "signal_close_hfq": 34.74,
+      "momentum_pct": -19.87730860710144,
+      "signal_close_hfq": 34.742,
       "price_basis": "hfq_not_executable",
       "rank": 2163
     },
@@ -18133,18 +18133,18 @@
       "rank": 2189
     },
     {
-      "ticker": "sh600593",
-      "name": "大连圣亚",
-      "momentum_pct": -20.1383113861084,
-      "signal_close_hfq": 58.549,
+      "ticker": "sz002809",
+      "name": "红墙股份",
+      "momentum_pct": -20.12529969215393,
+      "signal_close_hfq": 19.634,
       "price_basis": "hfq_not_executable",
       "rank": 2190
     },
     {
-      "ticker": "sz002809",
-      "name": "红墙股份",
-      "momentum_pct": -20.138323307037354,
-      "signal_close_hfq": 19.63,
+      "ticker": "sh600593",
+      "name": "大连圣亚",
+      "momentum_pct": -20.1383113861084,
+      "signal_close_hfq": 58.549,
       "price_basis": "hfq_not_executable",
       "rank": 2191
     },
@@ -18253,18 +18253,18 @@
       "rank": 2204
     },
     {
-      "ticker": "sz001332",
-      "name": "锡装股份",
-      "momentum_pct": -20.245005190372467,
-      "signal_close_hfq": 43.555,
+      "ticker": "sz002793",
+      "name": "罗欣药业",
+      "momentum_pct": -20.231011509895325,
+      "signal_close_hfq": 13.674,
       "price_basis": "hfq_not_executable",
       "rank": 2205
     },
     {
-      "ticker": "sz002793",
-      "name": "罗欣药业",
-      "momentum_pct": -20.245040953159332,
-      "signal_close_hfq": 13.67,
+      "ticker": "sz001332",
+      "name": "锡装股份",
+      "momentum_pct": -20.245005190372467,
+      "signal_close_hfq": 43.555,
       "price_basis": "hfq_not_executable",
       "rank": 2206
     },
@@ -18365,18 +18365,18 @@
       "rank": 2218
     },
     {
-      "ticker": "sz003027",
-      "name": "同兴科技",
-      "momentum_pct": -20.367592573165894,
-      "signal_close_hfq": 21.23,
-      "price_basis": "hfq_not_executable",
-      "rank": 2219
-    },
-    {
       "ticker": "sz002459",
       "name": "晶澳科技",
       "momentum_pct": -20.372822880744934,
       "signal_close_hfq": 15.634,
+      "price_basis": "hfq_not_executable",
+      "rank": 2219
+    },
+    {
+      "ticker": "sz003027",
+      "name": "同兴科技",
+      "momentum_pct": -20.37585824728012,
+      "signal_close_hfq": 21.227,
       "price_basis": "hfq_not_executable",
       "rank": 2220
     },
@@ -18431,8 +18431,8 @@
     {
       "ticker": "sz002888",
       "name": "惠威科技",
-      "momentum_pct": -20.408163964748383,
-      "signal_close_hfq": 28.86,
+      "momentum_pct": -20.403210818767548,
+      "signal_close_hfq": 28.861,
       "price_basis": "hfq_not_executable",
       "rank": 2227
     },
@@ -18447,16 +18447,16 @@
     {
       "ticker": "sz002852",
       "name": "道道全",
-      "momentum_pct": -20.456069707870483,
-      "signal_close_hfq": 23.72,
+      "momentum_pct": -20.44943869113922,
+      "signal_close_hfq": 23.718,
       "price_basis": "hfq_not_executable",
       "rank": 2229
     },
     {
       "ticker": "sz003042",
       "name": "中农联合",
-      "momentum_pct": -20.46169936656952,
-      "signal_close_hfq": 15.16,
+      "momentum_pct": -20.45847922563553,
+      "signal_close_hfq": 15.163,
       "price_basis": "hfq_not_executable",
       "rank": 2230
     },
@@ -18503,8 +18503,8 @@
     {
       "ticker": "sz002786",
       "name": "银宝山新",
-      "momentum_pct": -20.54973840713501,
-      "signal_close_hfq": 18.21,
+      "momentum_pct": -20.55422216653824,
+      "signal_close_hfq": 18.205,
       "price_basis": "hfq_not_executable",
       "rank": 2236
     },
@@ -18535,8 +18535,8 @@
     {
       "ticker": "sz003009",
       "name": "中天火箭",
-      "momentum_pct": -20.598343014717102,
-      "signal_close_hfq": 39.28,
+      "momentum_pct": -20.59875875711441,
+      "signal_close_hfq": 39.279,
       "price_basis": "hfq_not_executable",
       "rank": 2240
     },
@@ -18605,26 +18605,26 @@
       "rank": 2248
     },
     {
+      "ticker": "sz003001",
+      "name": "中岩大地",
+      "momentum_pct": -20.715229213237762,
+      "signal_close_hfq": 23.412,
+      "price_basis": "hfq_not_executable",
+      "rank": 2249
+    },
+    {
       "ticker": "sh605286",
       "name": "同力天启",
       "momentum_pct": -20.719651877880096,
       "signal_close_hfq": 20.05,
       "price_basis": "hfq_not_executable",
-      "rank": 2249
+      "rank": 2250
     },
     {
       "ticker": "sh603120",
       "name": "肯特催化",
       "momentum_pct": -20.72162926197052,
       "signal_close_hfq": 39.33,
-      "price_basis": "hfq_not_executable",
-      "rank": 2250
-    },
-    {
-      "ticker": "sz003001",
-      "name": "中岩大地",
-      "momentum_pct": -20.724686980247498,
-      "signal_close_hfq": 23.41,
       "price_basis": "hfq_not_executable",
       "rank": 2251
     },
@@ -18695,8 +18695,8 @@
     {
       "ticker": "sz002879",
       "name": "长缆科技",
-      "momentum_pct": -20.766283571720123,
-      "signal_close_hfq": 20.68,
+      "momentum_pct": -20.75941562652588,
+      "signal_close_hfq": 20.681,
       "price_basis": "hfq_not_executable",
       "rank": 2260
     },
@@ -18831,8 +18831,8 @@
     {
       "ticker": "sz002915",
       "name": "中欣氟材",
-      "momentum_pct": -20.971184968948364,
-      "signal_close_hfq": 29.62,
+      "momentum_pct": -20.95685303211212,
+      "signal_close_hfq": 29.623,
       "price_basis": "hfq_not_executable",
       "rank": 2277
     },
@@ -18943,8 +18943,8 @@
     {
       "ticker": "sz002782",
       "name": "可立克",
-      "momentum_pct": -21.18518501520157,
-      "signal_close_hfq": 31.92,
+      "momentum_pct": -21.174931526184082,
+      "signal_close_hfq": 31.921,
       "price_basis": "hfq_not_executable",
       "rank": 2291
     },
@@ -18973,26 +18973,26 @@
       "rank": 2294
     },
     {
-      "ticker": "sz002785",
-      "name": "万里石",
-      "momentum_pct": -21.243378520011902,
-      "signal_close_hfq": 28.25,
-      "price_basis": "hfq_not_executable",
-      "rank": 2295
-    },
-    {
       "ticker": "sh603284",
       "name": "林平发展",
       "momentum_pct": -21.243523061275482,
       "signal_close_hfq": 31.92,
       "price_basis": "hfq_not_executable",
-      "rank": 2296
+      "rank": 2295
     },
     {
       "ticker": "sz002272",
       "name": "川润股份",
       "momentum_pct": -21.24556601047516,
       "signal_close_hfq": 41.958,
+      "price_basis": "hfq_not_executable",
+      "rank": 2296
+    },
+    {
+      "ticker": "sz002785",
+      "name": "万里石",
+      "momentum_pct": -21.245747804641724,
+      "signal_close_hfq": 28.246,
       "price_basis": "hfq_not_executable",
       "rank": 2297
     },
@@ -19159,8 +19159,8 @@
     {
       "ticker": "sz002918",
       "name": "蒙娜丽莎",
-      "momentum_pct": -21.47485315799713,
-      "signal_close_hfq": 25.45,
+      "momentum_pct": -21.48168683052063,
+      "signal_close_hfq": 25.447,
       "price_basis": "hfq_not_executable",
       "rank": 2318
     },
@@ -19175,8 +19175,8 @@
     {
       "ticker": "sz003011",
       "name": "海象新材",
-      "momentum_pct": -21.49292081594467,
-      "signal_close_hfq": 24.4,
+      "momentum_pct": -21.487177908420563,
+      "signal_close_hfq": 24.401,
       "price_basis": "hfq_not_executable",
       "rank": 2320
     },
@@ -19269,20 +19269,12 @@
       "rank": 2331
     },
     {
-      "ticker": "sz002999",
-      "name": "天禾股份",
-      "momentum_pct": -21.640315651893616,
-      "signal_close_hfq": 7.93,
-      "price_basis": "hfq_not_executable",
-      "rank": 2332
-    },
-    {
       "ticker": "sz001288",
       "name": "运机集团",
       "momentum_pct": -21.656329929828644,
       "signal_close_hfq": 32.211,
       "price_basis": "hfq_not_executable",
-      "rank": 2333
+      "rank": 2332
     },
     {
       "ticker": "sh603211",
@@ -19290,13 +19282,21 @@
       "momentum_pct": -21.695958077907562,
       "signal_close_hfq": 15.772,
       "price_basis": "hfq_not_executable",
-      "rank": 2334
+      "rank": 2333
     },
     {
       "ticker": "sz002574",
       "name": "明牌珠宝",
       "momentum_pct": -21.69901430606842,
       "signal_close_hfq": 9.844,
+      "price_basis": "hfq_not_executable",
+      "rank": 2334
+    },
+    {
+      "ticker": "sz002999",
+      "name": "天禾股份",
+      "momentum_pct": -21.71078622341156,
+      "signal_close_hfq": 7.926,
       "price_basis": "hfq_not_executable",
       "rank": 2335
     },
@@ -19407,16 +19407,16 @@
     {
       "ticker": "sz003038",
       "name": "鑫铂股份",
-      "momentum_pct": -21.970495581626892,
-      "signal_close_hfq": 14.81,
+      "momentum_pct": -21.99041098356247,
+      "signal_close_hfq": 14.807,
       "price_basis": "hfq_not_executable",
       "rank": 2349
     },
     {
       "ticker": "sz002849",
       "name": "威星智能",
-      "momentum_pct": -21.98464870452881,
-      "signal_close_hfq": 28.46,
+      "momentum_pct": -21.990734338760376,
+      "signal_close_hfq": 28.457,
       "price_basis": "hfq_not_executable",
       "rank": 2350
     },
@@ -19487,8 +19487,8 @@
     {
       "ticker": "sz002981",
       "name": "朝阳科技",
-      "momentum_pct": -22.082018852233887,
-      "signal_close_hfq": 27.17,
+      "momentum_pct": -22.083285450935364,
+      "signal_close_hfq": 27.168,
       "price_basis": "hfq_not_executable",
       "rank": 2359
     },
@@ -19703,8 +19703,8 @@
     {
       "ticker": "sz003035",
       "name": "南网能源",
-      "momentum_pct": -22.442243993282318,
-      "signal_close_hfq": 4.7,
+      "momentum_pct": -22.438541054725647,
+      "signal_close_hfq": 4.701,
       "price_basis": "hfq_not_executable",
       "rank": 2386
     },
@@ -19887,8 +19887,8 @@
     {
       "ticker": "sz002792",
       "name": "通宇通讯",
-      "momentum_pct": -22.6875901222229,
-      "signal_close_hfq": 69.96,
+      "momentum_pct": -22.683921456336975,
+      "signal_close_hfq": 69.961,
       "price_basis": "hfq_not_executable",
       "rank": 2409
     },
@@ -19949,18 +19949,18 @@
       "rank": 2416
     },
     {
-      "ticker": "sz003039",
-      "name": "顺控发展",
-      "momentum_pct": -22.772277891635895,
-      "signal_close_hfq": 11.7,
-      "price_basis": "hfq_not_executable",
-      "rank": 2417
-    },
-    {
       "ticker": "sz000060",
       "name": "中金岭南",
       "momentum_pct": -22.77298867702484,
       "signal_close_hfq": 256.613,
+      "price_basis": "hfq_not_executable",
+      "rank": 2417
+    },
+    {
+      "ticker": "sz003039",
+      "name": "顺控发展",
+      "momentum_pct": -22.77829200029373,
+      "signal_close_hfq": 11.696,
       "price_basis": "hfq_not_executable",
       "rank": 2418
     },
@@ -20015,8 +20015,8 @@
     {
       "ticker": "sz002795",
       "name": "永和智控",
-      "momentum_pct": -22.88557142019272,
-      "signal_close_hfq": 23.25,
+      "momentum_pct": -22.888608276844025,
+      "signal_close_hfq": 23.246,
       "price_basis": "hfq_not_executable",
       "rank": 2425
     },
@@ -20063,8 +20063,8 @@
     {
       "ticker": "sz002910",
       "name": "庄园牧场",
-      "momentum_pct": -22.980768978595734,
-      "signal_close_hfq": 8.01,
+      "momentum_pct": -22.9719340801239,
+      "signal_close_hfq": 8.014,
       "price_basis": "hfq_not_executable",
       "rank": 2431
     },
@@ -20135,7 +20135,7 @@
     {
       "ticker": "sz002903",
       "name": "宇环数控",
-      "momentum_pct": -23.125918209552765,
+      "momentum_pct": -23.116500675678253,
       "signal_close_hfq": 31.38,
       "price_basis": "hfq_not_executable",
       "rank": 2440
@@ -20311,8 +20311,8 @@
     {
       "ticker": "sz002975",
       "name": "博杰股份",
-      "momentum_pct": -23.491379618644714,
-      "signal_close_hfq": 195.25,
+      "momentum_pct": -23.49405437707901,
+      "signal_close_hfq": 195.247,
       "price_basis": "hfq_not_executable",
       "rank": 2462
     },
@@ -20397,20 +20397,12 @@
       "rank": 2472
     },
     {
-      "ticker": "sz003022",
-      "name": "联泓新科",
-      "momentum_pct": -23.668868839740753,
-      "signal_close_hfq": 19.64,
-      "price_basis": "hfq_not_executable",
-      "rank": 2473
-    },
-    {
       "ticker": "sz002742",
       "name": "冀衡医药",
       "momentum_pct": -23.681801557540894,
       "signal_close_hfq": 16.674,
       "price_basis": "hfq_not_executable",
-      "rank": 2474
+      "rank": 2473
     },
     {
       "ticker": "sh603121",
@@ -20418,21 +20410,29 @@
       "momentum_pct": -23.684632778167725,
       "signal_close_hfq": 19.001,
       "price_basis": "hfq_not_executable",
-      "rank": 2475
-    },
-    {
-      "ticker": "sz002830",
-      "name": "名雕股份",
-      "momentum_pct": -23.69077354669571,
-      "signal_close_hfq": 33.66,
-      "price_basis": "hfq_not_executable",
-      "rank": 2476
+      "rank": 2474
     },
     {
       "ticker": "sz002005",
       "name": "德豪润达",
       "momentum_pct": -23.69266450405121,
       "signal_close_hfq": 17.102,
+      "price_basis": "hfq_not_executable",
+      "rank": 2475
+    },
+    {
+      "ticker": "sz003022",
+      "name": "联泓新科",
+      "momentum_pct": -23.69423359632492,
+      "signal_close_hfq": 19.635,
+      "price_basis": "hfq_not_executable",
+      "rank": 2476
+    },
+    {
+      "ticker": "sz002830",
+      "name": "名雕股份",
+      "momentum_pct": -23.701688647270203,
+      "signal_close_hfq": 33.659,
       "price_basis": "hfq_not_executable",
       "rank": 2477
     },
@@ -20943,8 +20943,8 @@
     {
       "ticker": "sz002828",
       "name": "贝肯能源",
-      "momentum_pct": -24.885959923267365,
-      "signal_close_hfq": 14.82,
+      "momentum_pct": -24.89864230155945,
+      "signal_close_hfq": 14.819,
       "price_basis": "hfq_not_executable",
       "rank": 2541
     },
@@ -20991,8 +20991,8 @@
     {
       "ticker": "sz002965",
       "name": "祥鑫科技",
-      "momentum_pct": -24.986985325813293,
-      "signal_close_hfq": 28.82,
+      "momentum_pct": -24.972669780254364,
+      "signal_close_hfq": 28.824,
       "price_basis": "hfq_not_executable",
       "rank": 2547
     },
@@ -21141,28 +21141,12 @@
       "rank": 2565
     },
     {
-      "ticker": "sz002806",
-      "name": "华锋股份",
-      "momentum_pct": -25.412142276763916,
-      "signal_close_hfq": 18.55,
-      "price_basis": "hfq_not_executable",
-      "rank": 2566
-    },
-    {
       "ticker": "sz001299",
       "name": "美能能源",
       "momentum_pct": -25.417762994766235,
       "signal_close_hfq": 15.041,
       "price_basis": "hfq_not_executable",
-      "rank": 2567
-    },
-    {
-      "ticker": "sz002810",
-      "name": "山东赫达",
-      "momentum_pct": -25.42233169078827,
-      "signal_close_hfq": 54.3,
-      "price_basis": "hfq_not_executable",
-      "rank": 2568
+      "rank": 2566
     },
     {
       "ticker": "sz002715",
@@ -21170,13 +21154,29 @@
       "momentum_pct": -25.42247176170349,
       "signal_close_hfq": 15.093,
       "price_basis": "hfq_not_executable",
-      "rank": 2569
+      "rank": 2567
     },
     {
       "ticker": "sh603906",
       "name": "龙蟠科技",
       "momentum_pct": -25.42312443256378,
       "signal_close_hfq": 27.143,
+      "price_basis": "hfq_not_executable",
+      "rank": 2568
+    },
+    {
+      "ticker": "sz002810",
+      "name": "山东赫达",
+      "momentum_pct": -25.427475571632385,
+      "signal_close_hfq": 54.297,
+      "price_basis": "hfq_not_executable",
+      "rank": 2569
+    },
+    {
+      "ticker": "sz002806",
+      "name": "华锋股份",
+      "momentum_pct": -25.429248809814453,
+      "signal_close_hfq": 18.545,
       "price_basis": "hfq_not_executable",
       "rank": 2570
     },
@@ -21287,8 +21287,8 @@
     {
       "ticker": "sz002871",
       "name": "伟隆股份",
-      "momentum_pct": -25.686058402061462,
-      "signal_close_hfq": 47.39,
+      "momentum_pct": -25.679025053977966,
+      "signal_close_hfq": 47.393,
       "price_basis": "hfq_not_executable",
       "rank": 2584
     },
@@ -21463,8 +21463,8 @@
     {
       "ticker": "sz002800",
       "name": "天顺股份",
-      "momentum_pct": -25.974905490875244,
-      "signal_close_hfq": 21.83,
+      "momentum_pct": -25.98155438899994,
+      "signal_close_hfq": 21.831,
       "price_basis": "hfq_not_executable",
       "rank": 2606
     },
@@ -21623,8 +21623,8 @@
     {
       "ticker": "sz002805",
       "name": "丰元股份",
-      "momentum_pct": -26.291215419769287,
-      "signal_close_hfq": 25.26,
+      "momentum_pct": -26.289832592010498,
+      "signal_close_hfq": 25.259,
       "price_basis": "hfq_not_executable",
       "rank": 2626
     },
@@ -21791,8 +21791,8 @@
     {
       "ticker": "sz002875",
       "name": "安奈儿",
-      "momentum_pct": -26.88596546649933,
-      "signal_close_hfq": 16.67,
+      "momentum_pct": -26.906713843345642,
+      "signal_close_hfq": 16.666,
       "price_basis": "hfq_not_executable",
       "rank": 2647
     },
@@ -21935,8 +21935,8 @@
     {
       "ticker": "sz002885",
       "name": "京泉华",
-      "momentum_pct": -27.464455366134644,
-      "signal_close_hfq": 61.22,
+      "momentum_pct": -27.469193935394287,
+      "signal_close_hfq": 61.216,
       "price_basis": "hfq_not_executable",
       "rank": 2665
     },
@@ -21973,20 +21973,12 @@
       "rank": 2669
     },
     {
-      "ticker": "sz002778",
-      "name": "中晟高科",
-      "momentum_pct": -27.586206793785095,
-      "signal_close_hfq": 16.59,
-      "price_basis": "hfq_not_executable",
-      "rank": 2670
-    },
-    {
       "ticker": "sh603050",
       "name": "科林电气",
       "momentum_pct": -27.600976824760437,
       "signal_close_hfq": 41.245,
       "price_basis": "hfq_not_executable",
-      "rank": 2671
+      "rank": 2670
     },
     {
       "ticker": "sh603291",
@@ -21994,13 +21986,21 @@
       "momentum_pct": -27.607053518295288,
       "signal_close_hfq": 7.185,
       "price_basis": "hfq_not_executable",
-      "rank": 2672
+      "rank": 2671
     },
     {
       "ticker": "sz000893",
       "name": "亚钾国际",
       "momentum_pct": -27.608725428581238,
       "signal_close_hfq": 59.974,
+      "price_basis": "hfq_not_executable",
+      "rank": 2672
+    },
+    {
+      "ticker": "sz002778",
+      "name": "中晟高科",
+      "momentum_pct": -27.61751115322113,
+      "signal_close_hfq": 16.585,
       "price_basis": "hfq_not_executable",
       "rank": 2673
     },
@@ -22247,8 +22247,8 @@
     {
       "ticker": "sz002970",
       "name": "锐明技术",
-      "momentum_pct": -28.41598689556122,
-      "signal_close_hfq": 68.42,
+      "momentum_pct": -28.41568887233734,
+      "signal_close_hfq": 68.421,
       "price_basis": "hfq_not_executable",
       "rank": 2704
     },
@@ -22279,8 +22279,8 @@
     {
       "ticker": "sz002993",
       "name": "奥海科技",
-      "momentum_pct": -28.59070897102356,
-      "signal_close_hfq": 37.04,
+      "momentum_pct": -28.59373390674591,
+      "signal_close_hfq": 37.042,
       "price_basis": "hfq_not_executable",
       "rank": 2708
     },
@@ -22309,18 +22309,18 @@
       "rank": 2711
     },
     {
-      "ticker": "sz002221",
-      "name": "东华能源",
-      "momentum_pct": -28.79316210746765,
-      "signal_close_hfq": 18.993,
+      "ticker": "sz002868",
+      "name": "绿康生化",
+      "momentum_pct": -28.79297137260437,
+      "signal_close_hfq": 22.453,
       "price_basis": "hfq_not_executable",
       "rank": 2712
     },
     {
-      "ticker": "sz002868",
-      "name": "绿康生化",
-      "momentum_pct": -28.797969222068787,
-      "signal_close_hfq": 22.45,
+      "ticker": "sz002221",
+      "name": "东华能源",
+      "momentum_pct": -28.79316210746765,
+      "signal_close_hfq": 18.993,
       "price_basis": "hfq_not_executable",
       "rank": 2713
     },
@@ -22389,26 +22389,26 @@
       "rank": 2721
     },
     {
+      "ticker": "sz002886",
+      "name": "沃特股份",
+      "momentum_pct": -28.986284136772156,
+      "signal_close_hfq": 46.291,
+      "price_basis": "hfq_not_executable",
+      "rank": 2722
+    },
+    {
       "ticker": "sz000553",
       "name": "安道麦A",
       "momentum_pct": -28.98840308189392,
       "signal_close_hfq": 20.266,
       "price_basis": "hfq_not_executable",
-      "rank": 2722
+      "rank": 2723
     },
     {
       "ticker": "sz002735",
       "name": "王子新材",
       "momentum_pct": -28.990373015403748,
       "signal_close_hfq": 32.156,
-      "price_basis": "hfq_not_executable",
-      "rank": 2723
-    },
-    {
-      "ticker": "sz002886",
-      "name": "沃特股份",
-      "momentum_pct": -28.992176055908203,
-      "signal_close_hfq": 46.29,
       "price_basis": "hfq_not_executable",
       "rank": 2724
     },
@@ -22551,7 +22551,7 @@
     {
       "ticker": "sz002921",
       "name": "联诚精密",
-      "momentum_pct": -29.505914449691772,
+      "momentum_pct": -29.496103525161743,
       "signal_close_hfq": 20.26,
       "price_basis": "hfq_not_executable",
       "rank": 2742
@@ -22559,8 +22559,8 @@
     {
       "ticker": "sz002969",
       "name": "嘉美包装",
-      "momentum_pct": -29.576271772384644,
-      "signal_close_hfq": 8.31,
+      "momentum_pct": -29.543912410736084,
+      "signal_close_hfq": 8.311,
       "price_basis": "hfq_not_executable",
       "rank": 2743
     },
@@ -22615,7 +22615,7 @@
     {
       "ticker": "sz003043",
       "name": "华亚智能",
-      "momentum_pct": -29.688939452171326,
+      "momentum_pct": -29.692178964614868,
       "signal_close_hfq": 61.03,
       "price_basis": "hfq_not_executable",
       "rank": 2750
@@ -22695,8 +22695,8 @@
     {
       "ticker": "sz002862",
       "name": "实丰文化",
-      "momentum_pct": -29.887107014656067,
-      "signal_close_hfq": 23.6,
+      "momentum_pct": -29.886800050735474,
+      "signal_close_hfq": 23.598,
       "price_basis": "hfq_not_executable",
       "rank": 2760
     },
@@ -22727,8 +22727,8 @@
     {
       "ticker": "sz003031",
       "name": "中瓷电子",
-      "momentum_pct": -29.97710406780243,
-      "signal_close_hfq": 229.36,
+      "momentum_pct": -29.978233575820923,
+      "signal_close_hfq": 229.357,
       "price_basis": "hfq_not_executable",
       "rank": 2764
     },
@@ -22741,18 +22741,18 @@
       "rank": 2765
     },
     {
-      "ticker": "sz002775",
-      "name": "文科股份",
-      "momentum_pct": -30.062198638916016,
-      "signal_close_hfq": 10.12,
-      "price_basis": "hfq_not_executable",
-      "rank": 2766
-    },
-    {
       "ticker": "sz001258",
       "name": "立新能源",
       "momentum_pct": -30.06872832775116,
       "signal_close_hfq": 8.14,
+      "price_basis": "hfq_not_executable",
+      "rank": 2766
+    },
+    {
+      "ticker": "sz002775",
+      "name": "文科股份",
+      "momentum_pct": -30.08708953857422,
+      "signal_close_hfq": 10.115,
       "price_basis": "hfq_not_executable",
       "rank": 2767
     },
@@ -22919,8 +22919,8 @@
     {
       "ticker": "sz002927",
       "name": "泰永长征",
-      "momentum_pct": -30.707022547721863,
-      "signal_close_hfq": 29.99,
+      "momentum_pct": -30.71964979171753,
+      "signal_close_hfq": 29.988,
       "price_basis": "hfq_not_executable",
       "rank": 2788
     },
@@ -23007,8 +23007,8 @@
     {
       "ticker": "sz002986",
       "name": "宇新股份",
-      "momentum_pct": -31.125828623771667,
-      "signal_close_hfq": 27.04,
+      "momentum_pct": -31.112921237945557,
+      "signal_close_hfq": 27.043,
       "price_basis": "hfq_not_executable",
       "rank": 2799
     },
@@ -23029,18 +23029,18 @@
       "rank": 2801
     },
     {
-      "ticker": "sz000017",
-      "name": "深中华A",
-      "momentum_pct": -31.2014102935791,
-      "signal_close_hfq": 16.017,
+      "ticker": "sz002772",
+      "name": "众兴菌业",
+      "momentum_pct": -31.200087070465088,
+      "signal_close_hfq": 18.953,
       "price_basis": "hfq_not_executable",
       "rank": 2802
     },
     {
-      "ticker": "sz002772",
-      "name": "众兴菌业",
-      "momentum_pct": -31.21597170829773,
-      "signal_close_hfq": 18.95,
+      "ticker": "sz000017",
+      "name": "深中华A",
+      "momentum_pct": -31.2014102935791,
+      "signal_close_hfq": 16.017,
       "price_basis": "hfq_not_executable",
       "rank": 2803
     },
@@ -23199,8 +23199,8 @@
     {
       "ticker": "sz002787",
       "name": "华源控股",
-      "momentum_pct": -31.890004873275757,
-      "signal_close_hfq": 33.19,
+      "momentum_pct": -31.886735558509827,
+      "signal_close_hfq": 33.195,
       "price_basis": "hfq_not_executable",
       "rank": 2823
     },
@@ -23221,18 +23221,18 @@
       "rank": 2825
     },
     {
-      "ticker": "sz002937",
-      "name": "兴瑞科技",
-      "momentum_pct": -32.018861174583435,
-      "signal_close_hfq": 31.72,
-      "price_basis": "hfq_not_executable",
-      "rank": 2826
-    },
-    {
       "ticker": "sz002132",
       "name": "恒星科技",
       "momentum_pct": -32.02010095119476,
       "signal_close_hfq": 16.91,
+      "price_basis": "hfq_not_executable",
+      "rank": 2826
+    },
+    {
+      "ticker": "sz002937",
+      "name": "兴瑞科技",
+      "momentum_pct": -32.02537298202515,
+      "signal_close_hfq": 31.719,
       "price_basis": "hfq_not_executable",
       "rank": 2827
     },
@@ -23463,8 +23463,8 @@
     {
       "ticker": "sz002824",
       "name": "和胜股份",
-      "momentum_pct": -32.915058732032776,
-      "signal_close_hfq": 34.75,
+      "momentum_pct": -32.920873165130615,
+      "signal_close_hfq": 34.749,
       "price_basis": "hfq_not_executable",
       "rank": 2856
     },
@@ -23599,8 +23599,8 @@
     {
       "ticker": "sz002957",
       "name": "科瑞技术",
-      "momentum_pct": -33.5475891828537,
-      "signal_close_hfq": 26.88,
+      "momentum_pct": -33.54427218437195,
+      "signal_close_hfq": 26.884,
       "price_basis": "hfq_not_executable",
       "rank": 2873
     },
@@ -23629,18 +23629,18 @@
       "rank": 2876
     },
     {
-      "ticker": "sh600226",
-      "name": "亨通股份",
-      "momentum_pct": -33.683475852012634,
-      "signal_close_hfq": 93.184,
+      "ticker": "sz002829",
+      "name": "星网宇达",
+      "momentum_pct": -33.67820680141449,
+      "signal_close_hfq": 32.564,
       "price_basis": "hfq_not_executable",
       "rank": 2877
     },
     {
-      "ticker": "sz002829",
-      "name": "星网宇达",
-      "momentum_pct": -33.686354756355286,
-      "signal_close_hfq": 32.56,
+      "ticker": "sh600226",
+      "name": "亨通股份",
+      "momentum_pct": -33.683475852012634,
+      "signal_close_hfq": 93.184,
       "price_basis": "hfq_not_executable",
       "rank": 2878
     },
@@ -23703,8 +23703,8 @@
     {
       "ticker": "sz002803",
       "name": "吉宏股份",
-      "momentum_pct": -34.1722697019577,
-      "signal_close_hfq": 42.11,
+      "momentum_pct": -34.16963815689087,
+      "signal_close_hfq": 42.113,
       "price_basis": "hfq_not_executable",
       "rank": 2886
     },
@@ -23847,8 +23847,8 @@
     {
       "ticker": "sz002973",
       "name": "侨银股份",
-      "momentum_pct": -35.3512704372406,
-      "signal_close_hfq": 8.65,
+      "momentum_pct": -35.34070551395416,
+      "signal_close_hfq": 8.654,
       "price_basis": "hfq_not_executable",
       "rank": 2904
     },
@@ -23911,8 +23911,8 @@
     {
       "ticker": "sz003002",
       "name": "壶化股份",
-      "momentum_pct": -35.78995764255524,
-      "signal_close_hfq": 13.94,
+      "momentum_pct": -35.794904828071594,
+      "signal_close_hfq": 13.937,
       "price_basis": "hfq_not_executable",
       "rank": 2912
     },
@@ -23983,8 +23983,8 @@
     {
       "ticker": "sz002842",
       "name": "翔鹭钨业",
-      "momentum_pct": -36.11901104450226,
-      "signal_close_hfq": 58.4,
+      "momentum_pct": -36.1186146736145,
+      "signal_close_hfq": 58.401,
       "price_basis": "hfq_not_executable",
       "rank": 2921
     },
@@ -24183,7 +24183,7 @@
     {
       "ticker": "sz002790",
       "name": "瑞尔特",
-      "momentum_pct": -37.86713182926178,
+      "momentum_pct": -37.862786650657654,
       "signal_close_hfq": 17.77,
       "price_basis": "hfq_not_executable",
       "rank": 2946
@@ -24215,7 +24215,7 @@
     {
       "ticker": "sz002902",
       "name": "铭普光磁",
-      "momentum_pct": -38.12486529350281,
+      "momentum_pct": -38.13150227069855,
       "signal_close_hfq": 28.84,
       "price_basis": "hfq_not_executable",
       "rank": 2950
@@ -24255,8 +24255,8 @@
     {
       "ticker": "sz002976",
       "name": "瑞玛精密",
-      "momentum_pct": -38.523489236831665,
-      "signal_close_hfq": 22.9,
+      "momentum_pct": -38.52575719356537,
+      "signal_close_hfq": 22.901,
       "price_basis": "hfq_not_executable",
       "rank": 2955
     },
@@ -24271,16 +24271,16 @@
     {
       "ticker": "sz002916",
       "name": "深南电路",
-      "momentum_pct": -38.647764921188354,
-      "signal_close_hfq": 541.82,
+      "momentum_pct": -38.648223876953125,
+      "signal_close_hfq": 541.819,
       "price_basis": "hfq_not_executable",
       "rank": 2957
     },
     {
       "ticker": "sz002859",
       "name": "洁美科技",
-      "momentum_pct": -38.78949284553528,
-      "signal_close_hfq": 160.8,
+      "momentum_pct": -38.78932297229767,
+      "signal_close_hfq": 160.798,
       "price_basis": "hfq_not_executable",
       "rank": 2958
     },
@@ -24311,8 +24311,8 @@
     {
       "ticker": "sz002837",
       "name": "英维克",
-      "momentum_pct": -39.08236622810364,
-      "signal_close_hfq": 510.77,
+      "momentum_pct": -39.081668853759766,
+      "signal_close_hfq": 510.774,
       "price_basis": "hfq_not_executable",
       "rank": 2962
     },
@@ -24335,8 +24335,8 @@
     {
       "ticker": "sz002796",
       "name": "世嘉科技",
-      "momentum_pct": -39.48749601840973,
-      "signal_close_hfq": 39.2,
+      "momentum_pct": -39.490583539009094,
+      "signal_close_hfq": 39.198,
       "price_basis": "hfq_not_executable",
       "rank": 2965
     },
@@ -24375,8 +24375,8 @@
     {
       "ticker": "sz002870",
       "name": "香山股份",
-      "momentum_pct": -40.003690123558044,
-      "signal_close_hfq": 32.53,
+      "momentum_pct": -40.006640553474426,
+      "signal_close_hfq": 32.526,
       "price_basis": "hfq_not_executable",
       "rank": 2970
     },
@@ -24479,8 +24479,8 @@
     {
       "ticker": "sz003018",
       "name": "金富科技",
-      "momentum_pct": -41.81545078754425,
-      "signal_close_hfq": 34.87,
+      "momentum_pct": -41.81572496891022,
+      "signal_close_hfq": 34.871,
       "price_basis": "hfq_not_executable",
       "rank": 2983
     },
@@ -24607,8 +24607,8 @@
     {
       "ticker": "sz003004",
       "name": "声迅股份",
-      "momentum_pct": -42.91553199291229,
-      "signal_close_hfq": 41.9,
+      "momentum_pct": -42.91611611843109,
+      "signal_close_hfq": 41.899,
       "price_basis": "hfq_not_executable",
       "rank": 2999
     },
@@ -24695,8 +24695,8 @@
     {
       "ticker": "sz002938",
       "name": "鹏鼎控股",
-      "momentum_pct": -44.00613307952881,
-      "signal_close_hfq": 54.79,
+      "momentum_pct": -44.00703012943268,
+      "signal_close_hfq": 54.788,
       "price_basis": "hfq_not_executable",
       "rank": 3010
     },
@@ -24719,8 +24719,8 @@
     {
       "ticker": "sz002980",
       "name": "华盛昌",
-      "momentum_pct": -44.392192363739014,
-      "signal_close_hfq": 101.69,
+      "momentum_pct": -44.39559578895569,
+      "signal_close_hfq": 101.686,
       "price_basis": "hfq_not_executable",
       "rank": 3013
     },
@@ -24767,8 +24767,8 @@
     {
       "ticker": "sz002851",
       "name": "麦格米特",
-      "momentum_pct": -45.92527747154236,
-      "signal_close_hfq": 154.14,
+      "momentum_pct": -45.92352211475372,
+      "signal_close_hfq": 154.145,
       "price_basis": "hfq_not_executable",
       "rank": 3019
     },
@@ -24783,8 +24783,8 @@
     {
       "ticker": "sz003036",
       "name": "泰坦股份",
-      "momentum_pct": -46.19523584842682,
-      "signal_close_hfq": 28.0,
+      "momentum_pct": -46.19818925857544,
+      "signal_close_hfq": 27.999,
       "price_basis": "hfq_not_executable",
       "rank": 3021
     },
