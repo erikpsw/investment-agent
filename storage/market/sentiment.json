@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T03:37:47.229041+00:00",
+  "generated_at": "2026-12-16T02:58:03.714546+00:00",
   "stale": false,
   "markets": [
     {
@@ -8,11 +8,11 @@
       "benchmark": {
         "ticker": "sh000300",
         "name": "沪深300",
-        "price": 3983.97,
-        "change_percent": -0.36
+        "price": 3987.69,
+        "change_percent": -0.09
       },
-      "score": 13.9,
-      "smoothed_score": 17.2,
+      "score": 12.9,
+      "smoothed_score": 16.1,
       "trend_filter": null,
       "regime": "extreme_fear",
       "label": "极度恐慌",
@@ -21,15 +21,16 @@
       "position_range": "75% - 90%",
       "action": "左侧分批建仓，逐步提高权益仓位",
       "delta_1d": -2.3,
-      "delta_1w": -7.9,
+      "delta_1w": -5.2,
       "resonance": {
         "signal": "bottom",
         "stage": "left_bottom",
-        "label": "左侧冰点共振（已触发 3 项）",
-        "trigger_count": 3,
+        "label": "左侧冰点共振（已触发 4 项）",
+        "trigger_count": 4,
         "triggers": [
-          "沪深300处于弱势超卖区（偏离MA120 -9.7% / RSI 43.4）",
-          "两市成交额处于近一年 1% 极低分位（地量特征）",
+          "沪深300处于弱势超卖区（偏离MA120 -9.4% / RSI 43.8）",
+          "两市成交额处于近一年 0% 极低分位（地量特征）",
+          "全市场上涨家数占比仅 21.6%，盘面情绪冰点",
           "全市场破净股占比达 15.8%，估值出清显著"
         ]
       },
@@ -38,41 +39,37 @@
           "key": "trend",
           "name": "指数趋势与动量",
           "weight": 0.15,
-          "score": 24.6,
-          "value": "-9.67%",
-          "detail": "偏离MA120(4410) -9.67% · 14日RSI 43.4"
+          "score": 25.2,
+          "value": "-9.43%",
+          "detail": "偏离MA120(4403) -9.43% · 14日RSI 43.8"
         },
         {
           "key": "turnover",
           "name": "两市成交额温度",
           "weight": 0.25,
-          "score": 0.8,
-          "value": "8390 亿",
-          "detail": "5日均额 1.43 万亿 · 近一年 1% 分位"
+          "score": 0.0,
+          "value": "6949 亿",
+          "detail": "5日均额 1.38 万亿 · 近一年 0% 分位"
         },
         {
           "key": "volatility",
           "name": "方向性实现波动率",
           "weight": 0.05,
-          "score": 42.4,
-          "value": "18.5%",
-          "detail": "沪深300 20日年化波动率 · 近一年 68% 分位（弱势区间计为恐慌压力）"
+          "score": 43.0,
+          "value": "18.4%",
+          "detail": "沪深300 20日年化波动率 · 近一年 67% 分位（弱势区间计为恐慌压力）"
         },
         {
           "key": "breadth",
           "name": "市场宽度与破净率",
           "weight": 0.1,
-          "score": 16.6,
-          "value": "上涨比 28.2%",
-          "detail": "沪深实时涨跌家数: 涨 1455 / 跌 3705 · 破净股占比 15.8%"
+          "score": 11.7,
+          "value": "上涨比 21.6%",
+          "detail": "沪深实时涨跌家数: 涨 1119 / 跌 4058 · 破净股占比 15.8%"
         }
       ],
       "sub_metrics": [],
       "history": [
-        {
-          "date": "2026-09-15",
-          "score": 17.4
-        },
         {
           "date": "2026-09-16",
           "score": 20.9
@@ -307,10 +304,14 @@
         },
         {
           "date": "2026-12-15",
-          "score": 13.9
+          "score": 15.2
+        },
+        {
+          "date": "2026-12-16",
+          "score": 12.9
         }
       ],
-      "as_of": "2026-12-15",
+      "as_of": "2026-12-16",
       "source": "东方财富 + AKShare 中证指数",
       "stale": false
     },
@@ -320,11 +321,11 @@
       "benchmark": {
         "ticker": "^HSI",
         "name": "恒生指数",
-        "price": 22078.3,
-        "change_percent": -1.14
+        "price": 21878.62,
+        "change_percent": -1.12
       },
-      "score": 39.4,
-      "smoothed_score": 39.8,
+      "score": 36.7,
+      "smoothed_score": 38.7,
       "trend_filter": null,
       "regime": "neutral",
       "label": "中性震荡",
@@ -332,17 +333,17 @@
       "position_max": 60,
       "position_range": "45% - 60%",
       "action": "维持均衡仓位，侧重行业与个股结构",
-      "delta_1d": -0.7,
-      "delta_1w": 1.8,
+      "delta_1d": -2.3,
+      "delta_1w": -2.2,
       "resonance": {
         "signal": "watch_bottom",
         "stage": "watch",
         "label": "底部观察（3 项指标偏冷，综合温度尚未进入恐慌区）",
         "trigger_count": 3,
         "triggers": [
-          "AH 股溢价指数达 137.23，H 股相对折价显著",
-          "恒生指数处于弱势超卖区（偏离MA120 -9.0% / RSI 36.3）",
-          "南向资金近 20 日逆势净流入 362 亿元"
+          "AH 股溢价指数达 136.85，H 股相对折价显著",
+          "恒生指数处于弱势超卖区（偏离MA120 -9.8% / RSI 33.7）",
+          "南向资金近 20 日逆势净流入 443 亿元"
         ]
       },
       "factors": [
@@ -350,49 +351,45 @@
           "key": "vhsi",
           "name": "方向性恒生波幅 (VHSI)",
           "weight": 0.2,
-          "score": 75.8,
-          "value": "18.40",
-          "detail": "港股恐慌指数 · 近一年 16% 分位（弱势区间计为恐慌压力）"
+          "score": 68.6,
+          "value": "19.13",
+          "detail": "港股恐慌指数 · 近一年 27% 分位（弱势区间计为恐慌压力）"
         },
         {
           "key": "ah_premium",
           "name": "恒生 AH 股溢价指数",
           "weight": 0.25,
-          "score": 24.3,
-          "value": "137.23",
-          "detail": "A股相对H股溢价 37.2% · 近一年 96% 分位"
+          "score": 25.4,
+          "value": "136.85",
+          "detail": "A股相对H股溢价 36.8% · 近一年 95% 分位"
         },
         {
           "key": "trend",
           "name": "恒指趋势与动量",
           "weight": 0.15,
-          "score": 21.8,
-          "value": "-8.97%",
-          "detail": "偏离MA120(24254) -8.97% · 14日RSI 36.3"
+          "score": 19.3,
+          "value": "-9.77%",
+          "detail": "偏离MA120(24247) -9.77% · 14日RSI 33.7"
         },
         {
           "key": "turnover",
           "name": "港股流动性活跃度",
           "weight": 0.1,
           "score": 72.0,
-          "value": "753 亿港元",
-          "detail": "5日均额 1599 亿港元 · 近一年 4% 分位（放量偏资金回流支撑，缩量易阴跌）"
+          "value": "650 亿港元",
+          "detail": "5日均额 1598 亿港元 · 近一年 4% 分位（放量偏资金回流支撑，缩量易阴跌）"
         },
         {
           "key": "southbound",
           "name": "南向资金 20 日净流入",
           "weight": 0.3,
-          "score": 25.5,
-          "value": "+362 亿",
-          "detail": "最近交易日 +50.7 亿人民币 · 逆势持续净流入偏支撑"
+          "score": 21.8,
+          "value": "+443 亿",
+          "detail": "最近交易日 +102.8 亿人民币 · 逆势持续净流入偏支撑"
         }
       ],
       "sub_metrics": [],
       "history": [
-        {
-          "date": "2026-09-21",
-          "score": 45.5
-        },
         {
           "date": "2026-09-22",
           "score": 42.7
@@ -627,10 +624,14 @@
         },
         {
           "date": "2026-12-15",
-          "score": 39.4
+          "score": 39.0
+        },
+        {
+          "date": "2026-12-16",
+          "score": 36.7
         }
       ],
-      "as_of": "2026-12-15",
+      "as_of": "2026-12-16",
       "source": "东方财富 (VHSI / AH溢价 / 港股通)",
       "stale": false
     },
@@ -640,15 +641,15 @@
       "benchmark": {
         "ticker": "^GSPC",
         "name": "标普500",
-        "price": 6984.58,
-        "change_percent": -1.15
+        "price": 6893.46,
+        "change_percent": -1.3
       },
-      "score": 23.0,
-      "smoothed_score": 27.6,
+      "score": 21.2,
+      "smoothed_score": 26.2,
       "trend_filter": {
         "regime": "bear",
         "label": "防守滤网（标普500 < MA200 7375）",
-        "ma200": 7374.58,
+        "ma200": 7374.64,
         "above_ma200": false
       },
       "regime": "fear",
@@ -657,16 +658,17 @@
       "position_max": 70,
       "position_range": "55% - 70%",
       "action": "跌破MA200偏弱，控制左侧加仓节奏",
-      "delta_1d": -7.0,
-      "delta_1w": -7.8,
+      "delta_1d": -5.0,
+      "delta_1w": -10.8,
       "resonance": {
         "signal": "bottom",
         "stage": "left_bottom",
-        "label": "左侧冰点共振（已触发 3 项）",
-        "trigger_count": 3,
+        "label": "左侧冰点共振（已触发 4 项）",
+        "trigger_count": 4,
         "triggers": [
-          "CNN 恐慌与贪婪指数跌至 23.9（极度恐慌区）",
+          "CNN 恐慌与贪婪指数跌至 22.1（极度恐慌区）",
           "VIX/VIX3M 比值达 0.98（期限结构逼近或进入倒挂）",
+          "VIX 恐慌指数飙升至 25.40",
           "标普500回落至 MA125 下方或 RSI 超卖"
         ]
       },
@@ -675,25 +677,25 @@
           "key": "cnn_fear_greed",
           "name": "CNN 恐慌与贪婪指数",
           "weight": 0.45,
-          "score": 23.9,
-          "value": "23.9",
+          "score": 22.1,
+          "value": "22.1",
           "detail": "官方评级: 极度恐慌 · 7 项华尔街情绪子指标合成"
         },
         {
           "key": "vix_term",
           "name": "VIX 期限结构与恐慌",
           "weight": 0.3,
-          "score": 27.0,
+          "score": 25.6,
           "value": "比值 0.98",
-          "detail": "VIX 24.61 / VIX3M 25.06（>=1.00 为期限倒挂）"
+          "detail": "VIX 25.40 / VIX3M 25.83（>=1.00 为期限倒挂）"
         },
         {
           "key": "trend",
           "name": "标普500 趋势与动量",
           "weight": 0.15,
-          "score": 17.2,
-          "value": "-7.56%",
-          "detail": "偏离MA125(7556) -7.56% · 14日RSI 34.0"
+          "score": 13.7,
+          "value": "-8.72%",
+          "detail": "偏离MA125(7552) -8.72% · 14日RSI 31.1"
         },
         {
           "key": "credit_spread",
@@ -708,58 +710,54 @@
         {
           "key": "market_momentum_sp500",
           "name": "标普500动量",
-          "score": 1.4,
+          "score": 1.2,
           "rating": "极度恐慌",
-          "value": 6984.58
+          "value": 6893.46
         },
         {
           "key": "stock_price_strength",
           "name": "52周新高新低",
-          "score": 33.8,
+          "score": 34.4,
           "rating": "恐慌",
-          "value": -6.97
+          "value": -6.95
         },
         {
           "key": "stock_price_breadth",
           "name": "成交量广度",
-          "score": 49.4,
-          "rating": "中性",
-          "value": 520.75
+          "score": 43.8,
+          "rating": "恐慌",
+          "value": 458.75
         },
         {
           "key": "put_call_options",
           "name": "期权 Put/Call",
-          "score": 19.2,
+          "score": 12.6,
           "rating": "极度恐慌",
-          "value": 0.86
+          "value": 0.89
         },
         {
           "key": "market_volatility_vix",
           "name": "VIX 波动率",
           "score": 50.0,
           "rating": "中性",
-          "value": 24.61
+          "value": 25.4
         },
         {
           "key": "junk_bond_demand",
           "name": "垃圾债需求",
-          "score": 5.4,
+          "score": 4.6,
           "rating": "极度恐慌",
-          "value": 1.31
+          "value": 1.32
         },
         {
           "key": "safe_haven_demand",
           "name": "股债避险需求",
-          "score": 8.4,
+          "score": 8.0,
           "rating": "极度恐慌",
-          "value": -7.79
+          "value": -8.3
         }
       ],
       "history": [
-        {
-          "date": "2026-09-22",
-          "score": 51.3
-        },
         {
           "date": "2026-09-23",
           "score": 47.4
@@ -994,10 +992,14 @@
         },
         {
           "date": "2026-12-14",
-          "score": 23.0
+          "score": 26.2
+        },
+        {
+          "date": "2026-12-15",
+          "score": 21.2
         }
       ],
-      "as_of": "2026-12-14",
+      "as_of": "2026-12-15",
       "source": "CNN Fear & Greed + CBOE VIX + Yahoo Finance",
       "stale": false
     }
