@@ -41,6 +41,21 @@ def is_market_open(market: str, moment: Optional[datetime] = None) -> bool:
     return (clock.hour, clock.minute) >= (9, 30) and (clock.hour, clock.minute) < (16, 0)
 
 
+def watchlist_session(market: str, now: datetime) -> str:
+    """Separate live prices from each completed morning or regular session."""
+    if is_market_open(market, now):
+        return "watch-live"
+    local = _local_time(market, now)
+    day = local.date()
+    if day.weekday() < 5 and (9, 30) <= (local.hour, local.minute) < (13, 0):
+        return f"watch-close-{day}-am"
+    if (local.hour, local.minute) < (9, 30):
+        day -= timedelta(days=1)
+    while day.weekday() >= 5:
+        day -= timedelta(days=1)
+    return f"watch-close-{day}-pm"
+
+
 @dataclass(frozen=True)
 class _CacheEntry:
     value: Dict[str, Any]
@@ -86,12 +101,16 @@ class SupabaseMarketCacheStore:
     def save(self, key: Tuple[str, str, str], value: Dict[str, Any], fetched_at: datetime) -> None:
         self.save_many([(key, value, fetched_at)])
 
-    def save_many(self, entries) -> None:
+    def save_many(self, entries):
         if time.monotonic() < self._retry_after:
             return
         try:
             rows = [{"cache_key": self._cache_key(key), "market": key[0], "ticker": key[1], "kind": key[2], "payload": value, "fetched_at": fetched_at.astimezone().isoformat() if fetched_at.tzinfo else fetched_at.isoformat()} for key, value, fetched_at in entries]
             if rows:
+                # A late response must not replace another instance's closing snapshot.
+                if rows[0]["kind"].startswith("watch-close-"):
+                    self.client.table(self.TABLE).upsert(rows, on_conflict="cache_key", ignore_duplicates=True).execute()
+                    return self.load([key for key, _, _ in entries])
                 self.client.table(self.TABLE).upsert(rows, on_conflict="cache_key").execute()
         except Exception:
             self._retry_after = time.monotonic() + 60
@@ -147,6 +166,10 @@ class MarketDataCache:
         age = local_now - fetched_at
         if age < timedelta(0):
             return None
+        if kind == "watch-live":
+            return dict(entry.value) if age <= self.quote_ttl and is_market_open(market, fetched_at) else None
+        if kind.startswith("watch-close-"):
+            return dict(entry.value) if kind == watchlist_session(market, timestamp) else None
         if kind != "quote":
             ttl = timedelta(minutes=5) if is_market_open(market, timestamp) else timedelta(hours=6)
             return dict(entry.value) if age <= ttl else None
@@ -195,6 +218,24 @@ class MarketDataCache:
                     if cached is not None:
                         results[key] = cached
         return results
+
+    def remember_watchlist(self, entries, kind: str, now: datetime):
+        """Return the same winning snapshot to concurrent readers, including the writer."""
+        rows = [(self._key(market, ticker, kind), dict(value), now) for market, ticker, value in entries]
+        closed = kind.startswith("watch-close-")
+        save_many = getattr(self._store, "save_many", None)
+        persisted = save_many(rows) if closed and save_many else {}
+        result = {}
+        with self._lock:
+            for key, value, timestamp in rows:
+                previous = self._entries.get(key)
+                if persisted and key in persisted:
+                    value, timestamp = persisted[key]
+                elif previous and (closed or previous.fetched_at > timestamp):
+                    value, timestamp = previous.value, previous.fetched_at
+                self._entries[key] = _CacheEntry(value=value, fetched_at=timestamp)
+                result[key[:2]] = value
+        return result
 
     def set_many(self, entries, kind: str, now: Optional[datetime] = None) -> None:
         fetched_at = now or datetime.now(timezone.utc)

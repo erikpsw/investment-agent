@@ -153,3 +153,41 @@ test("stock valuation uses TTM financials instead of mislabelled quote EPS and e
   await expect(page.getByText(/估值来源：Yahoo Finance.*行情来源：Sina/)).toBeVisible();
   await expect(page.getByRole("link", { name: "Yahoo Finance ↗", exact: true })).toHaveAttribute("href", "https://finance.yahoo.com/quote/VICR/");
 });
+
+test("watchlist ignores stale membership and older prices, labels clocks and hides empty metrics", async ({ page }) => {
+  await page.route("**/auth/profile", route => route.fulfill({ json: { sub: "test|clock" } }));
+  await page.route("**/auth/access-token*", route => route.fulfill({ json: { token: "test" } }));
+  await page.addInitScript(() => {
+    localStorage.setItem("watchlist:tree:test|clock", JSON.stringify({
+      cachedAt: Date.now(), groups: [{ id: "old", name: "旧名单", items: [], children: [] }],
+    }));
+  });
+  let calls = 0;
+  await page.route("**/api/watchlists**", route => {
+    const params = new URL(route.request().url()).searchParams;
+    expect(params.get("group_id")).not.toBe("old");
+    if (params.get("include_quotes") === "true") calls++;
+    const quote = calls === 2
+      ? { price: 171.2, timestamp: "2026-12-21T15:00:00+08:00" }
+      : { price: 127.89, timestamp: "2026-12-22T15:00:00+08:00" };
+    const items = [
+      { ticker: "TEST", market: "CN", research: { quote, returns: { "5d": 0 } } },
+      { ticker: "TEST2", market: "US", research: { quote: { price: 10, fetched_at: "2026-12-23T04:48:00Z" } } },
+    ];
+    return route.fulfill({ json: { result: { groups: [{ id: "fresh", name: "当前", items, children: [] }] } } });
+  });
+  await page.goto("/watchlist");
+  const table = page.getByRole("table");
+  const refresh = page.getByRole("button", { name: "刷新本组报价" });
+  for (let i = 1; i <= 3; i++) {
+    if (i > 1) await refresh.click();
+    await expect.poll(() => calls).toBe(i);
+    await expect(refresh).toBeEnabled();
+    await expect(table.locator("tbody tr")).toHaveCount(2);
+    await expect(table).toContainText("127.89");
+    await expect(table).toContainText("2026-12-22 15:00:00");
+    await expect(table).toContainText("抓取时间 2026-12-23 12:48:00");
+    await expect(table).toContainText("0.00%");
+    await expect(table.locator("thead")).not.toContainText(/10日|20日|60日|量比|换手/);
+  }
+});

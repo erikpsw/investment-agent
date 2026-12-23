@@ -191,17 +191,16 @@ test("sector view shows short and medium return windows", async () => {
   assert.match(sectors, /change_60d/);
 });
 
-test("watchlist restores a user-scoped tree snapshot before revalidating the server", async () => {
+test("watchlist restores only the account selection after getting current server membership", async () => {
   const page = await readFile(
     new URL("../src/app/watchlist/page.tsx", import.meta.url),
     "utf8",
   );
 
-  assert.match(page, /WATCHLIST_TREE_CACHE_TTL_MS/);
-  assert.match(page, /watchlist:tree:/);
-  assert.match(page, /readTreeCache\(user\.sub\)/);
-  assert.match(page, /writeTreeCache\(user\.sub, nextGroups\)/);
-  assert.match(page, /localStorage\.removeItem/);
+  assert.doesNotMatch(page, /readTreeCache|writeTreeCache/);
+  assert.match(page, /watchlist:selected:/);
+  assert.match(page, /AccountWatchlist key=\{user.sub\}/);
+  assert.match(page, /version !== loadVersion.current/);
 });
 
 test("settings links resolve to a real account settings page", async () => {

@@ -277,3 +277,25 @@ def test_detail_sources_are_queried_concurrently() -> None:
     assert result["errors"] == []
     assert result["quote"]["price"] == 11
     assert len(result["history"]) == 2
+
+
+def test_watchlist_preserves_provider_clock_and_cached_metrics_without_replacing_price():
+    from investment.data.research_snapshot import RESEARCH_CACHE_KIND
+    class Fetcher:
+        def get_quotes(self, items):
+            return {"TEST": {"price": 12, "timestamp": "2026-09-11T15:00:00+08:00",
+                             "timestamp_status": "provider" if items[0]["market"] == "CN" else "unverified_timezone",
+                             "fetched_at": "2026-09-11T07:02:00Z"}}
+    cache = MarketDataCache()
+    cache.set("CN", "TEST", RESEARCH_CACHE_KIND, {"quote": {"price": 99}, "returns": {"5d": 0},
+                                                 "technical": {"volume_ratio_20d": 1.2}})
+    service = ResearchSnapshotService(fetcher=Fetcher(), market_cache=cache)
+    items = [{"ticker": "TEST", "market": market} for market in ("CN", "US")]
+    first = service.enrich_quotes(items)
+    assert service.enrich_quotes(items) == first
+    cn, us = [item["research"] for item in first]
+    assert cn["quote"]["price"] == 12
+    assert cn["quote"]["timestamp"] == "2026-09-11T15:00:00+08:00"
+    assert cn["returns"]["5d"] == 0 and cn["technical"]["volume_ratio_20d"] == 1.2
+    assert us["quote"]["timestamp"] is None and us["quote"]["fetched_at"] == "2026-09-11T07:02:00Z"
+    assert "returns" not in us

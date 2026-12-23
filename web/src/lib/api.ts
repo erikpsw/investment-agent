@@ -472,6 +472,7 @@ export interface SecurityResearch {
     day_change_percent?: number | null;
     five_day_change_percent?: number | null;
     five_day_asof?: string | null;
+    timestamp?: string | null;
     fetched_at?: string | null;
     volume?: number | null;
     turnover_rate?: number | null;
@@ -942,7 +943,7 @@ class ApiClient {
     if (groupId) params.set("group_id", groupId);
     return this.fetch<{ status: string; result: WatchlistResult }>(
       `/api/watchlists?${params}`,
-      undefined,
+      { cache: "no-store" },
       true,
     );
   }

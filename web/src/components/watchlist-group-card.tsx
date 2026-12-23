@@ -40,6 +40,13 @@ import {
   type WatchlistItem,
 } from "@/lib/api";
 
+function quoteTime(quote?: SecurityResearch["quote"]) {
+  const value = quote?.timestamp || quote?.fetched_at;
+  if (!value || !Number.isFinite(Date.parse(value))) return "--";
+  const formatted = new Date(value).toLocaleString("sv-SE", { timeZone: "Asia/Shanghai" });
+  return `${quote?.timestamp ? "" : "抓取时间 "}${formatted}`;
+}
+
 function price(value?: number | null) {
   return value == null || Number.isNaN(value)
     ? "--"
@@ -167,6 +174,10 @@ export function WatchlistGroupCard({
     const compared = typeof first === "number" && typeof second === "number" ? first - second : String(first).localeCompare(String(second), "zh-CN");
     return sort.descending ? -compared : compared;
   });
+  const periods = new Set((["5d", "10d", "20d", "60d"] as const).filter(period =>
+    sortedItems.some(item => Number.isFinite(item.research?.returns?.[period]))));
+  const hasTurnover = sortedItems.some(item => Number.isFinite(item.research?.quote?.turnover_rate));
+  const hasRatio = sortedItems.some(item => Number.isFinite(item.research?.technical?.volume_ratio_20d));
   const sortHeader = (label: string, key: WatchlistSortKey) => <TableHead aria-sort={sort.key === key ? sort.descending ? "descending" : "ascending" : "none"}><button type="button" onClick={() => setSort(current => ({ key, descending: current.key === key ? !current.descending : key !== "ticker" && key !== "market" }))} aria-label={`按${label}排序`}>{label}{sort.key === key ? sort.descending ? " ↓" : " ↑" : ""}</button></TableHead>;
   const [activeItem, setActiveItem] = useState<WatchlistItem | null>(null);
   const [actionError, setActionError] = useState("");
@@ -341,7 +352,7 @@ export function WatchlistGroupCard({
           <div>
           <div className="space-y-2 lg:hidden" data-testid="mobile-watchlist-stocks">
             {sortedItems.map(item => <button key={`${item.market}:${item.ticker}`} type="button" className="flex min-h-24 w-full items-center justify-between gap-3 rounded-xl border p-4 text-left active:bg-muted" aria-label={`${item.ticker} 走势与关键数据`} onClick={() => setActiveItem(item)}>
-              <span className="min-w-0 flex-1"><span className="block truncate text-base font-semibold">{item.name || item.ticker}</span><span className="mt-1 block text-xs text-muted-foreground">{item.ticker} · {item.market}</span>{item.notes && <span className="mt-1 block truncate text-xs text-muted-foreground">{item.notes}</span>}</span>
+              <span className="min-w-0 flex-1"><span className="block truncate text-base font-semibold">{item.name || item.ticker}</span><span className="mt-1 block text-xs text-muted-foreground">{item.ticker} · {item.market}</span>{(item.research?.quote?.timestamp || item.research?.quote?.fetched_at) && <span className="block text-xs text-muted-foreground">{quoteTime(item.research.quote)} 北京时间</span>}{item.notes && <span className="mt-1 block truncate text-xs text-muted-foreground">{item.notes}</span>}</span>
               <span className="shrink-0 text-right"><span className="block text-lg font-semibold tabular-nums">{price(item.research?.quote?.price)}</span><span className="mt-1 block"><PercentValue value={item.research?.quote?.day_change_percent} /></span></span>
             </button>)}
           </div>
@@ -353,14 +364,14 @@ export function WatchlistGroupCard({
                   {sortHeader("市场", "market")}
                   {sortHeader("现价", "price")}
                   {sortHeader("今日", "day")}
-                  {sortHeader("5日", "5d")}
-                  {sortHeader("10日", "10d")}
-                  {sortHeader("20日", "20d")}
-                  {sortHeader("60日", "60d")}
+                  {periods.has("5d") && sortHeader("5日", "5d")}
+                  {periods.has("10d") && sortHeader("10日", "10d")}
+                  {periods.has("20d") && sortHeader("20日", "20d")}
+                  {periods.has("60d") && sortHeader("60日", "60d")}
                   {sortHeader("成交量", "volume")}
-                  <TableHead>报价时间</TableHead>
-                  <TableHead>换手</TableHead>
-                  <TableHead>量比</TableHead>
+                  <TableHead>报价时间（北京时间）</TableHead>
+                  {hasTurnover && <TableHead>换手</TableHead>}
+                  {hasRatio && <TableHead>量比</TableHead>}
                   <TableHead className="min-w-40">备注</TableHead>
                   <TableHead className="w-28 text-right">操作</TableHead>
                 </TableRow>
@@ -399,26 +410,14 @@ export function WatchlistGroupCard({
                           value={research?.quote?.day_change_percent}
                         />
                       </TableCell>
-                      <TableCell>
-                        <PercentValue value={research?.returns?.["5d"]} />
-                      </TableCell>
-                      <TableCell>
-                        <PercentValue value={research?.returns?.["10d"]} />
-                      </TableCell>
-                      <TableCell>
-                        <PercentValue value={research?.returns?.["20d"]} />
-                      </TableCell>
-                      <TableCell>
-                        <PercentValue value={research?.returns?.["60d"]} />
-                      </TableCell>
+                      {periods.has("5d") && <TableCell><PercentValue value={research?.returns?.["5d"]} /></TableCell>}
+                      {periods.has("10d") && <TableCell><PercentValue value={research?.returns?.["10d"]} /></TableCell>}
+                      {periods.has("20d") && <TableCell><PercentValue value={research?.returns?.["20d"]} /></TableCell>}
+                      {periods.has("60d") && <TableCell><PercentValue value={research?.returns?.["60d"]} /></TableCell>}
                       <TableCell>{price(research?.quote?.volume)}</TableCell>
-                      <TableCell>{research?.quote?.fetched_at ? new Date(research.quote.fetched_at).toLocaleTimeString("zh-CN") : "--"}</TableCell>
-                      <TableCell className="tabular-nums">
-                        {percent(research?.quote?.turnover_rate)}
-                      </TableCell>
-                      <TableCell className="tabular-nums">
-                        {number(research?.technical?.volume_ratio_20d)}
-                      </TableCell>
+                      <TableCell>{quoteTime(research?.quote)}</TableCell>
+                      {hasTurnover && <TableCell className="tabular-nums">{percent(research?.quote?.turnover_rate)}</TableCell>}
+                      {hasRatio && <TableCell className="tabular-nums">{number(research?.technical?.volume_ratio_20d)}</TableCell>}
                       <TableCell onClick={(event) => event.stopPropagation()}>
                         <Input
                           key={`${group.id}:${item.ticker}:${item.notes}`}

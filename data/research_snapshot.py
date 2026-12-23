@@ -11,7 +11,7 @@ from typing import Any, Callable, Dict, List, Optional
 import pandas as pd
 
 from investment.data.news_fetcher import get_stock_news
-from investment.data.market_cache import MarketDataCache, get_market_data_cache
+from investment.data.market_cache import MarketDataCache, get_market_data_cache, watchlist_session
 from investment.data.stock_fetcher import StockFetcher
 
 
@@ -171,7 +171,8 @@ class ResearchSnapshotService:
                 "day_change_percent": _rounded(quote.get("change_percent")),
                 "volume": _rounded(quote.get("volume")),
                 "turnover_rate": _rounded(quote.get("turnover_rate")),
-                "fetched_at": datetime.now(timezone.utc).isoformat(),
+                "timestamp": quote.get("timestamp") if quote.get("timestamp_status") == "provider" else None,
+                "fetched_at": quote.get("fetched_at"),
             },
             "history": None,
             "errors": [f"quote: {str(quote['error'])[:160]}"] if quote.get("error") else [],
@@ -181,41 +182,48 @@ class ResearchSnapshotService:
         """Attach quote-only research without fetching history or news."""
         if not items:
             return []
-        quotes: Dict[str, Dict[str, Any]] = {}
-        missing: List[Dict[str, Any]] = []
-        cached_quotes = self.market_cache.get_many(
-            [(str(item.get("market") or ""), str(item.get("ticker") or "")) for item in items],
-            "quote",
-        )
+        now = datetime.now(timezone.utc)
+        by_market = {}
+        quotes = {}
         for item in items:
-            ticker = str(item.get("ticker") or "")
-            market = str(item.get("market") or "")
-            cached = cached_quotes.get((market.upper(), ticker.upper()))
-            if cached is None:
-                missing.append(item)
-            else:
-                quotes[ticker] = cached
-        if missing:
-            try:
+            market = item["market"].upper()
+            by_market.setdefault(market, {})[item["ticker"].upper()] = item
+        for market, symbols in by_market.items():
+            kind = watchlist_session(market, now)
+            quotes.update(self.market_cache.get_many([(market, symbol) for symbol in symbols], kind, now))
+            missing = [item for symbol, item in symbols.items() if (market, symbol) not in quotes]
+            if not missing:
+                continue
+            if hasattr(self.fetcher, "get_quotes"):
                 fetched = self.fetcher.get_quotes(missing)
-            except AttributeError:
+            else:
                 with ThreadPoolExecutor(max_workers=min(6, len(missing))) as executor:
                     fetched = dict(executor.map(
-                        lambda item: (str(item.get("ticker") or ""), self.fetcher.get_quote(str(item.get("ticker") or ""))),
-                        missing,
+                        lambda item: (item["ticker"], self.fetcher.get_quote(item["ticker"])), missing,
                     ))
-            cache_entries = []
+            entries = []
             for item in missing:
-                ticker = str(item.get("ticker") or "")
-                quote = dict(fetched.get(ticker) or {"ticker": ticker, "error": "Quote unavailable"})
-                quotes[ticker] = quote
-                if not quote.get("error"):
-                    cache_entries.append((str(item.get("market") or ""), ticker, quote))
-            self.market_cache.set_many(cache_entries, "quote")
-        return [
-            {**item, "research": self._quote_research(quotes.get(str(item.get("ticker") or ""), {}), str(item.get("market") or ""))}
-            for item in items
-        ]
+                ticker = item["ticker"]
+                quote = dict(fetched.get(ticker) or {"error": "Quote unavailable"})
+                quote.setdefault("fetched_at", datetime.now(timezone.utc).isoformat())
+                quotes[market, ticker.upper()] = quote
+                if not quote.get("error") and _number(quote.get("price")) is not None:
+                    entries.append((market, ticker, quote))
+            if entries:
+                quotes.update(self.market_cache.remember_watchlist(entries, kind, now))
+
+        # Reuse available daily metrics without requesting news/history for every row.
+        snapshots = self.market_cache.get_many(quotes.keys(), RESEARCH_CACHE_KIND, now)
+        result = []
+        for item in items:
+            key = (item["market"].upper(), item["ticker"].upper())
+            research = self._quote_research(quotes[key], key[0])
+            snapshot = snapshots.get(key)
+            if snapshot:
+                research["returns"] = snapshot.get("returns")
+                research["technical"] = snapshot.get("technical")
+            result.append({**item, "research": research})
+        return result
 
     def snapshot(
         self,

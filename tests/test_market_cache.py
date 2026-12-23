@@ -117,3 +117,34 @@ def test_old_quote_unit_cache_is_not_reused():
             pass
     cache = MarketDataCache(store=LegacyStore())
     assert cache.get("CN", "sh600519", "quote", datetime(2026, 9, 11, 21, 0)) is None
+
+
+def test_watchlist_session_boundaries_and_weekend():
+    from investment.data.market_cache import watchlist_session
+    def kind(market, hour, minute, day=11):
+        return watchlist_session(market, datetime(2026, 9, day, hour, minute))
+    assert kind("HK", 11, 53) == "watch-live"
+    assert kind("CN", 11, 53) == kind("CN", 12, 48) != kind("CN", 11, 29)
+    assert kind("HK", 12, 48) != kind("HK", 13, 0)
+    assert kind("CN", 12, 48) != kind("CN", 15, 1)
+    assert kind("US", 16, 0) == kind("US", 11, 0, 12) == kind("US", 9, 29, 14)
+    assert kind("US", 16, 0) != kind("US", 15, 59)
+
+
+def test_watchlist_racing_close_writers_use_first_persisted_value():
+    class Store:
+        rows = {}
+        def save_many(self, entries):
+            for key, value, stamp in entries:
+                self.rows.setdefault(key, (value, stamp))
+            return self.rows
+        def load(self, keys):
+            return {key: self.rows[key] for key in keys if key in self.rows}
+
+    store = Store()
+    now = datetime(2026, 9, 11, 16, 1)
+    kind = "watch-close-2026-09-11-pm"
+    for price in (127.89, 171.2):
+        result = MarketDataCache(store=store).remember_watchlist([("US", "CBRS", {"price": price})], kind, now)
+        assert result["US", "CBRS"]["price"] == 127.89
+    assert MarketDataCache(store=store).get("US", "CBRS", kind, now)["price"] == 127.89

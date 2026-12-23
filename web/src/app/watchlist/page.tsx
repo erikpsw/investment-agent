@@ -2,7 +2,7 @@
 
 import { useUser } from "@auth0/nextjs-auth0";
 import Link from "next/link";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   ChevronDown,
   ChevronRight,
@@ -41,50 +41,6 @@ type SidebarNode = {
   depth?: number;
 };
 const MARKET_ROOTS = ["A股", "港股", "美股", "其他"] as const;
-const WATCHLIST_TREE_CACHE_TTL_MS = 12 * 60 * 60 * 1000;
-
-type WatchlistTreeCache = {
-  cachedAt: number;
-  groups: WatchlistGroup[];
-};
-
-function treeCacheKey(userSub: string) {
-  return `watchlist:tree:${userSub}`;
-}
-
-function readTreeCache(userSub: string): WatchlistGroup[] | null {
-  try {
-    const key = treeCacheKey(userSub);
-    const raw = window.localStorage.getItem(key);
-    if (!raw) return null;
-    const cached = JSON.parse(raw) as WatchlistTreeCache;
-    if (
-      !Array.isArray(cached.groups) ||
-      typeof cached.cachedAt !== "number" ||
-      Date.now() - cached.cachedAt > WATCHLIST_TREE_CACHE_TTL_MS
-    ) {
-      window.localStorage.removeItem(key);
-      return null;
-    }
-    return cached.groups;
-  } catch {
-    return null;
-  }
-}
-
-function writeTreeCache(userSub: string, groups: WatchlistGroup[]) {
-  try {
-    window.localStorage.setItem(
-      treeCacheKey(userSub),
-      JSON.stringify({
-        cachedAt: Date.now(),
-        groups,
-      } satisfies WatchlistTreeCache),
-    );
-  } catch {
-    // Local storage can be unavailable in privacy-restricted browsing contexts.
-  }
-}
 
 function flatten(
   groups: WatchlistGroup[],
@@ -149,128 +105,6 @@ function researchKey(item: Pick<WatchlistItem, "market" | "ticker">) {
 
 export default function WatchlistPage() {
   const { user, isLoading: authLoading } = useUser();
-  const [groups, setGroups] = useState<WatchlistGroup[]>([]);
-  const [selectedId, setSelectedId] = useState("");
-  const [expanded, setExpanded] = useState<Set<string>>(new Set());
-  const [researchByTicker, setResearchByTicker] = useState<
-    Record<string, SecurityResearch>
-  >({});
-  const [busy, setBusy] = useState(false);
-  const [message, setMessage] = useState("");
-  const [pickerOpen, setPickerOpen] = useState(false);
-  const [groupQuery, setGroupQuery] = useState("");
-  const [marketFilter, setMarketFilter] = useState<string>("全部");
-  const [quoteLoading, setQuoteLoading] = useState(false);
-  const [quoteMs, setQuoteMs] = useState<number | null>(null);
-  const [treeMs, setTreeMs] = useState<number | null>(null);
-  const [treeLoading, setTreeLoading] = useState(true);
-  const [revision, setRevision] = useState(0);
-  const applyGroups = useCallback((nextGroups: WatchlistGroup[]) => {
-    const nodes = flatten(nextGroups);
-    const tree = marketTree(nextGroups);
-    setGroups(nextGroups);
-    const ids = nodes.map((group) => group.id);
-    setExpanded(current => current.size ? current : new Set(tree.slice(0, 1).map(node => node.id)));
-    setSelectedId((current) =>
-      ids.includes(current) ? current : ids[0] || "",
-    );
-  }, []);
-  const load = useCallback(async (refreshQuotes = false) => {
-    const started = performance.now();
-    const response = await api.getWatchlists(undefined, false, false);
-    setTreeMs(Math.round(performance.now() - started));
-    setTreeLoading(false);
-    if (refreshQuotes) setRevision(value => value + 1);
-    const nextGroups = response.result.groups;
-    applyGroups(nextGroups);
-    if (user?.sub) writeTreeCache(user.sub, nextGroups);
-  }, [applyGroups, user?.sub]);
-  useEffect(() => {
-    if (!authLoading && user) {
-      const cachedGroups = readTreeCache(user.sub);
-      if (cachedGroups) {
-        applyGroups(cachedGroups);
-        try {
-          const lastGroup = window.localStorage.getItem(`watchlist:selected:${user.sub}`);
-          if (lastGroup && flatten(cachedGroups).some(group => group.id === lastGroup)) setSelectedId(lastGroup);
-        } catch { /* Local preferences are optional. */ }
-      }
-      void load().catch((error) =>
-        { setTreeLoading(false); setMessage(error instanceof Error ? error.message : "加载自选股失败"); },
-      );
-    }
-  }, [applyGroups, authLoading, load, user]);
-  const nodes = useMemo(() => flatten(groups), [groups]);
-  const tree = useMemo(() => marketTree(groups), [groups]);
-  const visibleNodes = useMemo(
-    () => flattenVisible(tree, expanded),
-    [tree, expanded],
-  );
-  const selected = nodes.find((group) => group.id === selectedId);
-  useEffect(() => {
-    if (!selectedId || !user) return;
-    let cancelled = false;
-    let running = false;
-    const refresh = async () => {
-      if (cancelled || running || document.hidden) return;
-      running = true;
-      const started = performance.now();
-      setQuoteLoading(true);
-      try {
-        const response = await api.getWatchlists(selectedId, false, true);
-        if (cancelled) return;
-        setResearchByTicker(current => ({ ...current, ...Object.fromEntries(
-          (response.result.groups[0]?.items || []).map(item => [researchKey(item), item.research || {}]),
-        ) }));
-        setQuoteMs(Math.round(performance.now() - started));
-      } catch (error) {
-        if (!cancelled) setMessage(error instanceof Error ? error.message : "更新报价失败");
-      } finally {
-        running = false;
-        if (!cancelled) setQuoteLoading(false);
-      }
-    };
-    void refresh();
-    const timer = window.setInterval(() => void refresh(), 60_000);
-    const onVisible = () => { if (!document.hidden) void refresh(); };
-    document.addEventListener("visibilitychange", onVisible);
-    return () => {
-      cancelled = true;
-      window.clearInterval(timer);
-      document.removeEventListener("visibilitychange", onVisible);
-    };
-  }, [selectedId, revision, user]);
-  const filteredGroups = nodes.filter(group =>
-    (marketFilter === "全部" || groupMarket(group) === marketFilter) && group.name.toLowerCase().includes(groupQuery.trim().toLowerCase()),
-  );
-  const chooseGroup = (id: string) => {
-    setSelectedId(id); setPickerOpen(false);
-    if (user?.sub) { try { window.localStorage.setItem(`watchlist:selected:${user.sub}`, id); } catch { /* Optional preference. */ } }
-  };
-  const addGroup = async (parentId?: string) => {
-    setBusy(true);
-    try {
-      const id = crypto.randomUUID();
-      await api.createWatchlistGroup({
-        id,
-        name: parentId ? "新子分组" : "新分组",
-        parent_id: parentId || null,
-      });
-      await load(true);
-      setSelectedId(id);
-    } catch (error) {
-      setMessage(error instanceof Error ? error.message : "创建分组失败");
-    } finally {
-      setBusy(false);
-    }
-  };
-  const toggle = (id: string) =>
-    setExpanded((current) => {
-      const next = new Set(current);
-      if (next.has(id)) next.delete(id);
-      else next.add(id);
-      return next;
-    });
   if (authLoading)
     return (
       <div className="flex min-h-screen flex-col">
@@ -309,11 +143,146 @@ export default function WatchlistPage() {
         </main>
       </div>
     );
+  return <AccountWatchlist key={user.sub} userSub={user.sub} />;
+}
+
+function AccountWatchlist({ userSub }: { userSub: string }) {
+  const loadVersion = useRef(0);
+  const [groups, setGroups] = useState<WatchlistGroup[]>([]);
+  const [selectedId, setSelectedId] = useState("");
+  const [expanded, setExpanded] = useState<Set<string>>(new Set());
+  const [quotes, setQuotes] = useState<{ groupId: string; data: Record<string, SecurityResearch> }>({ groupId: "", data: {} });
+  const [busy, setBusy] = useState(false);
+  const [message, setMessage] = useState("");
+  const [pickerOpen, setPickerOpen] = useState(false);
+  const [groupQuery, setGroupQuery] = useState("");
+  const [marketFilter, setMarketFilter] = useState<string>("全部");
+  const [quoteLoading, setQuoteLoading] = useState(false);
+  const [quoteMs, setQuoteMs] = useState<number | null>(null);
+  const [treeMs, setTreeMs] = useState<number | null>(null);
+  const [treeLoading, setTreeLoading] = useState(true);
+  const [revision, setRevision] = useState(0);
+  const applyGroups = useCallback((nextGroups: WatchlistGroup[]) => {
+    const nodes = flatten(nextGroups);
+    const tree = marketTree(nextGroups);
+    setGroups(nextGroups);
+    const ids = nodes.map((group) => group.id);
+    setExpanded(current => current.size ? current : new Set(tree.slice(0, 1).map(node => node.id)));
+    setSelectedId((current) =>
+      ids.includes(current) ? current : ids[0] || "",
+    );
+  }, []);
+  const load = useCallback(async (refreshQuotes = false) => {
+    const version = ++loadVersion.current;
+    const started = performance.now();
+    const response = await api.getWatchlists(undefined, false, false);
+    if (version !== loadVersion.current) return;
+    setTreeMs(Math.round(performance.now() - started));
+    setTreeLoading(false);
+    if (refreshQuotes) setRevision(value => value + 1);
+    const nextGroups = response.result.groups;
+    applyGroups(nextGroups);
+    if (!refreshQuotes) {
+      try {
+        const lastGroup = window.localStorage.getItem(`watchlist:selected:${userSub}`);
+        if (lastGroup && flatten(nextGroups).some(group => group.id === lastGroup)) setSelectedId(lastGroup);
+      } catch { /* Optional preference. */ }
+    }
+  }, [applyGroups, userSub]);
+  useEffect(() => {
+    void load().catch((error) => {
+      setTreeLoading(false);
+      setMessage(error instanceof Error ? error.message : "加载自选股失败");
+    });
+    return () => { loadVersion.current++; };
+  }, [load]);
+  const nodes = useMemo(() => flatten(groups), [groups]);
+  const tree = useMemo(() => marketTree(groups), [groups]);
+  const visibleNodes = useMemo(
+    () => flattenVisible(tree, expanded),
+    [tree, expanded],
+  );
+  const selected = nodes.find((group) => group.id === selectedId);
+  useEffect(() => {
+    if (!selectedId) return;
+    let cancelled = false;
+    let running = false;
+    const refresh = async () => {
+      if (cancelled || running || document.hidden) return;
+      running = true;
+      const started = performance.now();
+      setQuoteLoading(true);
+      try {
+        const response = await api.getWatchlists(selectedId, false, true);
+        if (cancelled) return;
+        const group = response.result.groups.find(group => group.id === selectedId);
+        if (!group) throw new Error("未收到当前分组报价");
+        setQuotes(current => {
+          const data: Record<string, SecurityResearch> = {};
+          for (const item of group.items) {
+            const key = researchKey(item);
+            const previous = current.groupId === selectedId ? current.data[key] : undefined;
+            const before = previous?.quote?.timestamp;
+            const after = item.research?.quote?.timestamp;
+            data[key] = previous && before && after && Date.parse(before) > Date.parse(after)
+              ? previous : item.research || {};
+          }
+          return { groupId: selectedId, data };
+        });
+        setQuoteMs(Math.round(performance.now() - started));
+      } catch (error) {
+        if (!cancelled) setMessage(error instanceof Error ? error.message : "更新报价失败");
+      } finally {
+        running = false;
+        if (!cancelled) setQuoteLoading(false);
+      }
+    };
+    void refresh();
+    const timer = window.setInterval(() => void refresh(), 60_000);
+    const onVisible = () => { if (!document.hidden) void refresh(); };
+    document.addEventListener("visibilitychange", onVisible);
+    return () => {
+      cancelled = true;
+      window.clearInterval(timer);
+      document.removeEventListener("visibilitychange", onVisible);
+    };
+  }, [selectedId, revision]);
+  const filteredGroups = nodes.filter(group =>
+    (marketFilter === "全部" || groupMarket(group) === marketFilter) && group.name.toLowerCase().includes(groupQuery.trim().toLowerCase()),
+  );
+  const chooseGroup = (id: string) => {
+    setSelectedId(id); setPickerOpen(false);
+    if (userSub) { try { window.localStorage.setItem(`watchlist:selected:${userSub}`, id); } catch { /* Optional preference. */ } }
+  };
+  const addGroup = async (parentId?: string) => {
+    setBusy(true);
+    try {
+      const id = crypto.randomUUID();
+      await api.createWatchlistGroup({
+        id,
+        name: parentId ? "新子分组" : "新分组",
+        parent_id: parentId || null,
+      });
+      await load(true);
+      setSelectedId(id);
+    } catch (error) {
+      setMessage(error instanceof Error ? error.message : "创建分组失败");
+    } finally {
+      setBusy(false);
+    }
+  };
+  const toggle = (id: string) =>
+    setExpanded((current) => {
+      const next = new Set(current);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
   return (
     <div className="flex min-h-screen flex-col">
       <Header />
-      <main className="flex-1 p-4 sm:p-6">
-        {user?.sub&&<div className="mb-4"><SecurityScoreMonitor key={user.sub} userSub={user.sub} securities={securitiesFrom(flatten(groups).flatMap(group=>group.items||[]))}/></div>}
+      <main className="flex-1 p-4 sm:p-6 max-lg:flex max-lg:flex-col">
+        {userSub&&<div className="mb-4 max-lg:order-last max-lg:mt-4"><SecurityScoreMonitor key={userSub} userSub={userSub} securities={securitiesFrom(flatten(groups).flatMap(group=>group.items||[]))}/></div>}
         <div className="mb-6 flex flex-wrap items-start justify-between gap-4">
           <div>
             <h1 className="text-2xl sm:text-3xl font-bold tracking-tight">自选股</h1>
@@ -428,7 +397,8 @@ export default function WatchlistPage() {
               <WatchlistGroupCard
                 group={selected}
                 groups={nodes}
-                researchByTicker={researchByTicker}
+                key={selectedId}
+                researchByTicker={quotes.groupId === selectedId ? quotes.data : {}}
                 onReload={() => load(true)}
                 onAddChild={(parentId) => void addGroup(parentId)}
               />

@@ -175,7 +175,8 @@ class CachedWatchlistStore:
 @lru_cache(maxsize=1)
 def get_watchlist_store() -> WatchlistStore:
     service_key = os.getenv("SUPABASE_SERVICE_KEY") or os.getenv("SUPABASE_SERVICE_ROLE_KEY") or ""
-    return CachedWatchlistStore(SupabaseWatchlistStore(
+    # Other serverless instances can change the document between reads.
+    return SupabaseWatchlistStore(
         url=os.getenv("SUPABASE_URL", ""),
         service_key=service_key,
-    ))
+    )
