@@ -41,7 +41,15 @@ def test_admin_can_only_dispatch_fixed_main_workflows(monkeypatch):
     monkeypatch.setattr(module.requests, 'get', lambda *a, **k: response)
     monkeypatch.setattr(module.requests, 'post', lambda url, **kw: captured.append((url, kw['json'])) or response)
     result = trigger_updates('CN', AuthenticatedUser(sub='auth0|owner'))
-    assert captured == [('https://api.github.com/repos/erikpsw/investment-agent/actions/workflows/cn-market-snapshot.yml/dispatches', {'ref': 'main'})]
+    base = 'https://api.github.com/repos/erikpsw/investment-agent/actions/workflows/'
+    assert captured == [(base + name + '/dispatches', {'ref': 'main'})
+                        for name in ('market-snapshot.yml', 'cn-market-snapshot.yml')]
+    captured.clear()
+    trigger_updates('HK', AuthenticatedUser(sub='auth0|owner'))
+    assert captured == [(base + 'market-snapshot.yml/dispatches', {'ref': 'main'})]
+    captured.clear()
+    trigger_updates('all', AuthenticatedUser(sub='auth0|owner'))
+    assert len(set(url for url, _ in captured)) == len(captured) == 3
     assert result['result']['runs'][0]['status'] == 'queued'
 
 

@@ -71,3 +71,10 @@ def test_stale_primary_provider_tries_independent_backup(monkeypatch, tmp_path):
     data = payload('2026-10-08T15:00:00+08:00')
     monkeypatch.setattr(worker, 'scan_tencent_market', lambda: data)
     assert worker.refresh(tmp_path/'snapshot.json', now=datetime(2026,10,8,8,tzinfo=timezone.utc)) == data
+
+
+def test_one_late_quote_cannot_renew_an_intraday_snapshot(tmp_path):
+    data = payload('2026-12-23T14:59:00+08:00')
+    data['rows'][0]['quote_as_of'] = data['generated_at'] = '2026-12-23T15:00:00+08:00'
+    with pytest.raises(ValueError, match='有效报价不足'):
+        worker.refresh(tmp_path/'new.json', fetch=lambda: data, now=datetime(2026,12,23,10,tzinfo=timezone.utc))

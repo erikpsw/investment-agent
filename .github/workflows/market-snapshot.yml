@@ -3,13 +3,15 @@ name: Update market snapshots
 on:
   workflow_dispatch:
   schedule:
+    # 15:15 and a second attempt at 17:35 Shanghai time.
     - cron: "15 7 * * 1-5"
+    - cron: "35 9 * * 1-5"
 
 permissions:
   contents: write
 
 concurrency:
-  group: market-snapshot-main
+  group: market-primary
   cancel-in-progress: false
 
 jobs:

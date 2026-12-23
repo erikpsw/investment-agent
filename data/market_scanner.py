@@ -96,9 +96,9 @@ def _read_snapshot() -> dict[str, Any] | None:
 
 def enrich_stock_history(rows: list[dict[str, Any]], limit: int = 120, as_of: str | None = None) -> list[dict[str, Any]]:
     selected = sorted(rows, key=_snapshot_priority, reverse=True)[:limit]
-    by_ticker = {str(row["ticker"]): {**row, "quote_as_of": as_of} for row in selected}
+    by_ticker = {str(row["ticker"]): {**row, "quote_as_of": row.get("quote_as_of")} for row in selected}
     with ThreadPoolExecutor(max_workers=10) as executor:
-        futures = {executor.submit(_stock_returns, ticker, as_of): ticker for ticker in by_ticker}
+        futures = {executor.submit(_stock_returns, ticker, by_ticker[ticker]["quote_as_of"] or as_of): ticker for ticker in by_ticker}
         for future in as_completed(futures):
             ticker = futures[future]
             try:

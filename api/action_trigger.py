@@ -4,7 +4,8 @@ import requests
 from fastapi import HTTPException
 
 REPO = 'erikpsw/investment-agent'
-WORKFLOWS = {'CN': 'cn-market-snapshot.yml', 'US': 'us-universe-snapshot.yml', 'HK': 'market-snapshot.yml'}
+MARKET_WORKFLOW = 'market-snapshot.yml'
+WORKFLOWS = {'CN': 'cn-market-snapshot.yml', 'US': 'us-universe-snapshot.yml', 'HK': MARKET_WORKFLOW}
 
 
 def trigger_updates(market, user):
@@ -16,13 +17,17 @@ def trigger_updates(market, user):
         raise HTTPException(503, '服务端尚未配置 GitHub Actions 触发凭据')
     if market not in (*WORKFLOWS, 'all'):
         raise HTTPException(422, '不支持的市场')
+    # The shared market workflow builds both latest.json and hot-hk.json.
+    # CN also has an independent, provider-dated recovery snapshot.
     regions = list(WORKFLOWS) if market == 'all' else [market]
+    jobs = [(region, WORKFLOWS[region]) for region in regions]
+    if market == 'CN':
+        jobs = [('CN', MARKET_WORKFLOW), ('CN 备用', WORKFLOWS['CN'])]
     headers = {'Authorization': f'Bearer {token}', 'Accept': 'application/vnd.github+json',
                'X-GitHub-Api-Version': '2022-11-28'}
     results = []
     try:
-        for region in regions:
-            workflow = WORKFLOWS[region]
+        for region, workflow in jobs:
             endpoint = f'https://api.github.com/repos/{REPO}/actions/workflows/{workflow}'
             response = requests.get(endpoint + '/runs', headers=headers,
                                     params={'per_page': 10, 'branch': 'main'}, timeout=10)

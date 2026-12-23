@@ -143,3 +143,42 @@ def test_tencent_fallback_uses_new_quotes_not_old_snapshot_values(monkeypatch, t
     assert result['rows'][0]['market_cap'] == 2e9
     assert result['rows'][0]['amount'] == 1e6
     assert result['generated_at'] == '2026-10-15T15:00:00+08:00'
+
+
+def test_latest_close_respects_holidays_and_morning():
+    assert live.latest_close(datetime.fromisoformat('2026-10-08T14:59:59+08:00')).isoformat() == '2026-09-30T15:00:00+08:00'
+    assert live.latest_close(datetime.fromisoformat('2026-10-08T07:00:00Z')).isoformat() == '2026-10-08T15:00:00+08:00'
+
+
+def test_dated_backup_beats_new_file_with_old_quotes(monkeypatch):
+    now = datetime.fromisoformat('2026-12-23T20:00:00+08:00')
+    old, new = '2026-12-22T15:00:00+08:00', '2026-12-23T15:00:00+08:00'
+    def snapshot(stamp):
+        return {'source': 'test', 'generated_at': now.isoformat(), 'rows': [
+            {'ticker': str(i), 'quote_as_of': stamp} for i in range(2500)]}
+    primary = snapshot(old)
+    primary['rows'][0]['quote_as_of'] = new
+    backup = snapshot(new)
+    monkeypatch.setattr(live, 'read_saved_snapshot', lambda: backup)
+    result = live._resolve_snapshot(primary, now)
+    assert result['generated_at'] == new and not result['stale']
+    assert len(result['rows']) == 2500
+    monkeypatch.setattr(live, 'read_saved_snapshot', lambda: None)
+    monkeypatch.setattr(live, 'restore_snapshot', lambda _: None)
+    monkeypatch.setattr(live, 'scan_tencent_market', lambda: snapshot(new))
+    monkeypatch.setattr(live, 'remember_snapshot', lambda *args: None)
+    assert not live._resolve_snapshot(primary, now)['stale']
+    monkeypatch.setattr(live, 'scan_tencent_market', lambda: None)
+    monkeypatch.setattr(live, 'scan_sina_market', lambda: None)
+    primary['generated_at'] = old
+    result = live._resolve_snapshot(primary, now)
+    assert result['stale'] and result['generated_at'] == old and '过期' in result['source']
+
+
+def test_history_keeps_each_native_timestamp(monkeypatch):
+    stamp = '2026-12-23T15:00:01+08:00'
+    monkeypatch.setattr(live.base, '_stock_returns', lambda ticker, cutoff: {'cutoff': cutoff})
+    rows = live.base.enrich_stock_history([{'ticker': 'sh600519', 'quote_as_of': stamp},
+                                          {'ticker': 'sh600000'}], as_of='2026-12-23T20:00:00+08:00')
+    assert rows[0]['quote_as_of'] == rows[0]['cutoff'] == stamp
+    assert rows[1]['quote_as_of'] is None

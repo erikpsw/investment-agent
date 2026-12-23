@@ -12,6 +12,7 @@ from pathlib import Path
 
 import requests
 from investment.data import market_scanner as base
+from investment.data.formula_risk import history_timing
 from investment.data.screener_snapshot_store import remember_snapshot, restore_snapshot
 
 API = 'https://vip.stock.finance.sina.com.cn/quotes_service/api/json_v2.php/Market_Center.'
@@ -57,7 +58,6 @@ def normalize(raw):
 
 def quote_is_current(stamp, now):
     """Use the shared exchange calendar without renewing the provider clock."""
-    from investment.data.formula_risk import history_timing
     if stamp.tzinfo is None or stamp > now + timedelta(minutes=1):
         return False
     timing = history_timing({'market': 'CN', 'quote_as_of': now.isoformat()},
@@ -195,12 +195,82 @@ def scan_tencent_market(catalog=SNAPSHOT, *, now=None):
     return result
 
 
+def is_session(day):
+    # The shared lag helper falls back at year boundaries; Jan 1 is a
+    # published closure in the configured 2026 exchange calendar.
+    if day.isoformat() == '2026-01-01':
+        return False
+    timing = history_timing({'market': 'CN', 'quote_as_of': day.isoformat()},
+                            (day - timedelta(days=1)).isoformat())
+    return timing.get('history_lag_trading_days', int(day.weekday() < 5)) == 1
+
+
+SHANGHAI = timezone(timedelta(hours=8))
+
+
+def latest_close(now):
+    local = now.astimezone(SHANGHAI)
+    day = local.date() if local.hour >= 15 else local.date() - timedelta(days=1)
+    while not is_session(day):
+        day -= timedelta(days=1)
+    return datetime(day.year, day.month, day.day, 15, tzinfo=SHANGHAI)
+
+
+def dated_rows(snapshot, close, now):
+    rows = []
+    seen = set()
+    for row in snapshot.get('rows', []):
+        try:
+            stamp = datetime.fromisoformat(row.get('quote_as_of') or '')
+            if close <= stamp <= now + timedelta(minutes=1) and row['ticker'] not in seen:
+                rows.append(row)
+                seen.add(row['ticker'])
+        except (KeyError, ValueError, TypeError):
+            continue
+    return rows
+
+
+def _resolve_snapshot(primary, now):
+    close = latest_close(now)
+    candidates = []
+    for load in (lambda: primary, read_saved_snapshot, lambda: restore_snapshot('CN'), scan_tencent_market, scan_sina_market):
+        try:
+            snapshot = load()
+        except Exception:
+            continue
+        if not snapshot or len(snapshot.get('rows', [])) < MINIMUM:
+            continue
+        rows = dated_rows(snapshot, close, now)
+        if len(rows) >= MINIMUM:
+            if load in (scan_sina_market, scan_tencent_market):
+                remember_snapshot('CN', snapshot)
+            stamp = max(datetime.fromisoformat(row['quote_as_of']) for row in rows)
+            return {**snapshot, 'rows': rows, 'generated_at': stamp.astimezone(SHANGHAI).isoformat(),
+                    'stale': False, 'source': str(snapshot.get('source') or '沪深主板行情').split('；')[0] + '；按供应商行情时间核验'}
+        candidates.append(snapshot)
+
+    def original_time(snapshot):
+        try:
+            stamp = datetime.fromisoformat(snapshot['generated_at'])
+            if stamp.tzinfo and stamp <= now + timedelta(minutes=1):
+                return stamp
+        except (ValueError, TypeError, KeyError):
+            pass
+        return datetime.min.replace(tzinfo=timezone.utc)
+
+    saved = max(candidates, key=original_time, default=None)
+    stamp = original_time(saved) if saved else None
+    if not stamp or stamp.year == 1 or not quote_is_current(stamp, now):
+        raise RuntimeError('没有有效期内的沪深主板行情')
+    return {**saved, 'stale': True, 'cached': True,
+            'source': f"未核验到 {close:%Y-%m-%d} 收盘行情，快照已过期或日期不完整；{saved.get('source') or '沪深主板行情'}"}
+
+
 def scan_cn_market():
     try:
         snapshot = base.scan_cn_market()
         snapshot['rows'] = [{**row, 'quote_as_of': row.get('quote_as_of')} for row in snapshot.get('rows', [])]
         snapshot['source'] = str(snapshot.get('source') or '东方财富全市场行情') + '；数据时间为快照生成时间，缺少原始日期的逐只报价标为未核验'
-        return snapshot
     except Exception:
         try:
             result = scan_sina_market()
@@ -209,7 +279,13 @@ def scan_cn_market():
         if len(result.get('rows', [])) < MINIMUM or not result.get('generated_at'):
             raise RuntimeError('全市场行情数量或日期不完整')
         remember_snapshot('CN', result)
+        now = datetime.now(timezone.utc)
+        if len(dated_rows(result, latest_close(now), now)) < MINIMUM:
+            result['stale'] = True
         return result
+    if len(snapshot['rows']) >= MINIMUM:
+        return _resolve_snapshot(snapshot, datetime.now(timezone.utc))
+    return snapshot
 
 
 def read_saved_snapshot(path=SNAPSHOT, *, now=None):

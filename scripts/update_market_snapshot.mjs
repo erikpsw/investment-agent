@@ -83,7 +83,7 @@ async function fetchStocks() {
     invt: "2",
     fid: "f12",
     fs: "m:0+t:6,m:0+t:80,m:1+t:2,m:1+t:23",
-    fields: "f2,f3,f5,f6,f8,f9,f10,f12,f14,f20,f21,f23,f24,f25",
+    fields: "f2,f3,f5,f6,f8,f9,f10,f12,f14,f20,f21,f23,f24,f25,f124",
   };
   const first = (await fetchJson(STOCK_URLS, { ...base, pn: "1" })).data;
   const pages = Math.ceil(first.total / 100);
@@ -102,6 +102,8 @@ async function fetchStocks() {
       ticker: `${code.startsWith("6") ? "sh" : "sz"}${code}`,
       name,
       market: "CN",
+      quote_as_of: Number.isInteger(row.f124) && row.f124 > 0 && row.f124 * 1000 <= Date.now() + 60000
+        ? new Date(row.f124 * 1000).toISOString() : null,
       price: number(row.f2),
       amount: number(row.f6),
       today_change_percent: number(row.f3),

@@ -9,17 +9,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from investment.data.cn_live_scanner import SNAPSHOT, scan_sina_market, validate_saved_snapshot, read_saved_snapshot, scan_tencent_market
-from investment.data.formula_risk import history_timing
-
-
-def is_session(day):
-    # The shared lag helper falls back at year boundaries; Jan 1 is a
-    # published closure in the configured 2026 exchange calendar.
-    if day.isoformat() == '2026-01-01':
-        return False
-    timing = history_timing({'market': 'CN', 'quote_as_of': day.isoformat()},
-                            (day - timedelta(days=1)).isoformat())
-    return timing.get('history_lag_trading_days', int(day.weekday() < 5)) == 1
+from investment.data.cn_live_scanner import MINIMUM, dated_rows, is_session, latest_close
 
 
 def refresh(path=SNAPSHOT, *, fetch=None, now=None):
@@ -27,19 +17,16 @@ def refresh(path=SNAPSHOT, *, fetch=None, now=None):
     today = now.astimezone(timezone(timedelta(hours=8))).date()
     if not is_session(today):
         return None
-    local_now = now.astimezone(timezone(timedelta(hours=8)))
-    expected = today if local_now.hour >= 15 else today - timedelta(days=1)
-    while not is_session(expected):
-        expected -= timedelta(days=1)
+    expected = latest_close(now)
     errors = []
     for provider in ([fetch] if fetch else [scan_sina_market, scan_tencent_market]):
         try:
             payload = provider()
             validate_saved_snapshot(payload, now=now)
-            quote_day = datetime.fromisoformat(payload['generated_at']).astimezone(
-                timezone(timedelta(hours=8))).date()
-            if quote_day < expected:
-                raise ValueError(f'供应商报价 {quote_day} 早于最近完成交易日 {expected}')
+            rows = dated_rows(payload, expected, now)
+            if len(rows) < MINIMUM:
+                raise ValueError(f'最近完成交易日 {expected.date()} 有效报价不足：{len(rows)}')
+            payload = {**payload, 'rows': rows}
             break
         except Exception as exc:
             if fetch:
