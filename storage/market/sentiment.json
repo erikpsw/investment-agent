@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T12:25:16.110799+00:00",
+  "generated_at": "2026-12-23T12:28:45.141534+00:00",
   "stale": false,
   "markets": [
     {
@@ -643,8 +643,8 @@
         "price": 7349.16,
         "change_percent": 0.66
       },
-      "score": 50.9,
-      "smoothed_score": 45.8,
+      "score": 51.3,
+      "smoothed_score": 45.9,
       "trend_filter": {
         "regime": "bear",
         "label": "防守滤网（标普500 < MA200 7382）",
@@ -657,8 +657,8 @@
       "position_max": 55,
       "position_range": "40% - 55%",
       "action": "位于MA200下方，防守均衡仓位为主",
-      "delta_1d": 6.9,
-      "delta_1w": 21.7,
+      "delta_1d": 7.3,
+      "delta_1w": 22.1,
       "resonance": {
         "signal": "watch_bottom",
         "stage": "watch",
@@ -681,9 +681,9 @@
           "key": "vix_term",
           "name": "VIX 期限结构与恐慌",
           "weight": 0.3,
-          "score": 63.7,
+          "score": 64.8,
           "value": "比值 0.86",
-          "detail": "VIX 17.21 / VIX3M 19.89（>=1.00 为期限倒挂）"
+          "detail": "VIX 17.10 / VIX3M 19.89（>=1.00 为期限倒挂）"
         },
         {
           "key": "trend",
@@ -992,7 +992,7 @@
         },
         {
           "date": "2026-12-23",
-          "score": 50.9
+          "score": 51.3
         }
       ],
       "as_of": "2026-12-21",
