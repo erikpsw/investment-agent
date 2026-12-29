@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T15:47:15.809639+00:00",
+  "generated_at": "2026-12-29T17:29:41.753010+00:00",
   "stale": false,
   "markets": [
     {
@@ -639,115 +639,117 @@
       "benchmark": {
         "ticker": "^GSPC",
         "name": "标普500",
-        "price": 7400.97,
-        "change_percent": -0.24
+        "price": 7389.57,
+        "change_percent": -0.4
       },
-      "score": 56.6,
-      "smoothed_score": 56.1,
+      "score": 55.3,
+      "smoothed_score": 55.7,
       "trend_filter": {
-        "regime": "bull",
-        "label": "牛市滤网（标普500 ≥ MA200 7399）",
-        "ma200": 7398.91,
-        "above_ma200": true
+        "regime": "bear",
+        "label": "防守滤网（标普500 < MA200 7399）",
+        "ma200": 7398.85,
+        "above_ma200": false
       },
       "regime": "neutral",
       "label": "中性震荡",
-      "position_min": 80,
-      "position_max": 90,
-      "position_range": "80% - 90%",
-      "action": "位于MA200上方，稳拿核心高仓位顺势持有",
-      "delta_1d": -1.2,
-      "delta_1w": 5.4,
+      "position_min": 40,
+      "position_max": 55,
+      "position_range": "40% - 55%",
+      "action": "位于MA200下方，防守均衡仓位为主",
+      "delta_1d": -2.5,
+      "delta_1w": 4.1,
       "resonance": {
-        "signal": "none",
-        "stage": "none",
-        "label": "暂无极端共振信号",
-        "trigger_count": 0,
-        "triggers": []
+        "signal": "watch_bottom",
+        "stage": "watch",
+        "label": "底部观察（1 项指标偏冷，综合温度尚未进入恐慌区）",
+        "trigger_count": 1,
+        "triggers": [
+          "标普500回落至 MA125 下方或 RSI 超卖"
+        ]
       },
       "factors": [
         {
           "key": "cnn_fear_greed",
           "name": "CNN 恐慌与贪婪指数",
           "weight": 0.45,
-          "score": 51.3,
-          "value": "51.3",
+          "score": 49.9,
+          "value": "49.9",
           "detail": "官方评级: 中性 · 7 项华尔街情绪子指标合成"
         },
         {
           "key": "vix_term",
           "name": "VIX 期限结构与恐慌",
           "weight": 0.3,
-          "score": 70.5,
+          "score": 68.7,
           "value": "比值 0.85",
-          "detail": "VIX 15.56 / VIX3M 18.39（>=1.00 为期限倒挂）"
+          "detail": "VIX 15.82 / VIX3M 18.56（>=1.00 为期限倒挂）"
         },
         {
           "key": "trend",
           "name": "标普500 趋势与动量",
           "weight": 0.15,
-          "score": 43.9,
-          "value": "-1.89%",
-          "detail": "偏离MA125(7543) -1.89% · 14日RSI 55.4"
+          "score": 43.1,
+          "value": "-2.04%",
+          "detail": "偏离MA125(7543) -2.04% · 14日RSI 54.8"
         },
         {
           "key": "credit_spread",
           "name": "高收益债风险偏好 (HYG/IEF)",
           "weight": 0.1,
-          "score": 58.2,
-          "value": "+0.76%",
-          "detail": "20日 HYG(-0.46%) - IEF(-1.22%)"
+          "score": 57.8,
+          "value": "+0.72%",
+          "detail": "20日 HYG(-0.45%) - IEF(-1.17%)"
         }
       ],
       "sub_metrics": [
         {
           "key": "market_momentum_sp500",
           "name": "标普500动量",
-          "score": 18.0,
+          "score": 17.6,
           "rating": "极度恐慌",
-          "value": 7406.06
+          "value": 7391.63
         },
         {
           "key": "stock_price_strength",
           "name": "52周新高新低",
           "score": 52.2,
           "rating": "中性",
-          "value": -5.01
+          "value": -5.02
         },
         {
           "key": "stock_price_breadth",
           "name": "成交量广度",
-          "score": 74.0,
+          "score": 73.6,
           "rating": "贪婪",
-          "value": 743.17
+          "value": 737.29
         },
         {
           "key": "put_call_options",
           "name": "期权 Put/Call",
-          "score": 96.0,
+          "score": 88.6,
           "rating": "极度贪婪",
-          "value": 0.7
+          "value": 0.71
         },
         {
           "key": "market_volatility_vix",
           "name": "VIX 波动率",
           "score": 50.0,
           "rating": "中性",
-          "value": 15.61
+          "value": 15.8
         },
         {
           "key": "junk_bond_demand",
           "name": "垃圾债需求",
-          "score": 16.6,
+          "score": 16.8,
           "rating": "极度恐慌",
           "value": 1.27
         },
         {
           "key": "safe_haven_demand",
           "name": "股债避险需求",
-          "score": 52.6,
+          "score": 50.2,
           "rating": "中性",
-          "value": -0.3
+          "value": -0.53
         }
       ],
       "history": [
@@ -989,7 +991,7 @@
         },
         {
           "date": "2026-12-29",
-          "score": 56.6
+          "score": 55.3
         }
       ],
       "as_of": "2026-12-29",
