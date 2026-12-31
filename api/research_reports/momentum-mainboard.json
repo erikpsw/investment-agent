@@ -3,14 +3,14 @@
   "active_policy": true,
   "mode": "decision_support",
   "automation_enabled": false,
-  "generated_at": "2026-12-31T01:50:00.169564+08:00",
+  "generated_at": "2027-01-01T01:59:13.069400+08:00",
   "signal_as_of": "2026-12-25",
   "market": {
     "ready": true,
     "allow_open": false,
-    "close": 3950.52,
-    "ma": 4323.374,
-    "as_of": "2026-12-30"
+    "close": 3985.8,
+    "ma": 4316.959583333333,
+    "as_of": "2026-12-31"
   },
   "policy": {
     "version": "momentum-ma120-selected-r2",
@@ -42,10 +42,10 @@
       "price_basis": "hfq_not_executable",
       "rank": 1,
       "native_quote": {
-        "price": 6.11,
-        "as_of": "2026-12-30",
+        "price": 5.5,
+        "as_of": "2026-12-31",
         "price_basis": "unadjusted",
-        "source_sha256": "fd64ec8632d3a10e26ed43689df70f3839104f56742eb47b92562c06dbb3dc03"
+        "source_sha256": "4437f96c95f0286cd6975caae16152e1e6c225b02d7c494af178dcd02905cb49"
       }
     },
     {
@@ -56,10 +56,10 @@
       "price_basis": "hfq_not_executable",
       "rank": 2,
       "native_quote": {
-        "price": 21.53,
-        "as_of": "2026-12-30",
+        "price": 23.28,
+        "as_of": "2026-12-31",
         "price_basis": "unadjusted",
-        "source_sha256": "2195d128d3e068b0cb7953ab992c49dd62595bfda662b16309e33fada21d88b2"
+        "source_sha256": "3a1643e8f71fd89ac5dc7d5ad626e181ac0d140484b7a19d21db5683f4426a5c"
       }
     },
     {
@@ -70,10 +70,10 @@
       "price_basis": "hfq_not_executable",
       "rank": 3,
       "native_quote": {
-        "price": 31.2,
-        "as_of": "2026-12-30",
+        "price": 33.04,
+        "as_of": "2026-12-31",
         "price_basis": "unadjusted",
-        "source_sha256": "22551bafabaadf8c7e78f0d2498cb0edeb4a4f39759b99b69de1871d3a40c883"
+        "source_sha256": "4dfc6726ac18cc7fbba44b601a8995968bb8d8abc8f7547d531bae306a6ced97"
       }
     },
     {
@@ -84,10 +84,10 @@
       "price_basis": "hfq_not_executable",
       "rank": 4,
       "native_quote": {
-        "price": 25.98,
-        "as_of": "2026-12-30",
+        "price": 28.58,
+        "as_of": "2026-12-31",
         "price_basis": "unadjusted",
-        "source_sha256": "0002254d2f9f73ea0dfe1a54614589be749d90191cfe51e96fde0504bc46d3bb"
+        "source_sha256": "16c67285f2b67d41e7859886df47ad62858d22b8a7438e9d762c314c500d42d3"
       }
     },
     {
@@ -98,10 +98,10 @@
       "price_basis": "hfq_not_executable",
       "rank": 5,
       "native_quote": {
-        "price": 7.11,
-        "as_of": "2026-12-30",
+        "price": 7.82,
+        "as_of": "2026-12-31",
         "price_basis": "unadjusted",
-        "source_sha256": "46af74fcfa6a8cd48083376e5e522cb124dd31135ef8763245ab8b12dc060067"
+        "source_sha256": "1d47bb60c16cc010afd7674ac5b65f0aea74d1ff041ad3fa36a4a7438a04ab76"
       }
     },
     {
@@ -112,10 +112,10 @@
       "price_basis": "hfq_not_executable",
       "rank": 6,
       "native_quote": {
-        "price": 33.43,
-        "as_of": "2026-12-30",
+        "price": 33.31,
+        "as_of": "2026-12-31",
         "price_basis": "unadjusted",
-        "source_sha256": "452ed38cd993e96cb9e2a52f0233f425479599bc946e7f76a63dfdfa46e664b6"
+        "source_sha256": "1168dc2b2c15c4daa61990a5068b8621dd2fb13a81896ebcf7ffc1d8f513476b"
       }
     },
     {
@@ -126,10 +126,10 @@
       "price_basis": "hfq_not_executable",
       "rank": 7,
       "native_quote": {
-        "price": 23.58,
-        "as_of": "2026-12-30",
+        "price": 21.93,
+        "as_of": "2026-12-31",
         "price_basis": "unadjusted",
-        "source_sha256": "9246dd0089382d28a57bcb88d6bbf00734a47e2a4089b2e32bfc2779fb1228b3"
+        "source_sha256": "7e4b5ee1cee3ab41e9bf5a4b27376abf69cda6870ac924a25521795221908920"
       }
     },
     {
@@ -140,10 +140,10 @@
       "price_basis": "hfq_not_executable",
       "rank": 8,
       "native_quote": {
-        "price": 29.76,
-        "as_of": "2026-12-30",
+        "price": 31.88,
+        "as_of": "2026-12-31",
         "price_basis": "unadjusted",
-        "source_sha256": "46281e302ed584d5c2f5d5e0f2af1b54405a7ba9312fd05ec70ff5a34ef19b96"
+        "source_sha256": "d267d54574c946ff256abcf21b78e853656b8b4796a9ff82b50a787e79039e83"
       }
     },
     {
@@ -154,10 +154,10 @@
       "price_basis": "hfq_not_executable",
       "rank": 9,
       "native_quote": {
-        "price": 77.59,
-        "as_of": "2026-12-30",
+        "price": 81.48,
+        "as_of": "2026-12-31",
         "price_basis": "unadjusted",
-        "source_sha256": "02fbe0723598f7369952a1264f4ced70b0cb411da39eb0631b0a4d2d39d21d9c"
+        "source_sha256": "cf56f1a59271991efe94fc5b0ba860b245d15baa4983958827ac608c78e219bc"
       }
     },
     {
@@ -168,10 +168,10 @@
       "price_basis": "hfq_not_executable",
       "rank": 10,
       "native_quote": {
-        "price": 10.71,
-        "as_of": "2026-12-30",
+        "price": 9.68,
+        "as_of": "2026-12-31",
         "price_basis": "unadjusted",
-        "source_sha256": "db907ff8146be857e5644cac0b4e90977bdcd955ff200a46e6aeb414fdc92be3"
+        "source_sha256": "488d818686693c63824c1fb3cb66cac9327507f252e76318990cfff9227ccc11"
       }
     },
     {
@@ -182,10 +182,10 @@
       "price_basis": "hfq_not_executable",
       "rank": 11,
       "native_quote": {
-        "price": 9.46,
-        "as_of": "2026-12-30",
+        "price": 9.77,
+        "as_of": "2026-12-31",
         "price_basis": "unadjusted",
-        "source_sha256": "9918ebed890bbf0cfe7809dc035234305dce72f7c8fd1f156ccb675b34cb43d9"
+        "source_sha256": "f3ee3c5407f49ce45d79ef34142af4718bb7f2db3512876c15748962c85f2c8d"
       }
     },
     {
@@ -196,10 +196,10 @@
       "price_basis": "hfq_not_executable",
       "rank": 12,
       "native_quote": {
-        "price": 18.5,
-        "as_of": "2026-12-30",
+        "price": 20.35,
+        "as_of": "2026-12-31",
         "price_basis": "unadjusted",
-        "source_sha256": "91ae7f1246c7cfc8990aaee311a83a552685c51b9a7aa2adad46c2406f478ff2"
+        "source_sha256": "b8f7963de731a49543d929b69c93c71a6ebae6248c575e2259a271e9dd0e6d07"
       }
     },
     {
@@ -210,10 +210,10 @@
       "price_basis": "hfq_not_executable",
       "rank": 13,
       "native_quote": {
-        "price": 28.62,
-        "as_of": "2026-12-30",
+        "price": 29.67,
+        "as_of": "2026-12-31",
         "price_basis": "unadjusted",
-        "source_sha256": "e6cb93ba55e34fe71192e5bba08d60be31bd9ac150d673dd652608e064b145b6"
+        "source_sha256": "0eb5504c03e7fc283251125e492e3fee1c656b4748bf9e071a1d8f164c4f3873"
       }
     },
     {
@@ -224,10 +224,10 @@
       "price_basis": "hfq_not_executable",
       "rank": 14,
       "native_quote": {
-        "price": 30.83,
-        "as_of": "2026-12-30",
+        "price": 33.5,
+        "as_of": "2026-12-31",
         "price_basis": "unadjusted",
-        "source_sha256": "4aa32c754b69922f16fae703bcbb6602b2bb9757213e5aa4887e11cb3281a790"
+        "source_sha256": "19abb2b44748f4024860f76619579befb94da86972956a05065010191e15a93e"
       }
     },
     {
@@ -238,10 +238,10 @@
       "price_basis": "hfq_not_executable",
       "rank": 15,
       "native_quote": {
-        "price": 42.62,
-        "as_of": "2026-12-30",
+        "price": 43.37,
+        "as_of": "2026-12-31",
         "price_basis": "unadjusted",
-        "source_sha256": "a0b62b69dfc3be585fce04e54725924b46a11a6d75b12455915110f36d9dcd51"
+        "source_sha256": "6cce51e3b8f721cbe67c6b016182e6340fadf4b038cb88ae46345eaff9f76567"
       }
     },
     {
@@ -252,10 +252,10 @@
       "price_basis": "hfq_not_executable",
       "rank": 16,
       "native_quote": {
-        "price": 7.89,
-        "as_of": "2026-12-30",
+        "price": 8.0,
+        "as_of": "2026-12-31",
         "price_basis": "unadjusted",
-        "source_sha256": "d9a9bce05683a7cd70df028d855f4fe1e4e31bedd44f76772f81873ae5af96a2"
+        "source_sha256": "61cffefee039d996724113f9a69ecf41ddadf39e6838a19631aabe3bacfc2857"
       }
     },
     {
@@ -266,10 +266,10 @@
       "price_basis": "hfq_not_executable",
       "rank": 17,
       "native_quote": {
-        "price": 21.15,
-        "as_of": "2026-12-30",
+        "price": 22.42,
+        "as_of": "2026-12-31",
         "price_basis": "unadjusted",
-        "source_sha256": "cff0fd0c7dcc6cba9a6743e6abf3e9647680a7191118cf1b8c8aa05b4c7897ef"
+        "source_sha256": "3f34bf95400f4849dac86ba3c55c13eb1fc4ea10b7ce5460fbfaced2303a4a49"
       }
     },
     {
@@ -280,10 +280,10 @@
       "price_basis": "hfq_not_executable",
       "rank": 18,
       "native_quote": {
-        "price": 95.89,
-        "as_of": "2026-12-30",
+        "price": 100.01,
+        "as_of": "2026-12-31",
         "price_basis": "unadjusted",
-        "source_sha256": "23f0db77022166accb9ffc0b53d0754cae316b5dee08dacc7f583d9bbba5e465"
+        "source_sha256": "92f10df1c5712525ea992649e3a1eae1a7adbf22cb0b0f30f6ce1d27a15b5582"
       }
     },
     {
@@ -294,10 +294,10 @@
       "price_basis": "hfq_not_executable",
       "rank": 19,
       "native_quote": {
-        "price": 14.61,
-        "as_of": "2026-12-30",
+        "price": 14.87,
+        "as_of": "2026-12-31",
         "price_basis": "unadjusted",
-        "source_sha256": "05a1553586f271d4df36a307a4c5a19ac22e14ee2508fe4271e19b02cda1f0e9"
+        "source_sha256": "297ce93c59083aec13945c541676ab0dab9ef2a917e621640820f8ffaa3499af"
       }
     },
     {
@@ -308,10 +308,10 @@
       "price_basis": "hfq_not_executable",
       "rank": 20,
       "native_quote": {
-        "price": 25.62,
-        "as_of": "2026-12-30",
+        "price": 28.18,
+        "as_of": "2026-12-31",
         "price_basis": "unadjusted",
-        "source_sha256": "2ff2bc917767b13cb1c3f737f1a03504e864f9706807705b84962eaf2f3af672"
+        "source_sha256": "9031c914bcb0185ff1b18caea8a5a91672b796e5b6d1163edf2897e9d2acb899"
       }
     },
     {
@@ -322,10 +322,10 @@
       "price_basis": "hfq_not_executable",
       "rank": 21,
       "native_quote": {
-        "price": 28.84,
-        "as_of": "2026-12-30",
+        "price": 30.81,
+        "as_of": "2026-12-31",
         "price_basis": "unadjusted",
-        "source_sha256": "65647c990589006f3b72c9d725046574d0d3536d61b71b613b8625f0f298cdfe"
+        "source_sha256": "3a8a37bf914d8f5e2d2c81d1e67a715f671630b8b4603940c89061b10c62114f"
       }
     },
     {
@@ -336,10 +336,10 @@
       "price_basis": "hfq_not_executable",
       "rank": 22,
       "native_quote": {
-        "price": 55.06,
-        "as_of": "2026-12-30",
+        "price": 58.89,
+        "as_of": "2026-12-31",
         "price_basis": "unadjusted",
-        "source_sha256": "2ea8bd7caf3a6a84cc2fbe841d717eff4d417955976157bdd777a5a7213769e8"
+        "source_sha256": "3c996a892d92b05512995ad97aa2d61099a3ea7d64fa01eabb0ae1d85c40a317"
       }
     },
     {
@@ -350,10 +350,10 @@
       "price_basis": "hfq_not_executable",
       "rank": 23,
       "native_quote": {
-        "price": 28.56,
-        "as_of": "2026-12-30",
+        "price": 31.42,
+        "as_of": "2026-12-31",
         "price_basis": "unadjusted",
-        "source_sha256": "d8d8a6a1071992538fa0d9f2ef3ba367ff893487a74164a74bcdb427507e4ae2"
+        "source_sha256": "195aa28b63b57135a6250e750acf3f3a3455b085b9ce6ad9f12dc1d051269e28"
       }
     },
     {
@@ -364,10 +364,10 @@
       "price_basis": "hfq_not_executable",
       "rank": 24,
       "native_quote": {
-        "price": 24.16,
-        "as_of": "2026-12-30",
+        "price": 24.65,
+        "as_of": "2026-12-31",
         "price_basis": "unadjusted",
-        "source_sha256": "9c690ade8b494992e50ccf194794929294e4986c6e3300a1832d4a9a9bf9b294"
+        "source_sha256": "8186745d4c651346a172deeba8cc6f7e0f404535ae530bc13b2dff8d07a72893"
       }
     },
     {
@@ -378,10 +378,10 @@
       "price_basis": "hfq_not_executable",
       "rank": 25,
       "native_quote": {
-        "price": 8.68,
-        "as_of": "2026-12-30",
+        "price": 8.08,
+        "as_of": "2026-12-31",
         "price_basis": "unadjusted",
-        "source_sha256": "ed4bde38cb1a16be404a713d2ba6776c71457751186c83bc94ccaa8484e988b3"
+        "source_sha256": "4b4857e75b1c42c34c567f4c9ba40a7622f3b2d1615cea99825d0ef25792ef97"
       }
     },
     {
@@ -392,10 +392,10 @@
       "price_basis": "hfq_not_executable",
       "rank": 26,
       "native_quote": {
-        "price": 15.26,
-        "as_of": "2026-12-30",
+        "price": 15.29,
+        "as_of": "2026-12-31",
         "price_basis": "unadjusted",
-        "source_sha256": "fc43514ca7e8200ce4e725d807c563fb4c3798bff9d6e8db8763565417523362"
+        "source_sha256": "e7fa90cc0394d8a0ffab8fda560bd49ee62f52ee1c985df2021836a6b98ae395"
       }
     },
     {
@@ -406,10 +406,10 @@
       "price_basis": "hfq_not_executable",
       "rank": 27,
       "native_quote": {
-        "price": 11.55,
-        "as_of": "2026-12-30",
+        "price": 10.97,
+        "as_of": "2026-12-31",
         "price_basis": "unadjusted",
-        "source_sha256": "c68909809e0b583c73e875520d45f28614770286252cec0f3ccfacd91b2f0aa1"
+        "source_sha256": "bcb7caa94577d97cee54d60685c6253bbdc830b095016ba84da5c6ba61f0a2a5"
       }
     },
     {
@@ -420,10 +420,10 @@
       "price_basis": "hfq_not_executable",
       "rank": 28,
       "native_quote": {
-        "price": 64.88,
-        "as_of": "2026-12-30",
+        "price": 65.76,
+        "as_of": "2026-12-31",
         "price_basis": "unadjusted",
-        "source_sha256": "2f9a47ea08c1a0c7e7eb423c4942706ef01ffe44175c3d5a4a9c7ffae15383ea"
+        "source_sha256": "b7180bfc58bc01f93f960c3f771c1690e4774e0820d5e4ecfd0c556c8d143344"
       }
     },
     {
@@ -434,10 +434,10 @@
       "price_basis": "hfq_not_executable",
       "rank": 29,
       "native_quote": {
-        "price": 14.52,
-        "as_of": "2026-12-30",
+        "price": 14.92,
+        "as_of": "2026-12-31",
         "price_basis": "unadjusted",
-        "source_sha256": "bc70386a7ea84a5c98bef73b81a00ceafe5104161a08fcb8c8819309f867e8ae"
+        "source_sha256": "a7a71b3a621719126e94fdf3018cf352d3f044e457ebf6bda37aa6e17c4a6eac"
       }
     },
     {
@@ -448,10 +448,10 @@
       "price_basis": "hfq_not_executable",
       "rank": 30,
       "native_quote": {
-        "price": 18.22,
-        "as_of": "2026-12-30",
+        "price": 18.61,
+        "as_of": "2026-12-31",
         "price_basis": "unadjusted",
-        "source_sha256": "04b6193d3b4767e6f1109c28d829356520331ce3176cedac9e7534c91d51ee5c"
+        "source_sha256": "e1db45200219c2b916f0c6b8d5076a58b6cfe7cf0ce6b552eeb7d3e4d0038b9e"
       }
     },
     {
@@ -462,10 +462,10 @@
       "price_basis": "hfq_not_executable",
       "rank": 31,
       "native_quote": {
-        "price": 6.19,
-        "as_of": "2026-12-30",
+        "price": 6.11,
+        "as_of": "2026-12-31",
         "price_basis": "unadjusted",
-        "source_sha256": "01d84ac6145b52fc0649d95368b6619cf9f1055cfb3e30cec5dddd8963b20725"
+        "source_sha256": "e3898810404a563c94a1f18a67a7b619c495745e7b8e2029467411b5dd3ea862"
       }
     },
     {
@@ -476,10 +476,10 @@
       "price_basis": "hfq_not_executable",
       "rank": 32,
       "native_quote": {
-        "price": 14.64,
-        "as_of": "2026-12-30",
+        "price": 16.1,
+        "as_of": "2026-12-31",
         "price_basis": "unadjusted",
-        "source_sha256": "bdd7ad2213aca323ccabf7540d515d652e868bd807be065d709ba961ab5b9f51"
+        "source_sha256": "ff09780184eadcabf7b37d55348a20862ae9946f7bfefcd241097bd19d095386"
       }
     },
     {
@@ -490,10 +490,10 @@
       "price_basis": "hfq_not_executable",
       "rank": 33,
       "native_quote": {
-        "price": 58.92,
-        "as_of": "2026-12-30",
+        "price": 60.64,
+        "as_of": "2026-12-31",
         "price_basis": "unadjusted",
-        "source_sha256": "970db638899e7337f25d2af8f8b98796fd483be1debc39399a166859aea35c5f"
+        "source_sha256": "4f9fe3c737a5fa2e609d4943fc654165e7b1c12b0926e109673a37fd1b9aa86a"
       }
     },
     {
@@ -504,10 +504,10 @@
       "price_basis": "hfq_not_executable",
       "rank": 34,
       "native_quote": {
-        "price": 7.85,
-        "as_of": "2026-12-30",
+        "price": 8.64,
+        "as_of": "2026-12-31",
         "price_basis": "unadjusted",
-        "source_sha256": "ce45763ffbca8f90b94ec1c5b43769fd0083ad8b48ff5c49cc9b581020d3b145"
+        "source_sha256": "609cab5ff69f3ed76571ca6c8d2b12daf47473f5ce126abee39f84123fc7d3c6"
       }
     },
     {
@@ -518,10 +518,10 @@
       "price_basis": "hfq_not_executable",
       "rank": 35,
       "native_quote": {
-        "price": 11.48,
-        "as_of": "2026-12-30",
+        "price": 10.53,
+        "as_of": "2026-12-31",
         "price_basis": "unadjusted",
-        "source_sha256": "25e0d54ac3e7c2a0b858a7982b83321d1dc6459f1c1b67e7ed72b698c6ee9e1b"
+        "source_sha256": "df61219d2fca7064e0ac0516e59a5f2f38629db81d13be9f7c8523f5a90b91aa"
       }
     },
     {
@@ -532,10 +532,10 @@
       "price_basis": "hfq_not_executable",
       "rank": 36,
       "native_quote": {
-        "price": 43.59,
-        "as_of": "2026-12-30",
+        "price": 43.78,
+        "as_of": "2026-12-31",
         "price_basis": "unadjusted",
-        "source_sha256": "774c968549e5bfb817f09b1eb7102bcfa57b8f2963497bf8c79cfbd0df695c43"
+        "source_sha256": "d02e8acb507744eacd4fe03668ae30c7d9f1f55821d955aaa87df65bd9e0006d"
       }
     },
     {
@@ -546,10 +546,10 @@
       "price_basis": "hfq_not_executable",
       "rank": 37,
       "native_quote": {
-        "price": 17.3,
-        "as_of": "2026-12-30",
+        "price": 18.22,
+        "as_of": "2026-12-31",
         "price_basis": "unadjusted",
-        "source_sha256": "6ed44410f32f273bc223608850344dd042c667ab4048a9a01cf9c5386a4e9cc8"
+        "source_sha256": "e3530713cdf9a1f6812e69867616b4471c65b809e2242d3390ad16fc7fb51865"
       }
     },
     {
@@ -560,10 +560,10 @@
       "price_basis": "hfq_not_executable",
       "rank": 38,
       "native_quote": {
-        "price": 26.1,
-        "as_of": "2026-12-30",
+        "price": 25.6,
+        "as_of": "2026-12-31",
         "price_basis": "unadjusted",
-        "source_sha256": "3c0446e1745e47322ef66f4d31c0ef4f7cb2d0ec72bc4a4a5d8d29a96c4db5a5"
+        "source_sha256": "e40a922b69a0f7786e49cd0f2ad4614d89f5b3c6085d5a771debba509ea0cf31"
       }
     },
     {
@@ -574,10 +574,10 @@
       "price_basis": "hfq_not_executable",
       "rank": 39,
       "native_quote": {
-        "price": 11.69,
-        "as_of": "2026-12-30",
+        "price": 12.25,
+        "as_of": "2026-12-31",
         "price_basis": "unadjusted",
-        "source_sha256": "b4b92c6df2e5a50bccebfd258809a10ec138e96e573724beb5c30d87ed5e8109"
+        "source_sha256": "769efd8203ca9975d75f1ca15f511021611a861d8d4eec4ff8caf874a33bd423"
       }
     },
     {
@@ -588,10 +588,10 @@
       "price_basis": "hfq_not_executable",
       "rank": 40,
       "native_quote": {
-        "price": 27.54,
-        "as_of": "2026-12-30",
+        "price": 28.12,
+        "as_of": "2026-12-31",
         "price_basis": "unadjusted",
-        "source_sha256": "e821de85e359919c4d724507403532cfe2a85a19bec417007022e1021d53be62"
+        "source_sha256": "561202784e9d44ad37a83d308e01d39ce8c5b0c5c8c59b10b28d146e8230eb62"
       }
     }
   ],
