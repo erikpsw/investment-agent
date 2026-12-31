@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T15:17:45.732196+00:00",
+  "generated_at": "2026-12-31T17:27:55.981813+00:00",
   "stale": false,
   "markets": [
     {
@@ -639,15 +639,15 @@
       "benchmark": {
         "ticker": "^GSPC",
         "name": "标普500",
-        "price": 7295.31,
-        "change_percent": -0.49
+        "price": 7239.12,
+        "change_percent": -1.26
       },
-      "score": 46.5,
-      "smoothed_score": 52.3,
+      "score": 42.0,
+      "smoothed_score": 50.8,
       "trend_filter": {
         "regime": "bear",
         "label": "防守滤网（标普500 < MA200 7405）",
-        "ma200": 7404.93,
+        "ma200": 7404.64,
         "above_ma200": false
       },
       "regime": "neutral",
@@ -656,8 +656,8 @@
       "position_max": 55,
       "position_range": "40% - 55%",
       "action": "位于MA200下方，防守均衡仓位为主",
-      "delta_1d": -5.8,
-      "delta_1w": -13.4,
+      "delta_1d": -10.3,
+      "delta_1w": -17.9,
       "resonance": {
         "signal": "watch_bottom",
         "stage": "watch",
@@ -672,84 +672,84 @@
           "key": "cnn_fear_greed",
           "name": "CNN 恐慌与贪婪指数",
           "weight": 0.45,
-          "score": 42.7,
-          "value": "42.7",
+          "score": 39.5,
+          "value": "39.5",
           "detail": "官方评级: 恐慌 · 7 项华尔街情绪子指标合成"
         },
         {
           "key": "vix_term",
           "name": "VIX 期限结构与恐慌",
           "weight": 0.3,
-          "score": 56.5,
-          "value": "比值 0.90",
-          "detail": "VIX 17.61 / VIX3M 19.62（>=1.00 为期限倒挂）"
+          "score": 48.4,
+          "value": "比值 0.93",
+          "detail": "VIX 18.68 / VIX3M 20.13（>=1.00 为期限倒挂）"
         },
         {
           "key": "trend",
           "name": "标普500 趋势与动量",
           "weight": 0.15,
-          "score": 36.5,
-          "value": "-3.24%",
-          "detail": "偏离MA125(7540) -3.24% · 14日RSI 49.5"
+          "score": 32.4,
+          "value": "-3.98%",
+          "detail": "偏离MA125(7540) -3.98% · 14日RSI 46.8"
         },
         {
           "key": "credit_spread",
           "name": "高收益债风险偏好 (HYG/IEF)",
           "weight": 0.1,
-          "score": 48.5,
-          "value": "-0.02%",
-          "detail": "20日 HYG(-0.58%) - IEF(-0.56%)"
+          "score": 48.1,
+          "value": "-0.05%",
+          "detail": "20日 HYG(-0.72%) - IEF(-0.67%)"
         }
       ],
       "sub_metrics": [
         {
           "key": "market_momentum_sp500",
           "name": "标普500动量",
-          "score": 14.2,
+          "score": 12.4,
           "rating": "极度恐慌",
-          "value": 7300.17
+          "value": 7237.86
         },
         {
           "key": "stock_price_strength",
           "name": "52周新高新低",
-          "score": 47.4,
+          "score": 46.0,
           "rating": "中性",
-          "value": -5.39
+          "value": -5.52
         },
         {
           "key": "stock_price_breadth",
           "name": "成交量广度",
-          "score": 71.2,
+          "score": 70.6,
           "rating": "贪婪",
-          "value": 720.97
+          "value": 713.73
         },
         {
           "key": "put_call_options",
           "name": "期权 Put/Call",
-          "score": 53.8,
-          "rating": "中性",
-          "value": 0.77
+          "score": 41.6,
+          "rating": "恐慌",
+          "value": 0.81
         },
         {
           "key": "market_volatility_vix",
           "name": "VIX 波动率",
           "score": 50.0,
           "rating": "中性",
-          "value": 17.84
+          "value": 18.52
         },
         {
           "key": "junk_bond_demand",
           "name": "垃圾债需求",
-          "score": 19.4,
+          "score": 20.0,
           "rating": "极度恐慌",
           "value": 1.26
         },
         {
           "key": "safe_haven_demand",
           "name": "股债避险需求",
-          "score": 43.0,
+          "score": 35.8,
           "rating": "恐慌",
-          "value": -1.18
+          "value": -1.94
         }
       ],
       "history": [
@@ -991,7 +991,7 @@
         },
         {
           "date": "2026-12-31",
-          "score": 46.5
+          "score": 42.0
         }
       ],
       "as_of": "2026-12-31",
