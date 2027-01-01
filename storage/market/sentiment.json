@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T17:27:55.981813+00:00",
+  "generated_at": "2027-01-01T15:50:18.535864+00:00",
   "stale": false,
   "markets": [
     {
@@ -639,15 +639,15 @@
       "benchmark": {
         "ticker": "^GSPC",
         "name": "标普500",
-        "price": 7239.12,
-        "change_percent": -1.26
+        "price": 7265.61,
+        "change_percent": -0.9
       },
-      "score": 42.0,
-      "smoothed_score": 50.8,
+      "score": 45.4,
+      "smoothed_score": 50.0,
       "trend_filter": {
         "regime": "bear",
         "label": "防守滤网（标普500 < MA200 7405）",
-        "ma200": 7404.64,
+        "ma200": 7404.78,
         "above_ma200": false
       },
       "regime": "neutral",
@@ -656,8 +656,8 @@
       "position_max": 55,
       "position_range": "40% - 55%",
       "action": "位于MA200下方，防守均衡仓位为主",
-      "delta_1d": -10.3,
-      "delta_1w": -17.9,
+      "delta_1d": -1.1,
+      "delta_1w": -17.4,
       "resonance": {
         "signal": "watch_bottom",
         "stage": "watch",
@@ -672,91 +672,87 @@
           "key": "cnn_fear_greed",
           "name": "CNN 恐慌与贪婪指数",
           "weight": 0.45,
-          "score": 39.5,
-          "value": "39.5",
+          "score": 40.7,
+          "value": "40.7",
           "detail": "官方评级: 恐慌 · 7 项华尔街情绪子指标合成"
         },
         {
           "key": "vix_term",
           "name": "VIX 期限结构与恐慌",
           "weight": 0.3,
-          "score": 48.4,
-          "value": "比值 0.93",
-          "detail": "VIX 18.68 / VIX3M 20.13（>=1.00 为期限倒挂）"
+          "score": 57.4,
+          "value": "比值 0.89",
+          "detail": "VIX 17.69 / VIX3M 19.80（>=1.00 为期限倒挂）"
         },
         {
           "key": "trend",
           "name": "标普500 趋势与动量",
           "weight": 0.15,
-          "score": 32.4,
-          "value": "-3.98%",
-          "detail": "偏离MA125(7540) -3.98% · 14日RSI 46.8"
+          "score": 34.3,
+          "value": "-3.64%",
+          "detail": "偏离MA125(7540) -3.64% · 14日RSI 48.0"
         },
         {
           "key": "credit_spread",
           "name": "高收益债风险偏好 (HYG/IEF)",
           "weight": 0.1,
-          "score": 48.1,
-          "value": "-0.05%",
-          "detail": "20日 HYG(-0.72%) - IEF(-0.67%)"
+          "score": 47.4,
+          "value": "-0.11%",
+          "detail": "20日 HYG(-0.98%) - IEF(-0.87%)"
         }
       ],
       "sub_metrics": [
         {
           "key": "market_momentum_sp500",
           "name": "标普500动量",
-          "score": 12.4,
+          "score": 13.6,
           "rating": "极度恐慌",
-          "value": 7237.86
+          "value": 7265.61
         },
         {
           "key": "stock_price_strength",
           "name": "52周新高新低",
-          "score": 46.0,
-          "rating": "中性",
-          "value": -5.52
+          "score": 45.0,
+          "rating": "恐慌",
+          "value": -5.59
         },
         {
           "key": "stock_price_breadth",
           "name": "成交量广度",
-          "score": 70.6,
+          "score": 71.2,
           "rating": "贪婪",
-          "value": 713.73
+          "value": 721.27
         },
         {
           "key": "put_call_options",
           "name": "期权 Put/Call",
-          "score": 41.6,
-          "rating": "恐慌",
-          "value": 0.81
+          "score": 47.8,
+          "rating": "中性",
+          "value": 0.79
         },
         {
           "key": "market_volatility_vix",
           "name": "VIX 波动率",
           "score": 50.0,
           "rating": "中性",
-          "value": 18.52
+          "value": 17.69
         },
         {
           "key": "junk_bond_demand",
           "name": "垃圾债需求",
-          "score": 20.0,
+          "score": 16.2,
           "rating": "极度恐慌",
-          "value": 1.26
+          "value": 1.27
         },
         {
           "key": "safe_haven_demand",
           "name": "股债避险需求",
-          "score": 35.8,
+          "score": 41.0,
           "rating": "恐慌",
-          "value": -1.94
+          "value": -1.39
         }
       ],
       "history": [
-        {
-          "date": "2026-10-08",
-          "score": 49.9
-        },
         {
           "date": "2026-10-09",
           "score": 54.3
@@ -991,7 +987,11 @@
         },
         {
           "date": "2026-12-31",
-          "score": 42.0
+          "score": 46.5
+        },
+        {
+          "date": "2027-01-01",
+          "score": 45.4
         }
       ],
       "as_of": "2026-12-31",
